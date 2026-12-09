@@ -7,3 +7,9 @@ Thumbs.db
 *.bak
 screenshots/
 dist/katz-plugin/
+
+dist/
+*.zip
+*.dxt
+*.mcpb
+katz_all.txt
