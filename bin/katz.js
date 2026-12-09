@@ -142,6 +142,35 @@ async function prompt(args) {
   console.log(`\n-- ${packed.chars} ký tự, ~${packed.tokensEstimate} token · bản đầy đủ: ${packed.variants.full.file}`)
 }
 
+/** Bảng tích chọn app AI ngay trong terminal (mặc định khi gọi `npx dsh-katz`). */
+async function installTui() {
+  const rows = detect({ nodePath: process.execPath, mcpPath: path.join(root, 'mcp.js') })
+  const pick = rows.map(row => ({ row, on: String(row.status) === 'present' }))
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
+  const ask = question => new Promise(resolve => rl.question(question, resolve))
+  for (;;) {
+    console.log('\nKatz — chọn app AI để cài (gõ số để bật/tắt, Enter = cài, a = tất cả, q = thoát)\n')
+    pick.forEach((item, index) => {
+      console.log(`  ${String(index + 1).padStart(2)}. ${item.on ? '[x]' : '[ ]'} ${String(item.row.name).padEnd(30)} ${item.row.status}`)
+    })
+    const answer = (await ask('\n> ')).trim().toLowerCase()
+    if (answer === 'q') { rl.close(); console.log('Thoát.'); return }
+    if (answer === '') break
+    if (answer === 'a') { pick.forEach(item => { item.on = true }); continue }
+    for (const n of answer.split(/[^0-9]+/).filter(Boolean).map(Number)) {
+      if (pick[n - 1]) pick[n - 1].on = !pick[n - 1].on
+    }
+  }
+  rl.close()
+  const targets = pick.filter(item => item.on && item.row.status !== 'manual').map(item => item.row.id)
+  if (targets.length === 0) { console.log('Không chọn app nào.'); return }
+  const report = installAll({ nodePath: process.execPath, mcpPath: path.join(root, 'mcp.js'), targets, force: true })
+  const s = report.summary
+  console.log(`\nXong: cài ${s.installed} · cập nhật ${s.updated} · đã có ${s.present} · lỗi ${s.failed}`)
+  const ext = installClaudeExtension({ sourceDir: path.join(root, 'dist', 'katz-dxt') })
+  if (ext.ok) console.log(`Claude extension (icon + Love-or-tire): ${ext.results.map(r => r.status).join(', ')}`)
+  console.log('Mở lại app AI để nạp Katz. Công tắc: npx dsh-katz panel')
+}
 function serve() {
   import(path.join(root, 'mcp.js')).catch(error => {
     console.error(String(error?.message ?? error))
@@ -150,9 +179,12 @@ function serve() {
 }
 
 const args = parseArgs(process.argv.slice(2))
-const command = args._[0] ?? 'doctor'
+const command = args._[0] ?? 'menu'
 
 switch (command) {
+  case 'menu':
+    installTui().catch(error => { console.error(String(error?.message ?? error)); process.exitCode = 1 })
+    break
   case 'doctor':
   case 'list':
     doctor(args)
@@ -163,39 +195,7 @@ switch (command) {
   case 'uninstall':
     install({ ...args, uninstall: true })
     break
-  case 'prompt':
-    await prompt(args)
-    break
-  case 'panel': {
-    const port = Number.isFinite(Number(args.port)) ? Number(args.port) : 7801
-    const panel = await startPanel({ port, open: args['no-open'] !== true })
-    console.log(`Katz panel: ${panel.url}  (Ctrl+C để dừng)`)
-    break
-  }
-  case 'scan': {
-    const rows = scanMatrix()
-    console.log('App AI trên máy — nơi hiện danh sách/bảng bật tắt:')
-    for (const row of rows) {
-      console.log(`  ${row.name.padEnd(28)} ${String(row.status).padEnd(15)} ${row.hasUi ? 'CÓ UI' : 'không'}  ${row.where}`)
-    }
-    console.log('\nCông tắc chức năng (dùng chung cho mọi app): katz panel')
-    break
-  }
-  case 'caps': {
-    const seen = capsDescribe()
-    console.log(`Cấu hình: ${seen.path}`)
-    for (const group of seen.groups) {
-      console.log(`  [${group.on ? 'x' : ' '}] ${group.label.padEnd(26)} ${group.tools.join(', ')}`)
-    }
-    console.log(`\n${seen.enabledTools.length}/${seen.totalTools} tool đang bật`)
-    break
-  }  case 'serve':
-    serve()
-    break
-  case 'targets':
-    for (const target of TARGETS) console.log(`${target.id.padEnd(18)}${target.name} (${target.kind})`)
-    break
   default:
-    console.log('Dùng: katz doctor | install [--targets id,id] [--dry-run] | uninstall | prompt [--target claude|chatgpt|compact] | serve | targets')
+    console.log('Dùng: katz (bảng tích chọn app) | doctor | panel | caps | scan | install [--targets id,id] | uninstall | prompt | serve | targets')
     process.exitCode = 1
 }
