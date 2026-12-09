@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "katz": {
+      "command": "node",
+      "args": ["REPLACE-WITH-ABSOLUTE-PATH/katz/mcp.js"],
+      "env": {}
+    }
+  }
+}

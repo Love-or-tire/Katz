@@ -1,0 +1,17 @@
+{
+  "name": "katz",
+  "version": "2.5.0",
+  "description": "Katz — bộ luật + 19 tool đa ngành: 50 nghề, 64 phần mềm, 39 quy trình đọc kết quả, kho tài liệu chính thống, chống văn AI, chống đạo văn, hội đồng đa mô hình.",
+  "author": "Love-or-tire",
+  "homepage": "https://github.com/Love-or-tire/Katz",
+  "license": "MIT",
+  "contextFileName": "katz.prompt.md",
+  "mcpServers": {
+    "katz": {
+      "command": "node",
+      "args": ["${extensionPath}/mcp.js"],
+      "cwd": "${extensionPath}",
+      "env": {}
+    }
+  }
+}

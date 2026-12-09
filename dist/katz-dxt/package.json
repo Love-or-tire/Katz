@@ -1,7 +1,7 @@
 {
   "name": "dsh-katz",
   "version": "2.5.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "description": "Katz — bộ luật + công cụ cho MỌI AI (desktop và harness): lõi sản phẩm đa ngành, bộ công cụ 50 nghề, kỹ năng đọc tài liệu, kiểm duyệt văn phong chống AI, chống đạo văn, kho tài liệu chính thống, hội đồng đa mô hình, redteam tuỳ chọn. Cài qua MCP cho Claude Desktop / Cursor / Windsurf / VS Code / Cline / Zed.",
   "author": "Love-or-tire",
@@ -14,7 +14,11 @@
   "scripts": {
     "test": "node test/smoke.mjs && node test/official.mjs && node test/toolkit.mjs && node test/host.mjs && node test/client.mjs && node test/council.mjs && node test/gen-inventory.mjs && node test/competence.mjs && node test/mcp-install.mjs",
     "doctor": "node bin/katz.js doctor",
-    "install-desktop": "node bin/katz.js install"
+    "install-desktop": "node bin/katz.js install",
+    "panel": "node bin/katz.js panel",
+    "scan": "node bin/katz.js scan",
+    "mcp-http": "node mcp-http.js",
+    "publish:registry": "npx -y mcp-publisher publish"
   },
   "exports": {
     ".": "./index.js",
@@ -35,6 +39,9 @@
     "Dockerfile",
     "PRIVACY.md",
     ".claude-plugin",
+    ".antigravity-plugin",
+    "gemini-extension.json",
+    "katz.mcp.json",
     "cordis.patch.yml",
     "icon.png",
     "katz.prompt.md",
