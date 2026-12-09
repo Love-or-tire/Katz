@@ -59,10 +59,10 @@ if (-not $root) {
   if ($git) {
     if (Test-Path (Join-Path $Dir '.git')) {
       Write-Host "  Cap nhat ma nguon trong $Dir ..."
-      & $git.Source -C $Dir pull --ff-only 2>&1 | Out-Null
+      & $git.Source -C $Dir pull --ff-only *> $null
     } else {
       Write-Host "  Tai ma nguon (git) ve $Dir ..."
-      & $git.Source clone --depth 1 $repoGit $Dir 2>&1 | Out-Null
+      & $git.Source clone --depth 1 $repoGit $Dir *> $null
     }
     if (Test-Path (Join-Path $Dir 'bin\katz.js')) { $root = $Dir }
   }
@@ -95,7 +95,7 @@ if ($Uninstall) { Write-Host '  Dang GO Katz khoi cac app...' } else { Write-Hos
 if (-not $Uninstall) {
   try {
     $build = Join-Path $root 'scripts\build-claude-plugin.mjs'
-    if ((Test-Path $build) -and ($Plugin -or $true)) {
+    if (Test-Path $build) {
       (& $node $build) 2>&1 | Out-Null
       $zipPlugin = Join-Path $root 'dist\katz-plugin.zip'
       if (Test-Path $zipPlugin) {
