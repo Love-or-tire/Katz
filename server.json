@@ -1,50 +1,27 @@
 {
-    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-    "name":  "io.github.Love-or-tire/katz",
-    "description":  "Bộ luật + 19 tool đa ngành: 50 nghề, 64 phần mềm, 39 quy trình đọc kết quả, chống văn AI.",
-    "version":  "2.6.2",
-    "websiteUrl":  "https://github.com/Love-or-tire/Katz",
-    "repository":  {
-                       "url":  "https://github.com/Love-or-tire/Katz",
-                       "source":  "github"
-                   },
-    "packages":  [
-                     {
-                         "registryType":  "npm",
-                         "identifier":  "katz-mcp",
-                         "version":  "2.6.2",
-                         "transport":  {
-                                           "type":  "stdio"
-                                       },
-                         "environmentVariables":  [
-                                                      {
-                                                          "name":  "KATZ_CONFIG",
-                                                          "description":  "Đường dẫn file cấu hình công tắc",
-                                                          "isRequired":  false
-                                                      }
-                                                  ]
-                     }
-                 ],
-    "_meta":  {
-                  "io.modelcontextprotocol.registry/publisher-provided":  {
-                                                                              "tool":  "katz",
-                                                                              "author":  "Love-or-tire",
-                                                                              "categories":  [
-                                                                                                 "productivity",
-                                                                                                 "writing",
-                                                                                                 "research",
-                                                                                                 "health",
-                                                                                                 "engineering"
-                                                                                             ],
-                                                                              "icon":  "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
-                                                                              "homepage":  "https://github.com/Love-or-tire/Katz",
-                                                                              "license":  "MIT"
-                                                                          }
-              },
-    "remotes":  [
-                    {
-                        "type":  "streamable-http",
-                        "url":  "https://katz-mcp.onrender.com/mcp"
-                    }
-                ]
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.Love-or-tire/cerberus",
+  "description": "Cerberus — bộ não đa đầu tự tiến hoá cho mọi AI (42 công cụ: 50 nghề, 64 phần mềm, 39 quy trình đọc, kết nối sách/học thuật/.edu/từ điển có minh chứng, công tắc bật/tắt). Tác giả: Love-or-tire.",
+  "version": "3.4.0",
+  "websiteUrl": "https://github.com/Love-or-tire/Cerberus",
+  "repository": {
+    "url": "https://github.com/Love-or-tire/Cerberus",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cerberus-mcp.onrender.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tool": "cerberus",
+      "author": "Love-or-tire",
+      "categories": ["productivity", "writing", "research", "health", "engineering"],
+      "icon": "https://raw.githubusercontent.com/Love-or-tire/Cerberus/main/icon.png",
+      "homepage": "https://github.com/Love-or-tire/Cerberus",
+      "license": "MIT"
+    }
+  }
 }
