@@ -20,6 +20,16 @@
 
 Phiên bản: **2.4.0**. Ảnh icon: `icon.png` (512×512, đã bỏ đốm sáng Gemini ở góc dưới-phải, bo góc mềm).
 
+## Gõ tên "katz" là cài — trạng thái thật của từng hãng
+
+| Hãng / app | Gõ tên ở đâu | Điều kiện |
+| --- | --- | --- |
+| **Claude Desktop / Claude Code** | Settings → Plugin → thêm marketplace `Love-or-tire/Katz` → gõ `katz` | làm 1 lần (repo đã có `.claude-plugin/marketplace.json`) |
+| **MCP Registry chính thức** (VS Code, Cursor, Claude… đọc registry) | gõ `katz` trong app có tích hợp registry | chạy `npx -y mcp-publisher publish` sau khi `npm publish` |
+| **ChatGPT (Apps)** | Settings → Connectors → thêm `https://<domain>/mcp` | phải host `mcp-http.js` + HTTPS; vào danh mục công khai thì gửi duyệt |
+| **Cursor · Windsurf · VS Code · Cline · Zed · Antigravity** | chỉ có danh sách MCP (không có chợ) | cài bằng 1 dòng lệnh bên dưới |
+
+Chi tiết + lệnh publish: **[docs/PUBLISH.md](docs/PUBLISH.md)** · Marketplace: **[docs/MARKETPLACE.md](docs/MARKETPLACE.md)**
 ## 0. Nhóm năng lực
 
 1. **Sản phẩm đa ngành** — ghim vai, 17 family + 50 nghề, khung canvas, chống bịa số liệu.
