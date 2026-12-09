@@ -195,7 +195,37 @@ switch (command) {
   case 'uninstall':
     install({ ...args, uninstall: true })
     break
+  case 'panel': {
+    const { startPanel } = await import('../lib/panel.js')
+    const port = Number.isFinite(Number(args.port)) ? Number(args.port) : 7801
+    const panel = await startPanel({ port, open: args['no-open'] !== true })
+    console.log('Katz panel: ' + panel.url)
+    break
+  }
+  case 'caps': {
+    const { describe } = await import('../lib/capabilities.js')
+    const seen = describe()
+    for (const group of seen.groups) console.log('  [' + (group.on ? 'x' : ' ') + '] ' + group.label.padEnd(26) + ' ' + group.tools.join(', '))
+    console.log('\n' + seen.enabledTools.length + '/' + seen.totalTools + ' tool đang bật')
+    break
+  }
+  case 'scan': {
+    const { scanMatrix } = await import('../lib/panel.js')
+    for (const row of scanMatrix()) console.log('  ' + String(row.name).padEnd(28) + ' ' + String(row.status).padEnd(15) + ' ' + (row.hasUi ? 'CÓ UI' : 'không') + '  ' + row.where)
+    break
+  }
+  case 'prompt': {
+    const { pack } = await import('../lib/export.js')
+    console.log(pack({ markdown: true, target: args.target ?? 'any' }))
+    break
+  }
+  case 'targets':
+    for (const target of TARGETS) console.log('  ' + String(target.id).padEnd(22) + ' ' + target.name)
+    break
+  case 'serve':
+    serve()
+    break
   default:
-    console.log('Dùng: katz (bảng tích chọn app) | doctor | panel | caps | scan | install [--targets id,id] | uninstall | prompt | serve | targets')
+    console.log('Dùng: katz | doctor | panel | caps | scan | install | uninstall | prompt | serve | targets')
     process.exitCode = 1
 }
