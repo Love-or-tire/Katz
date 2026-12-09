@@ -1,0 +1,476 @@
+{
+  "version": "1.0.0",
+  "note": "Năng lực phần mềm chuyên ngành + quy trình đọc kết quả. Mỗi phần mềm ghi rõ: dùng để làm gì, phải đọc những gì trên màn hình, đơn vị, lỗi thường gặp, và cách yêu cầu AI hỗ trợ. Mỗi 'readout' là quy trình đọc chuẩn của một loại kết quả (X-quang, CT, ECG…).",
+  "domains": {
+    "medical-imaging": {
+      "label": "Chẩn đoán hình ảnh",
+      "software": [
+        {
+          "name": "PACS viewer (RadiAnt, Horos, OsiriX, Synapse)",
+          "use": "Mở DICOM, đo kích thước/tỉ trọng, so sánh các lần chụp",
+          "mustRead": ["Tên BN + ngày giờ chụp + modality (CR/CT/MR/US)", "Hướng chiếu (PA/AP/lateral) và tư thế", "Cửa sổ W/L hiện tại", "Thanh scale + đơn vị mm", "Chỉ số kVp/mAs nếu có"],
+          "units": "HU (CT), mm (kích thước), kVp/mAs (kỹ thuật)",
+          "mistakes": ["Đọc ảnh khi W/L sai khiến tổn thương mất tương phản", "Không so phim cũ nên bỏ sót tiến triển"],
+          "ask": "Dán mô tả: modality + hướng chiếu + W/L + các bất thường thấy được, hỏi chẩn đoán phân biệt và mốc cần chụp lại."
+        },
+        {
+          "name": "HIS/RIS (bệnh án điện tử)",
+          "use": "Tra chỉ định, kết quả cũ, dị ứng, đơn thuốc",
+          "mustRead": ["Tiền sử + dị ứng", "Kết quả lần trước và ngày", "Chỉ định của bác sĩ điều trị"],
+          "units": "mg, mmol/L, ngày",
+          "mistakes": ["Đọc kết quả của lần nhập viện cũ mà tưởng là hiện tại"],
+          "ask": "Hỏi AI đối chiếu xu hướng 3 lần gần nhất thay vì một giá trị đơn lẻ."
+        },
+        {
+          "name": "Máy xét nghiệm + LIS",
+          "use": "Đọc kết quả huyết học/sinh hoá/miễn dịch",
+          "mustRead": ["Khoảng tham chiếu của chính lab đó", "Đơn vị (g/L vs 10^9/L)", "Cờ báo bất thường (H/L/*)", "Thời điểm lấy mẫu"],
+          "units": "g/L, mmol/L, U/L, 10^9/L",
+          "mistakes": ["So kết quả giữa hai lab khác khoảng tham chiếu", "Bỏ qua mẫu vỡ hồng cầu"],
+          "ask": "Dán bảng kết quả + khoảng tham chiếu, hỏi nhóm bất thường nào cùng chiều (hội chứng) thay vì đọc từng chỉ số."
+        }
+      ],
+      "readouts": ["xray-chest", "xray-bone", "ct-basic", "mri-basic", "ultrasound", "ecg"]
+    },
+    "design-graphics": {
+      "label": "Thiết kế / đồ hoạ",
+      "software": [
+        {
+          "name": "Figma",
+          "use": "Thiết kế UI, prototype, design system",
+          "mustRead": ["Frame + auto-layout", "Component/variant", "Token màu & chữ", "Khoảng cách và grid"],
+          "units": "px, rem, %",
+          "mistakes": ["Dùng text cứng thay vì style nên lệch khi đổi theme", "Bỏ trạng thái lỗi/rỗng"],
+          "ask": "Mô tả frame + auto-layout hiện tại, hỏi cách tổ chức component cho 5 trạng thái."
+        },
+        {
+          "name": "Photoshop / Lightroom",
+          "use": "Chỉnh ảnh, cắt ghép, chuẩn màu in/online",
+          "mustRead": ["Histogram (vùng cháy/đen)", "Layer + blend mode", "Color profile (sRGB vs CMYK)", "Độ phân giải thực (px) và DPI"],
+          "units": "px, DPI, %, LUT",
+          "mistakes": ["Xuất JPEG cho bản in CMYK", "Chỉnh bằng mắt khi histogram đã cháy"],
+          "ask": "Nêu mục đích (in hay web) + thông số ảnh, hỏi preset/profile cần đặt trước khi chỉnh."
+        },
+        {
+          "name": "Illustrator / InDesign",
+          "use": "Vector, nhận diện, ấn phẩm nhiều trang",
+          "mustRead": ["Artboard + bleed", "Font đã outline chưa", "Màu spot vs process", "Master page"],
+          "units": "mm, pt",
+          "mistakes": ["Thiếu bleed 3 mm khi in", "Chữ dưới 6 pt khi in offset"],
+          "ask": "Đưa kích thước + loại in, hỏi thông số bleed/margin/font tối thiểu."
+        }
+      ],
+      "readouts": ["photo-edit", "print-artwork"]
+    },
+    "video-audio": {
+      "label": "Dựng phim / âm thanh",
+      "software": [
+        {
+          "name": "Premiere Pro / DaVinci Resolve",
+          "use": "Dựng, cắt, chỉnh màu, trộn âm",
+          "mustRead": ["Thông số sequence (độ phân giải, fps, color space)", "Codec + bitrate nguồn", "Waveform âm thanh (đỉnh -6 dB)", "Marker + timeline"],
+          "units": "fps, Mbps, dB, K",
+          "mistakes": ["Sequence fps khác nguồn gây giật", "Audio clip quá 0 dB làm vỡ tiếng"],
+          "ask": "Nêu sequence + codec nguồn, hỏi thông số export đúng nền tảng (YouTube/TikTok)."
+        },
+        {
+          "name": "After Effects",
+          "use": "Motion, hiệu ứng, compositing",
+          "mustRead": ["Composition size + fps", "Layer/keyframe", "Track matte", "Render queue/Media Encoder"],
+          "units": "px, fps, s",
+          "mistakes": ["Preview ảo do motion blur, xuất khác preview"],
+          "ask": "Mô tả hiệu ứng muốn đạt, hỏi cách làm bằng keyframe/biểu thức thay vì plugin nặng."
+        },
+        {
+          "name": "Audition / Audacity",
+          "use": "Xử lý giọng, khử ồn, chuẩn hoá",
+          "mustRead": ["Phổ tần (noise floor)", "Đỉnh và RMS", "Sample rate/bit depth"],
+          "units": "Hz, dBFS, LUFS",
+          "mistakes": ["Khử ồn quá tay làm giọng kim loại", "Chuẩn hoá lên 0 dBFS gây clip khi phát"],
+          "ask": "Nêu mục tiêu (podcast/voice-over), hỏi chuỗi xử lý: high-pass → de-noise → EQ → limiter."
+        }
+      ],
+      "readouts": ["video-timeline", "audio-mix"]
+    },
+    "cad-engineering": {
+      "label": "CAD / kỹ thuật",
+      "software": [
+        {
+          "name": "AutoCAD",
+          "use": "Bản vẽ 2D: kiến trúc, kết cấu, cơ khí",
+          "mustRead": ["Đơn vị bản vẽ (mm/m) và tỉ lệ in", "Layer + linetype", "Cao độ (level) và trục", "Ghi chú vật liệu + dung sai"],
+          "units": "mm, m, %",
+          "mistakes": ["Vẽ 1:1 nhưng in khác tỉ lệ", "Trộn layer khiến bản vẽ rối khi in trắng đen"],
+          "ask": "Mô tả cấu kiện + đơn vị, hỏi lớp/lệnh cần dùng (OFFSET, TRIM, DIMSTYLE) thay vì vẽ lại."
+        },
+        {
+          "name": "Revit / ArchiCAD",
+          "use": "BIM: mô hình 3D kèm khối lượng",
+          "mustRead": ["Level + grid", "Family/type parameter", "Schedule khối lượng", "Clash detection"],
+          "units": "mm, m2, m3",
+          "mistakes": ["Sửa model mà không kiểm schedule nên khối lượng lệch"],
+          "ask": "Nêu level + family, hỏi cách lập schedule và kiểm xung đột."
+        },
+        {
+          "name": "ETABS / SAP2000",
+          "use": "Phân tích kết cấu",
+          "mustRead": ["Sơ đồ kết cấu + tải trọng", "Tổ hợp tải", "Chuyển vị/drift", "Nội lực thiết kế"],
+          "units": "kN, kNm, mm",
+          "mistakes": ["Bỏ tổ hợp gió/động đất", "Không kiểm chuyển vị tầng"],
+          "ask": "Nêu hệ kết cấu + tải, hỏi tổ hợp cần chạy và ngưỡng drift theo tiêu chuẩn."
+        },
+        {
+          "name": "SolidWorks / Inventor",
+          "use": "Thiết kế cơ khí 3D, xuất bản vẽ chế tạo",
+          "mustRead": ["Dung sai + lắp ghép", "Vật liệu + khối lượng", "Mặt chuẩn (datum)", "Bản vẽ 2D xuất từ model"],
+          "units": "mm, g, N",
+          "mistakes": ["Bỏ dung sai lắp ghép", "Không kiểm tra can thiệp (interference)"],
+          "ask": "Nêu chi tiết + vật liệu, hỏi dung sai và kiểm can thiệp."
+        },
+        {
+          "name": "TIA Portal / PLC & Proteus / Altium",
+          "use": "Lập trình PLC, mô phỏng mạch, thiết kế PCB",
+          "mustRead": ["Sơ đồ địa chỉ I/O", "Chu kỳ quét (scan time)", "Sơ đồ nguyên lý + net class", "Kiểm tra ERC/DRC"],
+          "units": "ms, V, A, mm",
+          "mistakes": ["Bỏ interlock an toàn", "Không chạy ERC trước khi sản xuất PCB"],
+          "ask": "Nêu đầu vào/ra + logic, hỏi cấu trúc chương trình (OB/FB/DB) và interlock cần có."
+        }
+      ],
+      "readouts": ["cad-drawing", "pcb-schematic"]
+    },
+    "data-office": {
+      "label": "Dữ liệu / văn phòng",
+      "software": [
+        {
+          "name": "Excel / Google Sheets",
+          "use": "Mô hình tính, bảng theo dõi, pivot",
+          "mustRead": ["Cấu trúc sheet (input vs calc vs output)", "Công thức tra theo tên vùng", "Lỗi #REF!/#N/A/#DIV/0!", "Pivot + slicer"],
+          "units": "đồng, %, kỳ",
+          "mistakes": ["Trộn hằng số vào công thức", "Xoá dòng làm lệch tham chiếu tương đối"],
+          "ask": "Dán cấu trúc cột + công thức hiện tại, hỏi cách tách vùng input và kiểm sai số."
+        },
+        {
+          "name": "Power BI / Tableau",
+          "use": "Dashboard, phân tích đa chiều",
+          "mustRead": ["Model quan hệ (fact/dim)", "Measure vs column", "Filter context", "Refresh schedule"],
+          "units": "đồng, %, số lượng",
+          "mistakes": ["Quan hệ nhiều-nhiều không qua bảng cầu", "Measure tính sai do filter context"],
+          "ask": "Nêu bảng fact/dim, hỏi thiết kế measure và cách kiểm số tổng."
+        },
+        {
+          "name": "SPSS / RStudio / Jupyter",
+          "use": "Thống kê, kiểm định, mô hình",
+          "mustRead": ["Loại biến (định lượng/định tính)", "Giả định phân phối", "Cỡ mẫu + missing", "p-value và khoảng tin cậy"],
+          "units": "hệ số, p, CI",
+          "mistakes": ["Chạy t-test khi phân phối lệch nặng", "Báo p mà không báo effect size"],
+          "ask": "Nêu biến + cỡ mẫu, hỏi kiểm định phù hợp và cách báo cáo kèm effect size."
+        },
+        {
+          "name": "SQL client (DBeaver, SSMS, pgAdmin)",
+          "use": "Truy vấn, kiểm dữ liệu, đối chiếu",
+          "mustRead": ["Schema + khoá chính/ngoại", "EXPLAIN plan", "Số dòng trước/sau JOIN", "NULL vs 0"],
+          "units": "rows, ms",
+          "mistakes": ["JOIN gây nhân dòng", "Bỏ điều kiện thời gian khiến số liệu sai kỳ"],
+          "ask": "Dán schema + câu truy vấn, hỏi kiểm nhân dòng và tối ưu theo plan."
+        }
+      ],
+      "readouts": ["spreadsheet-model", "dashboard"]
+    },
+    "erp-accounting": {
+      "label": "ERP / kế toán",
+      "software": [
+        {
+          "name": "MISA / Fast / Bravo",
+          "use": "Kế toán, hoá đơn, báo cáo thuế",
+          "mustRead": ["Kỳ hạch toán đang mở", "Hệ thống tài khoản + tài khoản chi tiết", "Chứng từ gốc đính kèm", "Bảng cân đối phát sinh"],
+          "units": "đồng, kỳ",
+          "mistakes": ["Hạch toán sai kỳ", "Bỏ đối chiếu công nợ trước khi khoá sổ"],
+          "ask": "Nêu nghiệp vụ + tài khoản dự kiến, hỏi bút toán và kiểm đối chiếu."
+        },
+        {
+          "name": "SAP FI/CO, Odoo, 1C",
+          "use": "ERP đa phân hệ",
+          "mustRead": ["Document type + posting key", "Cost center/profit center", "Reconciliation account", "Period control"],
+          "units": "đồng, %, kỳ",
+          "mistakes": ["Chọn sai document type gây khoá kỳ", "Bỏ gán cost center"],
+          "ask": "Nêu quy trình (mua/bán/lương), hỏi chuỗi chứng từ chuẩn của hệ thống."
+        }
+      ],
+      "readouts": ["financial-statements"]
+    },
+    "gis-survey": {
+      "label": "GIS / trắc địa",
+      "software": [
+        {
+          "name": "ArcGIS / QGIS",
+          "use": "Bản đồ, phân tích không gian",
+          "mustRead": ["Hệ toạ độ (VN-2000, WGS84)", "Lớp dữ liệu + kiểu hình học", "Thuộc tính và đơn vị", "Bảng thuộc tính lỗi topology"],
+          "units": "độ, m, ha",
+          "mistakes": ["Trộn hệ toạ độ gây lệch vị trí", "Bỏ kiểm topology (chồng lấn, hở)"],
+          "ask": "Nêu hệ toạ độ + mục tiêu phân tích, hỏi phép toán không gian và kiểm topology."
+        },
+        {
+          "name": "Máy toàn đạc / GNSS + phần mềm xử lý",
+          "use": "Đo đạc, xử lý số liệu, bình sai",
+          "mustRead": ["Sai số khép", "Toạ độ điểm gốc", "Số vòng đo", "Bình sai lưới"],
+          "units": "m, mm, giây",
+          "mistakes": ["Bỏ bình sai lưới", "Không kiểm điểm gốc"],
+          "ask": "Nêu số liệu đo, hỏi cách bình sai và ngưỡng sai số cho phép."
+        }
+      ],
+      "readouts": ["map-layer"]
+    },
+    "security-tools": {
+      "label": "An ninh mạng",
+      "software": [
+        {
+          "name": "Burp Suite / Caido",
+          "use": "Chặn và sửa request, kiểm lỗi web",
+          "mustRead": ["Request/response thô + header", "Cookie/token", "Scope target", "Repeater/Intruder kết quả"],
+          "units": "status code, ms",
+          "mistakes": ["Thử ngoài scope", "Kết luận từ một request không tái lập"],
+          "ask": "Dán request đã bỏ dữ liệu nhạy cảm, hỏi biến thể kiểm thử và cách xác nhận tác động."
+        },
+        {
+          "name": "Wireshark / tcpdump",
+          "use": "Bắt và phân tích gói",
+          "mustRead": ["Interface + filter", "TCP handshake/RST", "TLS SNI", "Timing và retransmission"],
+          "units": "ms, byte",
+          "mistakes": ["Bắt cả traffic không liên quan rồi kết luận sai", "Bỏ qua TLS nên tưởng là plaintext"],
+          "ask": "Nêu triệu chứng, hỏi display filter và thứ tự gói cần xem."
+        },
+        {
+          "name": "nmap / nuclei / ffuf",
+          "use": "Quét cổng, mẫu lỗi, brute thư mục",
+          "mustRead": ["Trạng thái cổng + service/version", "Template/wordlist đã dùng", "Tốc độ và rate limit", "Bằng chứng từng phát hiện"],
+          "units": "port, req/s",
+          "mistakes": ["Báo lỗi khi chưa xác minh (false positive)", "Quét quá nhanh làm sập dịch vụ"],
+          "ask": "Dán output thô, hỏi cách xác minh từng dòng và cách giảm nhiễu."
+        },
+        {
+          "name": "Ghidra / x64dbg / Frida",
+          "use": "Dịch ngược, gỡ lỗi, hook runtime",
+          "mustRead": ["Kiến trúc + entry point", "Chuỗi và import", "Call graph quanh hàm kiểm tra", "Giá trị thanh ghi tại breakpoint"],
+          "units": "offset, byte",
+          "mistakes": ["Patch mà không hiểu nhánh kiểm tra", "Bỏ kiểm tra anti-debug"],
+          "ask": "Nêu chuỗi/hàm nghi vấn, hỏi cách đặt breakpoint có điều kiện để xác định luồng."
+        }
+      ],
+      "readouts": ["log-trace", "http-exchange"]
+    },
+    "office-admin": {
+      "label": "Hành chính / văn bản",
+      "software": [
+        {
+          "name": "Hệ thống văn bản điều hành / dịch vụ công",
+          "use": "Nhận, xử lý, phát hành văn bản",
+          "mustRead": ["Số/ký hiệu + ngày ban hành", "Cơ quan ban hành + thẩm quyền", "Hạn xử lý", "Trạng thái hồ sơ"],
+          "units": "ngày làm việc",
+          "mistakes": ["Bỏ mốc thời hạn khi chuyển xử lý", "Sai thể thức văn bản"],
+          "ask": "Nêu loại văn bản + việc cần làm, hỏi thể thức và mốc thời hạn."
+        },
+        {
+          "name": "Ký số + lưu trữ (USB Token, HSM)",
+          "use": "Ký, đóng dấu số, lưu trữ hồ sơ",
+          "mustRead": ["Chứng thư số còn hạn", "Định dạng ký (PAdES/CAdES)", "Vị trí ký + ảnh dấu", "Kiểm tra chữ ký sau khi ký"],
+          "units": "ngày, KB",
+          "mistakes": ["Ký khi chứng thư hết hạn", "Không kiểm tra tính hợp lệ sau khi ký"],
+          "ask": "Nêu loại file + nơi nộp, hỏi định dạng ký và cách kiểm."
+        }
+      ],
+      "readouts": ["official-letter"]
+    },
+    "research": {
+      "label": "Nghiên cứu",
+      "software": [
+        {
+          "name": "Zotero / Mendeley",
+          "use": "Quản lý tài liệu, trích dẫn",
+          "mustRead": ["Kiểu trích dẫn (APA/Vancouver)", "Metadata đủ (DOI, năm, tác giả)", "Nhóm tài liệu theo chương"],
+          "units": "—",
+          "mistakes": ["Thiếu DOI khiến không kiểm chứng được", "Trộn nhiều style trong một bài"],
+          "ask": "Nêu tạp chí đích, hỏi style trích dẫn và cách kiểm danh mục."
+        },
+        {
+          "name": "OSF / tiền đăng ký",
+          "use": "Đăng ký giả thuyết trước khi thu thập",
+          "mustRead": ["Giả thuyết + biến", "Cỡ mẫu dự kiến", "Kế hoạch phân tích", "Điều kiện dừng"],
+          "units": "—",
+          "mistakes": ["Đăng ký sau khi đã có dữ liệu (HARKing)"],
+          "ask": "Nêu câu hỏi nghiên cứu, hỏi cấu trúc tiền đăng ký tối thiểu."
+        }
+      ],
+      "readouts": ["research-paper"]
+    }
+  },
+  "readouts": {
+    "xray-chest": {
+      "label": "Đọc X-quang ngực (phổi, tim, màng phổi)",
+      "prerequisites": ["Tên + ngày chụp + hướng chiếu (PA/AP)", "So phim cũ nếu có"],
+      "sequence": ["Kiểm kỹ thuật: hít vào đủ (đếm 9–10 cung sườn sau), cân xứng (đầu xương đòn cách gai sau), phơi sáng", "Mô mềm và xương: sườn, xương đòn, cột sống, vai", "Màng phổi: tràn khí (đường màng phổi), tràn dịch (góc sườn hoành)", "Nhu mô phổi: so sánh 3 vùng mỗi bên, tìm nốt/đám mờ/đường mờ", "Rốn phổi và tuần hoàn: kích thước, mạch máu", "Trung thất và tim: bờ tim, tỉ lệ tim/ngực (≤0,5 người lớn)", "Dưới cơ hoành: khí tự do, bóng dạ dày", "Kết luận: bất thường chính → bất thường phụ → đề nghị"],
+      "report": ["Vị trí + kích thước tổn thương (mm)", "Tính chất (mờ/đậm, bờ đều/không)", "So sánh với phim trước", "Đề nghị (chụp thêm/CT/theo dõi)"],
+      "redFlags": ["Tràn khí màng phổi", "Tràn dịch lượng nhiều", "Xẹp phổi", "Khí tự do ổ bụng", "Nốt phổi mới > 8 mm"],
+      "cautions": ["Ảnh AP tại giường làm tim to giả", "Không kết luận nốt phổi trên một phim đơn độc"]
+    },
+    "xray-bone": {
+      "label": "Đọc X-quang xương khớp",
+      "prerequisites": ["Tối thiểu 2 tư thế vuông góc", "Ghi rõ vị trí đau + cơ chế chấn thương"],
+      "sequence": ["Kiểm kỹ thuật và tư thế", "Khớp trên và khớp dưới của xương tổn thương", "Vỏ xương: đường gãy, di lệch, góc", "Đặc xương: loãng xương, khuyết xương", "Mô mềm: sưng, khí, dị vật", "Kết luận + phân loại gãy (nếu có)"],
+      "report": ["Vị trí gãy theo 1/3 xương", "Kiểu gãy + di lệch (mm, độ)", "Có tổn thương khớp kèm theo không"],
+      "redFlags": ["Gãy hở", "Di lệch mạch máu/thần kinh", "Trật khớp kèm gãy"],
+      "cautions": ["Gãy không di lệch có thể bỏ sót trên một tư thế"]
+    },
+    "ct-basic": {
+      "label": "Đọc CT",
+      "prerequisites": ["Loại CT (không/ có cản quang, pha)", "Độ dày lát cắt (mm)"],
+      "sequence": ["Xác định cửa sổ: phổi (W1500/L-600), trung thất (W350/L50), xương (W2000/L400)", "Đối chiếu HU của tổn thương", "Đánh giá theo lát cắt từ trên xuống, so hai bên", "Đo kích thước 3 chiều", "Kiểm hạch, mạch máu, dịch tự do", "Kết luận + gợi ý pha chụp tiếp"],
+      "report": ["Vị trí theo thuỳ/ phân thuỳ", "Kích thước mm × mm", "HU trước/sau cản quang", "Tính chất bờ, vôi hoá"],
+      "redFlags": ["Tắc mạch", "Xuất huyết", "Khối xâm lấn", "Khí trong ổ bụng"],
+      "cautions": ["HU thay đổi theo kVp và nhiễu ảnh", "Trẻ em/ thai: cân nhắc liều"]
+    },
+    "mri-basic": {
+      "label": "Đọc MRI",
+      "prerequisites": ["Chuỗi xung (T1, T2, FLAIR, DWI, T1+C)", "Từ trường (1.5T/3T)"],
+      "sequence": ["Xác định chuỗi xung đang xem", "Tín hiệu so với mô mỡ/dịch", "Đối xứng hai bên", "Kích thước và bờ tổn thương", "Tín hiệu DWI/ADC (hạn chế khuếch tán)", "Đánh giá mạch máu, xoang, hạch"],
+      "report": ["Chuỗi xung + tín hiệu (tăng/giảm/đồng)", "Kích thước + hình dạng", "Hiệu ứng khối, phù quanh"],
+      "redFlags": ["Nhồi máu cấp (DWI dương tính)", "Chèn ép tuỷ", "Xuất huyết trong khối"],
+      "cautions": ["Chống chỉ định: máy tạo nhịp, dị vật kim loại"]
+    },
+    "ultrasound": {
+      "label": "Đọc siêu âm",
+      "prerequisites": ["Đầu dò dùng (linear/convex)", "Mặt cắt (dọc/ngang)"],
+      "sequence": ["Xác định mặt cắt và mốc giải phẫu", "Đậm độ âm (echo) của mô", "Kích thước 3 chiều nếu khối", "Doppler: phổ, chỉ số RI/PI", "Dịch tự do/ khí", "Kết luận + đề nghị"],
+      "report": ["Kích thước mm", "Echo (tăng/giảm/trống)", "Bờ + vôi hoá", "Chỉ số Doppler nếu có"],
+      "redFlags": ["Dịch ổ bụng lượng nhiều", "Khối có tăng sinh mạch", "Thai ngoài tử cung"],
+      "cautions": ["Kết quả phụ thuộc người làm", "Béo phì/ khí ruột làm giảm chất lượng"]
+    },
+    "ecg": {
+      "label": "Đọc ECG (điện tâm đồ) 12 chuyển đạo",
+      "prerequisites": ["Tốc độ giấy 25 mm/s, biên độ 10 mm/mV", "Tên + triệu chứng + thuốc đang dùng"],
+      "sequence": ["Tần số: 300 / số ô lớn giữa 2 R", "Nhịp: xoang? đều? sóng P trước mỗi QRS", "Trục: dương ở I và aVF = trục bình thường", "PR (0,12–0,20 s), QRS (<0,12 s), QT/QTc", "Sóng: P, Q, R, S, T, ST", "So sánh với ECG cũ", "Kết luận theo trình tự: nhịp → dẫn truyền → thiếu máu → khác"],
+      "report": ["Tần số + nhịp", "PR/QRS/QTc (ms)", "Bất thường ST/T theo chuyển đạo", "Kết luận + mức cấp cứu"],
+      "redFlags": ["ST chênh lên ≥1 mm ở 2 chuyển đạo liên tiếp", "QTc > 500 ms", "Blốc AV độ cao", "Nhịp nhanh thất"],
+      "cautions": ["ECG bình thường không loại trừ nhồi máu", "Thuốc và điện giải làm thay đổi ST/T"]
+    },
+    "lab-panel": {
+      "label": "Đọc bảng xét nghiệm",
+      "prerequisites": ["Khoảng tham chiếu của lab", "Thời điểm lấy mẫu + tình trạng mẫu"],
+      "sequence": ["Nhóm huyết học (CBC): Hb, WBC + công thức, PLT", "Nhóm thận: creatinine, eGFR, ure", "Nhóm gan: AST/ALT, bilirubin, albumin", "Điện giải: Na, K, Cl, Ca", "Viêm: CRP, procalcitonin", "Đường huyết/ HbA1c", "Xu hướng 3 lần gần nhất"],
+      "report": ["Chỉ số + giá trị + khoảng tham chiếu", "Nhóm bất thường cùng chiều (hội chứng)", "Mức độ (nhẹ/vừa/nặng) theo ngưỡng"],
+      "redFlags": ["K+ > 6 mmol/L", "Na < 120 mmol/L", "Đường huyết < 3 mmol/L", "Hb < 70 g/L", "Creatinine tăng nhanh"],
+      "cautions": ["So sánh khác lab dễ sai", "Một giá trị bất thường chưa phải chẩn đoán"]
+    },
+    "cad-drawing": {
+      "label": "Đọc bản vẽ kỹ thuật",
+      "prerequisites": ["Tỉ lệ bản vẽ + đơn vị", "Bộ môn/ hạng mục của bản vẽ"],
+      "sequence": ["Đọc khung tên: dự án, bản vẽ số, tỉ lệ, ngày, người ký", "Trục định vị và cao độ", "Mặt bằng → mặt cắt → chi tiết", "Ký hiệu vật liệu + ghi chú", "Kích thước tổng và kích thước chi tiết (kiểm khớp)", "Bảng khối lượng/thống kê", "Ghi chú nghiệm thu"],
+      "report": ["Hạng mục + cao độ", "Kích thước chính (mm)", "Vật liệu + cấp bê tông/ mác thép", "Điểm chưa rõ cần xác nhận"],
+      "redFlags": ["Kích thước không khép", "Thiếu chi tiết nút giao", "Thiếu ghi chú vật liệu"],
+      "cautions": ["Bản vẽ cũ chưa cập nhật revision", "Đơn vị mm và m lẫn nhau"]
+    },
+    "spreadsheet-model": {
+      "label": "Đọc mô hình bảng tính",
+      "prerequisites": ["Biết vùng input và vùng output", "Kỳ dữ liệu"],
+      "sequence": ["Xem cấu trúc sheet + tên vùng", "Kiểm công thức: tham chiếu tuyệt đối/tương đối", "Kiểm lỗi #REF!/#N/A/#DIV/0!", "Đối chiếu tổng dòng/cột", "Chạy kịch bản thay đổi 1 tham số", "Kiểm định dạng số và đơn vị"],
+      "report": ["Giả định chính", "Công thức trọng yếu", "Điểm gãy (biến nào làm kết quả đổi dấu)"],
+      "redFlags": ["Số cứng nằm trong công thức", "Tổng không khớp chi tiết", "Đơn vị nghìn/triệu lẫn nhau"],
+      "cautions": ["Sửa ô input có thể làm lệch toàn mô hình", "Bản sao không có version"]
+    },
+    "video-timeline": {
+      "label": "Đọc timeline dựng phim",
+      "prerequisites": ["Thông số sequence + fps", "Codec nguồn"],
+      "sequence": ["Kiểm sequence khớp nguồn", "Xem waveform audio (đỉnh ≤ -6 dB)", "Kiểm sync tiếng–hình", "Rà timeline theo lớp: V1 nền, V2 overlay, A1/A2", "Kiểm transition và marker", "Xuất thử 10 giây kiểm chất lượng"],
+      "report": ["Thời lượng + fps", "Thông số export", "Điểm cần sửa (sync, độ phơi sáng, tiếng)"],
+      "redFlags": ["Audio clip 0 dB", "Lệch tiếng > 1 khung", "Màu lệch giữa các clip"],
+      "cautions": ["Preview khác bản xuất", "Codec nguồn VFR gây giật"]
+    },
+    "log-trace": {
+      "label": "Đọc log hệ thống",
+      "prerequisites": ["Mốc thời gian + timezone", "Định danh phiên/ request-id"],
+      "sequence": ["Khoanh khung thời gian sự cố", "Lọc theo mức ERROR/WARN", "Nối các dòng cùng request-id", "Tìm thay đổi cấu hình/triển khai gần đó", "Đối chiếu với lưu lượng/ độ trễ", "Kết luận nguyên nhân gốc + bước kiểm"],
+      "report": ["Thời điểm bắt đầu", "Chuỗi sự kiện theo request-id", "Nguyên nhân gốc và bằng chứng"],
+      "redFlags": ["Bùng lỗi sau deploy", "Hết dung lượng/ kết nối pool", "Chứng chỉ hết hạn"],
+      "cautions": ["Log đã bị xoay vòng", "Giờ lệch giữa các máy chủ"]
+    },
+    "http-exchange": {
+      "label": "Đọc một cặp request/response",
+      "prerequisites": ["Đủ request thô + response thô", "Biết danh tính gửi (ai đăng nhập)"],
+      "sequence": ["Đọc dòng request + header quan trọng (Cookie, Authorization, Content-Type)", "Đọc status + header bảo mật", "So body với trường hợp chuẩn", "Kiểm tính tái lập (gửi lại 2 lần)", "Kết luận tác động thực tế"],
+      "report": ["Endpoint + tham số", "Trạng thái và dữ liệu trả về", "Điều kiện để lặp lại"],
+      "redFlags": ["200 với dữ liệu người khác", "Thiếu kiểm quyền theo đối tượng", "Token không hết hạn"],
+      "cautions": ["Kết luận khi chưa gửi lại", "Bỏ qua WAF/cache làm sai kết quả"]
+    },
+    "financial-statements": {
+      "label": "Đọc báo cáo tài chính",
+      "prerequisites": ["Kỳ báo cáo + đơn vị tiền", "Chuẩn mực áp dụng (VAS/IFRS)"],
+      "sequence": ["Đọc thuyết minh trước để biết chính sách", "Lưu chuyển tiền tệ: dòng tiền hoạt động", "Cân đối kế toán: tài sản – nợ – vốn", "Kết quả kinh doanh: doanh thu → lợi nhuận", "Tính tỉ số: thanh khoản, đòn bẩy, vòng quay", "So 3 kỳ và so ngành"],
+      "report": ["Doanh thu/ lợi nhuận + % thay đổi", "Dòng tiền hoạt động", "Tỉ số trọng yếu + nhận xét"],
+      "redFlags": ["Lợi nhuận dương nhưng dòng tiền âm kéo dài", "Phải thu tăng nhanh hơn doanh thu", "Nợ ngắn hạn vượt tài sản ngắn hạn"],
+      "cautions": ["Số liệu chưa kiểm toán", "So sánh khác chuẩn mực"]
+    },
+    "photo-edit": {
+      "label": "Đọc và chỉnh ảnh",
+      "prerequisites": ["Mục đích cuối (web/ in/ mạng xã hội)", "Profile màu của file gốc"],
+      "sequence": ["Xem histogram: vùng cháy (phải) và vùng đen (trái)", "Kiểm độ phân giải thực và DPI cần dùng", "Xác định chủ thể và vùng cần giữ chi tiết", "Cân trắng và phơi sáng theo histogram, không theo cảm giác", "Tách lớp: nền/ chủ thể/ chỉnh màu cục bộ", "Xuất đúng profile (sRGB cho web, CMYK cho in) và kiểm lại"],
+      "report": ["Thông số file sau xuất (px, DPI, profile)", "Vùng đã chỉnh và lý do", "Giới hạn: chi tiết đã mất do cháy/ nhiễu"],
+      "redFlags": ["Histogram cháy cả một vùng lớn", "Ảnh < 200 dpi cho bản in", "Màu da lệch khi đổi profile"],
+      "cautions": ["Màn hình chưa hiệu chuẩn", "Nén JPEG lặp nhiều lần làm mất chi tiết"]
+    },
+    "audio-mix": {
+      "label": "Đọc bản trộn âm thanh",
+      "prerequisites": ["Đích phát (podcast/ video/ phát thanh)", "Sample rate và bit depth"],
+      "sequence": ["Kiểm đỉnh: ≤ -6 dBFS cho giọng, ≤ -1 dBFS cho master", "Kiểm RMS/ LUFS theo nền tảng (-14 LUFS cho streaming)", "Kiểm noise floor và khoảng lặng", "Kiểm tần số: high-pass 80–100 Hz cho giọng", "Kiểm mono/stereo và pha", "Nghe lại bằng tai nghe và loa nhỏ"],
+      "report": ["Đỉnh/ RMS/ LUFS", "Chuỗi xử lý đã dùng", "Vấn đề còn lại (ù, sibilance, vỡ tiếng)"],
+      "redFlags": ["Đỉnh chạm 0 dBFS", "Ù 50 Hz", "Giọng bị khử ồn quá tay (kim loại)"],
+      "cautions": ["Nghe trên một thiết bị duy nhất dễ sai", "Chuẩn hoá sau limiter làm hỏng động"]
+    },
+    "pcb-schematic": {
+      "label": "Đọc sơ đồ nguyên lý / PCB",
+      "prerequisites": ["Sơ đồ khối chức năng", "Mức điện áp và dòng tải"],
+      "sequence": ["Đọc nguồn trước: đầu vào → bảo vệ → ổn áp", "Đọc khối xử lý và giao tiếp", "Kiểm đường tín hiệu và trở kéo", "Kiểm ERC/ DRC và cảnh báo", "Kiểm khoảng cách an toàn và tản nhiệt", "Đối chiếu BOM với sơ đồ"],
+      "report": ["Điện áp/ dòng từng nhánh", "Linh kiện thay thế tương đương", "Lỗi ERC còn lại và mức ảnh hưởng"],
+      "redFlags": ["Thiếu diode bảo vệ ngược", "Không có trở kéo cho I2C", "Khoảng cách Creepage chưa đạt"],
+      "cautions": ["Sơ đồ cũ chưa cập nhật revision", "Mô phỏng không thay thế đo thực"]
+    },
+    "dashboard": {
+      "label": "Đọc dashboard phân tích",
+      "prerequisites": ["Câu hỏi quyết định mà dashboard phục vụ", "Định nghĩa từng measure"],
+      "sequence": ["Đọc định nghĩa measure trước khi tin số", "Kiểm bộ lọc toàn cục (thời gian, đơn vị)", "Đối chiếu tổng với nguồn gốc", "Xem xu hướng theo thời gian", "So sánh theo chiều (khu vực/ sản phẩm)", "Ghi rõ cỡ mẫu và khoảng thiếu dữ liệu"],
+      "report": ["Số chính + kỳ so sánh", "Bộ lọc đang áp", "Điểm dữ liệu thiếu/ bất thường"],
+      "redFlags": ["Tổng không khớp chi tiết", "Biến động do thay đổi định nghĩa", "Thiếu dữ liệu nhưng vẫn vẽ đường"],
+      "cautions": ["Dashboard cập nhật trễ", "So sánh hai kỳ có định nghĩa khác nhau"]
+    },
+    "map-layer": {
+      "label": "Đọc lớp bản đồ",
+      "prerequisites": ["Hệ toạ độ và phép chiếu", "Tỉ lệ hiển thị"],
+      "sequence": ["Kiểm hệ toạ độ của lớp", "Kiểm kiểu hình học và số đối tượng", "Đọc bảng thuộc tính: trường khoá, đơn vị", "Kiểm topology: chồng lấn, hở, trùng", "Tính diện tích/ chiều dài theo phép chiếu đúng", "Chồng lớp với dữ liệu tham chiếu"],
+      "report": ["Số đối tượng + đơn vị", "Diện tích/ chiều dài tính theo phép chiếu", "Lỗi topology còn lại"],
+      "redFlags": ["Toạ độ lệch hàng trăm mét", "Đa giác tự cắt", "Thuộc tính thiếu khoá"],
+      "cautions": ["Tính diện tích trên hệ toạ độ địa lý (độ) sẽ sai", "Bản đồ nền khác thời điểm"]
+    },
+    "official-letter": {
+      "label": "Đọc văn bản hành chính",
+      "prerequisites": ["Số/ ký hiệu + ngày ban hành", "Cơ quan ban hành + thẩm quyền"],
+      "sequence": ["Đọc thể thức: quốc hiệu, tên cơ quan, số ký hiệu, địa danh ngày tháng", "Đọc trích yếu để biết loại văn bản", "Đọc phần nội dung: căn cứ → quyết định/ yêu cầu", "Tách nghĩa vụ, thời hạn, đối tượng thi hành", "Đọc nơi nhận và hiệu lực", "Kiểm người ký và dấu"],
+      "report": ["Số ký hiệu + ngày + hiệu lực", "Việc phải làm + hạn", "Đơn vị chủ trì và phối hợp"],
+      "redFlags": ["Sai thẩm quyền ban hành", "Hết hiệu lực", "Thiếu căn cứ pháp lý"],
+      "cautions": ["Văn bản bị thay thế bởi văn bản mới cùng nội dung", "Bản photo thiếu dấu/ trang"]
+    },
+    "research-paper": {
+      "label": "Đọc bài báo khoa học",
+      "prerequisites": ["Tạp chí + năm + xung đột lợi ích"],
+      "sequence": ["Abstract: câu hỏi + kết quả chính", "Phương pháp: thiết kế, cỡ mẫu, đối chứng", "Bảng số liệu: đơn vị, cỡ mẫu mỗi ô", "Kết quả: effect size + CI + p", "Hạn chế do tác giả nêu", "Kết luận có vượt dữ liệu không"],
+      "report": ["Thiết kế + cỡ mẫu", "Kết quả chính kèm CI", "Mức độ tin cậy và hạn chế"],
+      "redFlags": ["Không có nhóm chứng", "p-hacking (nhiều so sánh)", "Số liệu không khớp giữa bảng và text"],
+      "cautions": ["Preprint chưa bình duyệt", "Tài trợ bởi bên có lợi ích"]
+    },
+    "print-artwork": {
+      "label": "Đọc file in",
+      "prerequisites": ["Loại in + khổ thành phẩm", "Số màu"],
+      "sequence": ["Kiểm khổ + bleed 3 mm + vùng an toàn", "Kiểm color mode (CMYK/spot)", "Kiểm font đã outline", "Kiểm độ phân giải ảnh ≥ 300 dpi", "Kiểm overprint/ trap", "Xuất PDF/X và kiểm lại"],
+      "report": ["Khổ + bleed", "Số màu", "Lỗi cần sửa trước khi in"],
+      "redFlags": ["Ảnh < 200 dpi", "Đen 4 màu cho chữ nhỏ", "Thiếu bleed"],
+      "cautions": ["Màn hình RGB không đại diện bản in"]
+    }
+  }
+}

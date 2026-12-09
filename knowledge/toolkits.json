@@ -1,0 +1,249 @@
+{
+  "version": "1.0.0",
+  "note": "Bộ công cụ theo ngành: phần mềm/hệ thống, phương pháp, công thức có ký hiệu, checklist bắt buộc, mẫu bàn giao, và cách ĐỌC tài liệu của ngành đó. Dùng qua katz_toolkit (tra) và katz_apply (áp dụng).",
+  "families": {
+    "it-software": {
+      "software": ["git + PR review", "trình soạn IDE + debugger/DAP", "profiler (perf, py-spy, async-profiler)", "trình quản lý phụ thuộc (npm/pnpm/pip/uv)", "CI (GitHub Actions/GitLab CI)", "sentry/tracing (OpenTelemetry)"],
+      "methods": ["TDD: đỏ → xanh → refactor", "phân rã theo use case rồi mới tới lớp", "feature flag thay cho nhánh dài", "reproduce trước khi sửa bug", "đo trước – tối ưu sau (baseline + p95)"],
+      "formulas": [
+        { "name": "Độ phủ test", "expr": "coverage = dòng_được_chạy / tổng_dòng_thực_thi × 100%", "vars": "đo bằng công cụ, không ước lượng" },
+        { "name": "Độ trễ p95", "expr": "p95 = phân vị 95 của mảng latency sau khi bỏ 1% outlier", "vars": "n ≥ 200 mẫu mới đủ tin" },
+        { "name": "Dung lượng ước tính", "expr": "rows = QPS × 86400 × hệ_số_đỉnh; bytes = rows × (kích_thước_dòng + index_overhead ≈ 1.3)", "vars": "hệ_số_đỉnh thường 2–3" }
+      ],
+      "checklist": ["Có ca lỗi (null, timeout, quyền) không?", "Có test biên và test hồi quy?", "Log có đủ để truy vết theo request-id?", "Rollback trong 1 lệnh?", "Đã đo p95 trước/sau?"],
+      "template": "ĐẶC TẢ: mục tiêu → đầu vào/ra → ràng buộc (SLA, dữ liệu) → luồng chính → luồng lỗi → độ đo → kế hoạch phát hành/rollback",
+      "reading": ["Đọc log theo timeline + request-id trước khi đọc code", "Đọc stack trace từ dòng sâu nhất của mã mình", "Đọc đặc tả: tách 'phải' (bắt buộc) khỏi 'nên' (tuỳ chọn)", "Đọc diff theo thứ tự: interface → xử lý lỗi → test"]
+    },
+    "health": {
+      "software": ["bệnh án điện tử/HIS", "thang điểm lâm sàng (NEWS2, PHQ-9, DASS-21)", "danh mục thuốc quốc gia + tra tương tác", "máy xét nghiệm + khoảng tham chiếu", "hình ảnh PACS"],
+      "methods": ["ABCDE khi cấp cứu", "chẩn đoán phân biệt theo xác suất tiền nghiệm", "bậc thang xử trí: theo dõi → điều trị → chuyển tuyến", "nguyên tắc 'không gây hại' khi thiếu dữ liệu"],
+      "formulas": [
+        { "name": "Liều theo cân nặng", "expr": "liều = mg/kg × cân_nặng(kg); tổng/ngày chia số lần", "vars": "luôn kiểm chức năng gan/thận + chống chỉ định" },
+        { "name": "BMI", "expr": "BMI = cân_nặng(kg) / chiều_cao(m)^2", "vars": "ngưỡng châu Á: ≥23 thừa cân, ≥25 béo phì" },
+        { "name": "eGFR (CKD-EPI rút gọn)", "expr": "eGFR ≈ 141 × min(Scr/κ,1)^α × max(Scr/κ,1)^-1.209 × 0.993^tuổi", "vars": "κ, α khác nhau theo giới; dùng để chỉnh liều" }
+      ],
+      "checklist": ["Dấu sinh tồn + thời điểm khởi phát?", "Dị ứng/tương tác thuốc?", "Đã loại nguyên nhân nguy hiểm trước khi kết luận?", "Mốc cần khám lại/chuyển tuyến ghi rõ chưa?", "Có yếu tố cần hỏi thêm (thai, suy thận, rượu)?"],
+      "template": "TÓM TẮT LÂM SÀNG: lý do vào → dấu hiệu chính (số đo) → chẩn đoán phân biệt kèm xác suất → xử trí từng bậc → mốc theo dõi/chuyển tuyến",
+      "reading": ["Đọc kết quả xét nghiệm: so với khoảng tham chiếu + xu hướng qua các lần", "Đọc đơn thuốc: hoạt chất → liều → số lần → thời gian → tương tác", "Đọc nghiên cứu: cỡ mẫu, nhóm chứng, khoảng tin cậy, tiêu chí loại trừ"]
+    },
+    "education": {
+      "software": ["LMS (Moodle/Google Classroom)", "ngân hàng câu hỏi + ma trận đề", "công cụ trình chiếu/tương tác (Kahoot, Padlet)", "bảng rubric"],
+      "methods": ["Bloom để viết mục tiêu đo được", "backward design: mục tiêu → đánh giá → hoạt động", "scaffolding + zone of proximal development", "feedback vòng ngắn (2 sao + 1 mong đợi)"],
+      "formulas": [
+        { "name": "Thời lượng hoạt động", "expr": "tổng_phút = Σ(phút_mở + phút_thân + phút_kết) ≤ thời_lượng_tiết", "vars": "chừa 10% dự phòng" },
+        { "name": "Độ khó câu hỏi", "expr": "p = số_làm_đúng / tổng_số_làm", "vars": "0.3–0.7 là vùng phân biệt tốt" },
+        { "name": "Độ phân biệt", "expr": "D = p_nhóm_cao − p_nhóm_thấp", "vars": "D ≥ 0.3 dùng được; D < 0.1 nên bỏ" }
+      ],
+      "checklist": ["Mục tiêu có động từ đo được?", "Hoạt động khớp mục tiêu và khớp thời gian?", "Có đánh giá giữa bài để chỉnh?", "Có phân hoá cho học viên yếu/khá?", "Học liệu phát trước hay sau?"],
+      "template": "GIÁO ÁN: mục tiêu (Bloom) → học liệu → tiến trình phút-theo-phút → câu hỏi kiểm tra → bài tập về nhà → ghi chú phân hoá",
+      "reading": ["Đọc chuẩn đầu ra: tách động từ hành vi khỏi nội dung", "Đọc đề thi: đối chiếu ma trận mức độ nhận thức", "Đọc bài làm: tìm lỗi hệ thống thay vì sửa từng câu"]
+    },
+    "finance": {
+      "software": ["bảng tính (Excel/Sheets) + Pivot", "ERP/kế toán (MISA, Fast, SAP)", "công cụ hoá đơn điện tử + chữ ký số", "cổng tra cứu thuế"],
+      "methods": ["lập dòng tiền 3 kịch bản (cơ sở/lạc quan/bi quan)", "phân tích độ nhạy một biến", "đối chiếu chứng từ – sổ – báo cáo", "phân loại chi phí cố định/biến đổi trước khi quyết"],
+      "formulas": [
+        { "name": "NPV", "expr": "NPV = Σ CFt / (1+r)^t − I0", "vars": "r = chi phí vốn; t theo năm" },
+        { "name": "IRR", "expr": "IRR: r sao cho NPV = 0", "vars": "so với r ngưỡng; dự án thường IRR > r + 3–5%" },
+        { "name": "Điểm hoà vốn", "expr": "Q* = FC / (P − VC)", "vars": "FC định phí, P giá bán, VC biến phí/đơn vị" },
+        { "name": "DSCR", "expr": "DSCR = dòng_tiền_hoạt_động / nghĩa_vụ_nợ_trong_kỳ", "vars": "<1.2 là căng" }
+      ],
+      "checklist": ["Đã tách lãi ròng khỏi dòng tiền chưa?", "Thuế và lạm phát có trong mô hình?", "Kỳ hạch toán khớp kỳ chứng từ?", "Có kịch bản xấu nhất và điểm gãy?", "Số liệu có nguồn hay là giả định?"],
+      "template": "MÔ HÌNH: giả định (thị trường, giá, sản lượng) → doanh thu → chi phí → EBITDA → dòng tiền → NPV/IRR → độ nhạy → khuyến nghị kèm điều kiện đổi ý",
+      "reading": ["Đọc báo cáo tài chính theo thứ tự: dòng tiền → cân đối → kết quả kinh doanh", "Đọc hợp đồng vay: lãi suất thả nổi, phí phạt trả trước, điều kiện bảo đảm", "Đọc chứng từ: số, ngày, người ký, đối tượng, số tiền bằng chữ"]
+    },
+    "marketing-sales": {
+      "software": ["GA4/Matomo", "CRM (HubSpot/Bitrix24)", "quảng cáo: Meta/Google/TikTok Ads", "A/B test tool", "email automation"],
+      "methods": ["ICP + JTBD để chọn tệp", "AARRR để tìm nút thắt phễu", "thông điệp 1 lợi ích – 1 bằng chứng – 1 hành động", "xử lý phản đối theo nguyên tắc: hiểu → xác nhận → dẫn chứng"],
+      "formulas": [
+        { "name": "CAC", "expr": "CAC = tổng_chi_phí_thu_hút / số_khách_mới", "vars": "tính theo kênh, không gộp" },
+        { "name": "ROAS", "expr": "ROAS = doanh_thu / chi_phí_quảng_cáo", "vars": "hoà vốn khi ROAS ≥ 1/biên_gộp" },
+        { "name": "CVR", "expr": "CVR = chuyển_đổi / phiên × 100%", "vars": "chia theo nguồn và thiết bị" },
+        { "name": "LTV", "expr": "LTV = ARPU × tuổi_thọ_trung_bình(tháng)", "vars": "so LTV/CAC ≥ 3 mới mở rộng" }
+      ],
+      "checklist": ["Tệp khách có tiêu chí loại rõ?", "KPI gắn doanh thu hay chỉ vanity?", "Có bằng chứng (số, case) cho thông điệp?", "Đã tính chi phí thu hút vào giá?", "Có phương án dừng lỗ theo ngưỡng nào?"],
+      "template": "BRIEF: mục tiêu số → tệp + nỗi đau → 3 phương án thông điệp → kênh + định dạng → ngân sách/tuần → KPI + ngưỡng dừng",
+      "reading": ["Đọc báo cáo quảng cáo: tách chi phí, tần suất, chất lượng tệp", "Đọc phản hồi khách: gom theo lý do mua/không mua", "Đọc đối thủ: giá, cam kết, bằng chứng họ dùng"]
+    },
+    "construction": {
+      "software": ["CAD/BIM (AutoCAD, Revit)", "bảng khối lượng (QS)", "máy toàn đạc/nivô", "máy đo cường độ, kiểm tra mối hàn"],
+      "methods": ["bóc khối lượng theo cấu kiện trước khi lập tiến độ", "trình tự thi công theo nguyên tắc từ dưới lên, từ kết cấu tới hoàn thiện", "nghiệm thu theo mốc dừng (hold point)", "kiểm tra an toàn trước khi vào ca (toolbox meeting)"],
+      "formulas": [
+        { "name": "Thể tích bê tông", "expr": "V = dài × rộng × dày (m3), nhân hệ số hao hụt 1.02–1.05", "vars": "khối lượng đặt hàng = V × hệ số" },
+        { "name": "Cường độ chịu nén mẫu", "expr": "R = P / A (MPa)", "vars": "P lực phá huỷ (N), A diện tích mẫu (mm2)" },
+        { "name": "Độ võng dầm (sơ bộ)", "expr": "f = 5wL^4 / (384EI)", "vars": "so giới hạn L/250 hoặc L/360" }
+      ],
+      "checklist": ["Hệ số an toàn đã áp chưa?", "Đơn vị khớp (mm/m, kN/kg)?", "Trình tự thi công có gây phá dỡ không?", "Có biện pháp an toàn và LOTO?", "Mốc nghiệm thu đã ghi trong biên bản?"],
+      "template": "HỒ SƠ THI CÔNG: bản vẽ + bảng khối lượng (mã, mô tả, ĐV, KL) → biện pháp thi công → tiến độ theo tuần → an toàn → nghiệm thu",
+      "reading": ["Đọc bản vẽ: tỉ lệ → trục/định vị → cao độ → chi tiết cấu kiện → ghi chú vật liệu", "Đọc tiêu chuẩn: phân biệt cấp bắt buộc và khuyến nghị", "Đọc biên bản nghiệm thu: mốc nào đã ký, mốc nào còn treo"]
+    },
+    "design": {
+      "software": ["Figma/Sketch", "hệ thống thiết kế (tokens, components)", "kiểm tra tương phản (Stark, WebAIM)", "công cụ đo lưới/khoảng cách"],
+      "methods": ["job story → luồng → trạng thái → wireframe", "kiểm tra 5 trạng thái: rỗng, đang tải, lỗi, thành công, thiếu quyền", "kiểm khả dụng theo heuristic Nielsen", "mobile-first rồi mở rộng"],
+      "formulas": [
+        { "name": "Tương phản WCAG", "expr": "CR = (L1 + 0.05) / (L2 + 0.05)", "vars": "≥4.5:1 cho chữ thường, ≥3:1 cho chữ lớn" },
+        { "name": "Lưới cột", "expr": "cột = (rộng_khả_dụng − gutter×(n−1)) / n", "vars": "n = 4/8/12 cột" },
+        { "name": "Nhịp dọc", "expr": "khoảng_cách = n × base (base = 4 hoặc 8 px)", "vars": "tránh giá trị lẻ" }
+      ],
+      "checklist": ["Đủ trạng thái lỗi/rỗng/đang tải?", "Có đường quay lại và hoàn tác?", "Nhãn nút nói hành động, không nói 'OK'?", "Tương phản và cỡ chạm (≥44px) đạt?", "Nội dung dài tiếng Việt có vỡ layout?"],
+      "template": "BÀN GIAO: mục tiêu người dùng → luồng (bước) → wireframe mô tả bằng chữ → design tokens → checklist kiểm trước khi dev",
+      "reading": ["Đọc yêu cầu: tách người dùng khỏi giải pháp họ đề xuất", "Đọc dữ liệu sử dụng: đường đi, điểm rơi, tỉ lệ thoát", "Đọc góp ý: gom theo chủ đề thay vì sửa từng ý lẻ"]
+    },
+    "legal": {
+      "software": ["cơ sở dữ liệu văn bản (vbpl.vn)", "bảng so sánh điều khoản", "công cụ đối chiếu hiệu lực văn bản", "kho mẫu hợp đồng nội bộ"],
+      "methods": ["IRAC: Issue → Rule → Application → Conclusion", "bảng rủi ro đối ứng (nghĩa vụ bên này ↔ quyền bên kia)", "kiểm tra thứ bậc và hiệu lực văn bản trước khi trích", "phân biệt điều khoản bắt buộc và điều khoản thoả thuận"],
+      "formulas": [
+        { "name": "Thời hạn", "expr": "hạn = ngày_bắt_đầu + N ngày làm việc (không tính ngày nghỉ theo luật)", "vars": "ghi rõ cách tính trong hợp đồng" },
+        { "name": "Mức phạt vi phạm", "expr": "phạt ≤ 8% giá_trị_nghĩa_vụ_bị_vi_phạm (hợp đồng thương mại)", "vars": "kiểm luật chuyên ngành có trần khác" },
+        { "name": "Lãi chậm trả", "expr": "lãi = nợ × lãi_suất_ngân_hàng_nhà_nước × số_ngày_chậm / 365", "vars": "theo thoả thuận nhưng không vượt trần luật" }
+      ],
+      "checklist": ["Văn bản còn hiệu lực tại thời điểm áp dụng?", "Đúng thẩm quyền và hình thức?", "Nghĩa vụ hai bên có đối ứng?", "Có điều khoản giải quyết tranh chấp + luật áp dụng?", "Thời hạn và chế tài đã đủ rõ để thi hành?"],
+      "template": "Ý KIẾN PHÁP LÝ: câu hỏi → căn cứ (số hiệu, điều, hiệu lực) → phân tích áp dụng → rủi ro theo mức → khuyến nghị + điều khoản mẫu",
+      "reading": ["Đọc văn bản: phạm vi điều chỉnh → định nghĩa → nghĩa vụ → chế tài → hiệu lực", "Đọc hợp đồng: đối tượng → giá/thanh toán → thời hạn → bảo đảm → chấm dứt → tranh chấp", "Đọc để tìm 'phải/không được' và mốc thời gian trước, chi tiết sau"]
+    },
+    "public-admin": {
+      "software": ["cổng dịch vụ công", "hệ thống văn bản điều hành", "kho biểu mẫu", "sổ theo dõi hồ sơ"],
+      "methods": ["một cửa: một đầu mối, một bộ hồ sơ", "kiểm tra thẩm quyền trước khi nhận", "đếm ngược thời hạn xử lý theo ngày làm việc", "phân loại hồ sơ đủ/thiếu ngay tại quầy"],
+      "formulas": [
+        { "name": "Thời hạn xử lý", "expr": "hạn = ngày_nhận + số_ngày_theo_quy_định (ngày làm việc)", "vars": "trừ ngày lễ theo lịch công bố" },
+        { "name": "Tỉ lệ đúng hạn", "expr": "tỉ lệ = hồ_sơ_xong_đúng_hạn / tổng_hồ_sơ × 100%", "vars": "đo theo tháng" }
+      ],
+      "checklist": ["Đúng thẩm quyền chưa?", "Đủ thành phần hồ sơ theo danh mục?", "Biểu mẫu đúng phiên bản hiện hành?", "Đã ghi biên nhận + hẹn trả?", "Có kênh tra cứu tiến độ?"],
+      "template": "CHECKLIST HỒ SƠ: tên thủ tục → căn cứ → thành phần (1,2,3…) → số bản → thời hạn → lệ phí → nơi nộp → mẫu đơn",
+      "reading": ["Đọc thủ tục: thành phần hồ sơ + mốc thời gian + thẩm quyền", "Đọc văn bản đến: số, ngày, cơ quan, việc cần làm, hạn", "Đọc để phát hiện mâu thuẫn giữa quy định và thực tế xử lý"]
+    },
+    "media": {
+      "software": ["phần mềm dựng (Premiere/DaVinci)", "ghi âm + xử lý tiếng", "kho ảnh/tư liệu có bản quyền", "lịch biên tập"],
+      "methods": ["cấu trúc 3 hồi cho video ngắn: móc → thân → chốt", "kiểm chứng 2 nguồn độc lập", "phỏng vấn: mở → đào → đối chiếu", "shot list theo phân cảnh"],
+      "formulas": [
+        { "name": "Nhịp dựng", "expr": "số_điểm_cắt = thời_lượng_giây / độ_dài_trung_bình_1_cảnh", "vars": "video ngắn: 1.5–3 s/cảnh" },
+        { "name": "Độ dài đọc", "expr": "số_từ ≈ thời_lượng_giây × 2.5 (tiếng Việt)", "vars": "dùng để viết voice-over khớp thời lượng" }
+      ],
+      "checklist": ["Mỗi số liệu có nguồn + năm?", "Có tiếng nói đối lập?", "Bản quyền hình/tiếng đã rõ?", "Tiêu đề có khớp nội dung (không giật tít sai)?", "Đã nghe lại toàn bộ bằng tai người?"],
+      "template": "DÀN Ý: hook (5 s) → vấn đề + bằng chứng → diễn biến → đối chiếu → kết + việc cần làm; phụ lục nguồn",
+      "reading": ["Đọc nguồn: ai nói, nói khi nào, lợi ích của họ là gì", "Đọc tài liệu gốc thay vì bài viết lại", "Đọc bản thảo: cắt câu không mang thông tin"]
+    },
+    "hospitality": {
+      "software": ["PMS đặt phòng", "POS nhà hàng", "sổ tay HACCP + nhiệt kế", "công cụ quản lý review"],
+      "methods": ["lịch trình theo giờ có buffer di chuyển", "yield management theo mùa", "kiểm nhiệt độ 2 giờ/lần với thực phẩm", "xử lý phàn nàn: xin lỗi → khắc phục ngay → bù đắp → phòng ngừa"],
+      "formulas": [
+        { "name": "RevPAR", "expr": "RevPAR = ADR × công_suất_phòng", "vars": "ADR = doanh thu phòng / số phòng bán" },
+        { "name": "Food cost", "expr": "food_cost% = giá_vốn_nguyên_liệu / doanh_thu_F&B × 100%", "vars": "mục tiêu 28–35%" },
+        { "name": "Định lượng khẩu phần", "expr": "gram/phần = tổng_nguyên_liệu / số_phần; hao hụt sơ chế 10–25%", "vars": "ghi rõ trước/sau sơ chế" }
+      ],
+      "checklist": ["Giờ mở cửa/mùa đã kiểm?", "Có phương án dự phòng thời tiết/trễ chuyến?", "Chi phí ẩn (phí dịch vụ, tip, thuế) đã tính?", "Nhiệt độ bảo quản đạt?", "Phân công ca có người chịu trách nhiệm?"],
+      "template": "LỊCH TRÌNH: giờ → hoạt động → di chuyển (phút) → chi phí/khách → phương án B → đầu mối liên hệ",
+      "reading": ["Đọc review: gom theo chủ đề lặp lại ≥3 lần mới hành động", "Đọc hợp đồng tour: điều kiện huỷ, phụ thu, bảo hiểm", "Đọc bảng thành phần: dị ứng và thay thế"]
+    },
+    "transport": {
+      "software": ["định vị + giám sát hành trình", "lịch bảo dưỡng", "phần mềm tính cước", "nhật ký lái"],
+      "methods": ["tính lộ trình theo thời gian thực tế, không theo lý thuyết", "kiểm tra tải và phân bổ trước khi chạy", "nghỉ bắt buộc theo giờ lái", "kiểm tra 5 điểm trước chuyến"],
+      "formulas": [
+        { "name": "Chi phí chuyến", "expr": "chi_phí = quãng_đường × (lít/100km × giá_nhiên_liệu/100) + phí đường + lương_lái + khấu_hao", "vars": "cộng 10% dự phòng" },
+        { "name": "Thời gian chuyến", "expr": "giờ = quãng_đường / tốc_độ_trung_bình + giờ_bốc_dỡ + giờ_nghỉ", "vars": "tốc độ trung bình thực tế thấp hơn giới hạn 15–25%" }
+      ],
+      "checklist": ["Tải trọng và phân bố hàng?", "Giờ lái liên tục và nghỉ?", "Nhiên liệu dự phòng?", "Giấy tờ/hàng hoá hợp lệ?", "Phương án khi tắc đường/hỏng xe?"],
+      "template": "KẾ HOẠCH CHUYẾN: điểm đi/đến → lộ trình + km → thời gian từng chặng → chi phí → rủi ro + phương án → liên hệ",
+      "reading": ["Đọc lệnh điều vận: hàng, tải, giờ, điểm giao", "Đọc biển báo/quy định tuyến: cấm tải, giờ cấm", "Đọc hoá đơn nhiên liệu: đối chiếu định mức tiêu thụ"]
+    },
+    "agriculture": {
+      "software": ["sổ theo dõi mùa vụ", "cảm biến độ ẩm/nhiệt", "danh mục thuốc BVTV được phép", "nhật ký VietGAP"],
+      "methods": ["lịch vụ theo giai đoạn sinh trưởng", "IPM: theo dõi ngưỡng gây hại trước khi phun", "luân canh để cắt vòng sâu bệnh", "ghi nhật ký để truy xuất"],
+      "formulas": [
+        { "name": "Lượng giống", "expr": "kg/ha = mật_độ(cây/m2) × 10.000 × khối_lượng_1000_hạt / 1.000.000 / tỉ_lệ_nảy_mầm", "vars": "làm tròn lên, cộng 10% dự phòng" },
+        { "name": "Pha thuốc", "expr": "lượng_thuốc = liều_khuyến_cáo(L/ha) × lượng_nước(L) / 100", "vars": "không tăng liều khi hiệu quả kém — kiểm kỹ thuật phun" },
+        { "name": "Năng suất", "expr": "năng_suất(tấn/ha) = số_cây/ha × số_quả/cây × khối_lượng_quả(kg) / 1000", "vars": "trừ tỉ lệ hao hụt thu hoạch" }
+      ],
+      "checklist": ["Thời gian cách ly thuốc đã đủ trước thu hoạch?", "Liều có đơn vị rõ (ml/L hay L/ha)?", "Đã tính thất thoát và tỉ lệ nảy mầm?", "Có nhật ký phun/thu hoạch?", "Nước tưới đủ theo giai đoạn?"],
+      "template": "LỊCH VỤ: giai đoạn → ngày sau gieo → việc làm → vật tư + liều → nước → ghi chú thời tiết",
+      "reading": ["Đọc nhãn thuốc: hoạt chất, liều, thời gian cách ly, độ độc", "Đọc kết quả đất/nước: pH, EC, chỉ tiêu vượt ngưỡng", "Đọc tiêu chuẩn VietGAP: điều kiện bắt buộc vs khuyến nghị"]
+    },
+    "research": {
+      "software": ["R/Python (statsmodels, scipy)", "quản lý tài liệu tham khảo (Zotero)", "sổ ghi thí nghiệm", "công cụ tiền đăng ký (OSF)"],
+      "methods": ["tiền đăng ký giả thuyết trước khi thu thập", "đối chứng + mù hoá khi có thể", "tính cỡ mẫu trước khi chạy", "phân tích độ nhạy và tái lập"],
+      "formulas": [
+        { "name": "Cỡ mẫu (so 2 trung bình)", "expr": "n = 2(z_{1-α/2} + z_{1-β})^2 σ^2 / Δ^2", "vars": "α=0.05 → 1.96; power 80% → 0.84" },
+        { "name": "Khoảng tin cậy 95%", "expr": "CI = x̄ ± 1.96 × s/√n", "vars": "n nhỏ dùng t-distribution" },
+        { "name": "Cohen's d", "expr": "d = (x̄1 − x̄2) / s_pooled", "vars": "0.2 nhỏ, 0.5 vừa, 0.8 lớn" }
+      ],
+      "checklist": ["Giả thuyết có thể bị bác bỏ?", "Có nhóm đối chứng?", "Cỡ mẫu tính trước?", "Đã ghi mọi bước để tái lập?", "Kết luận có vượt dữ liệu?"],
+      "template": "THIẾT KẾ: câu hỏi → giả thuyết (H0/H1) → biến + cách đo → cỡ mẫu → quy trình → phân tích dự kiến → rủi ro sai lệch",
+      "reading": ["Đọc bài báo: abstract → phương pháp → bảng số liệu → hạn chế (đừng đọc kết luận trước)", "Đọc bảng: đơn vị, cỡ mẫu mỗi ô, dấu ý nghĩa", "Đọc để tìm xung đột lợi ích và nguồn tài trợ"]
+    },
+    "hr-pm": {
+      "software": ["ATS tuyển dụng", "bảng theo dõi tiến độ (Jira/Trello/MS Project)", "mẫu JD + rubric", "công cụ khảo sát nội bộ"],
+      "methods": ["STAR khi phỏng vấn hành vi", "rubric có trọng số, chấm độc lập trước khi hội ý", "WBS → đường găng → buffer", "retrospective theo nguyên tắc an toàn tâm lý"],
+      "formulas": [
+        { "name": "Chi phí tuyển", "expr": "cost_per_hire = (chi_phí_nguồn + thời_gian_phỏng_vấn × lương/giờ + dịch_vụ) / số_người_nhận_việc", "vars": "đo theo quý" },
+        { "name": "SPI/CPI", "expr": "SPI = giá_trị_đạt/giá_trị_kế_hoạch; CPI = giá_trị_đạt/chi_phí_thực", "vars": "<0.9 là cảnh báo" },
+        { "name": "Thời lượng có buffer", "expr": "thời_lượng = ước_lượng_lạc_quan + 0.5×(bi_quan − lạc_quan)", "vars": "PERT" }
+      ],
+      "checklist": ["Tiêu chí chấm được bằng thang điểm?", "Câu hỏi phỏng vấn tách được người giỏi/không?", "Có đường găng và buffer?", "Rủi ro nào chưa có người chịu trách nhiệm?", "Đo lường sau 30-60-90 ngày?"],
+      "template": "KẾ HOẠCH: mục tiêu đo được → phạm vi + không làm gì → WBS → mốc + đường găng → nguồn lực → rủi ro + đối ứng → báo cáo tuần",
+      "reading": ["Đọc CV: tách kết quả đo được khỏi mô tả nhiệm vụ", "Đọc báo cáo tiến độ: so mốc thực tế với kế hoạch, đừng đọc % hoàn thành", "Đọc phản hồi nhân sự: gom theo chủ đề và tần suất"]
+    },
+    "supply-chain": {
+      "software": ["ERP/WMS", "cổng hải quan điện tử", "bảng theo dõi lô hàng", "công cụ tính cước"],
+      "methods": ["phân loại ABC/XYZ để đặt mức tồn", "chọn incoterm theo mức kiểm soát mong muốn", "đánh giá nhà cung cấp theo QCDS", "kiểm tra bộ chứng từ trước khi khai"],
+      "formulas": [
+        { "name": "Điểm đặt hàng lại", "expr": "ROP = nhu_cầu_ngày × lead_time_ngày + tồn_an_toàn", "vars": "tồn an toàn = z × σ_nhu_cầu × √lead_time" },
+        { "name": "EOQ", "expr": "EOQ = √(2DS / H)", "vars": "D nhu cầu năm, S chi phí đặt, H chi phí lưu kho/đơn vị" },
+        { "name": "Vòng quay tồn", "expr": "vòng_quay = giá_vốn_hàng_bán / tồn_kho_trung_bình", "vars": "càng cao càng ít ứ vốn" }
+      ],
+      "checklist": ["Incoterm có khớp người chịu rủi ro?", "Lead time đã gồm thông quan + nội địa?", "Bộ chứng từ đủ (invoice, packing, B/L, C/O)?", "Mã HS đúng để tính thuế?", "Có phương án khi tắc cảng/thiếu container?"],
+      "template": "PHƯƠNG ÁN: tuyến + phương thức → lead time từng chặng → chi phí từng khoản → incoterm → rủi ro + bảo hiểm → mức tồn",
+      "reading": ["Đọc vận đơn: người gửi/nhận, cảng, số container, điều kiện cước", "Đọc tờ khai: mã HS, trị giá, thuế suất", "Đọc hợp đồng NCC: điều kiện giao, phạt trễ, bảo hành"]
+    }
+  },
+  "professionTools": {
+    "lap-trinh-vien": ["debugger + breakpoint có điều kiện", "test runner + coverage", "git bisect khi tìm hồi quy"],
+    "ky-su-ai": ["notebook thí nghiệm (seed cố định)", "confusion matrix + PR curve", "kiểm tra rò rỉ dữ liệu trước khi báo cáo"],
+    "bac-si-da-khoa": ["bộ dụng cụ khám (huyết áp, SpO2, nhiệt kế)", "thang NEWS2", "danh mục thuốc + tra tương tác"],
+    "duoc-si": ["bảng tương tác thuốc", "máy đếm/pha chế", "công cụ tính liều theo cân nặng và chức năng thận"],
+    "giang-vien-dai-hoc": ["đề cương + rubric", "ngân hàng câu hỏi", "LMS để giao bài và chấm"],
+    "giao-vien-pho-thong": ["giáo án theo tiết", "ma trận đề", "phiếu học tập phân hoá"],
+    "chuyen-vien-tai-chinh": ["mô hình 3 kịch bản", "phân tích độ nhạy", "bảng dòng tiền theo tháng"],
+    "ke-toan-kiem-toan": ["hệ thống tài khoản", "bảng đối chiếu công nợ", "checklist chứng từ theo vòng"],
+    "chuyen-vien-marketing": ["GA4 + UTM", "A/B test", "bảng ngân sách theo kênh"],
+    "nhan-vien-kinh-doanh": ["CRM + kịch bản gọi", "bảng xử lý phản đối", "tiêu chí loại khách"],
+    "ky-su-xay-dung": ["bảng khối lượng", "máy toàn đạc", "biên bản nghiệm thu theo mốc"],
+    "kien-truc-su": ["CAD/BIM", "bảng tra quy chuẩn (thoát hiểm, cháy)", "mô hình 3D để kiểm công năng"],
+    "nha-thiet-ke-do-hoa": ["Figma + tokens", "kiểm tương phản", "preset in (bleed, CMYK)"],
+    "luat-su": ["vbpl.vn tra hiệu lực", "bảng rủi ro đối ứng", "kho điều khoản mẫu"],
+    "ky-su-du-lieu": ["SQL + explain plan", "kiểm tra chất lượng dữ liệu (null/trùng)", "lineage + lịch chạy"],
+    "chuyen-vien-an-ninh-mang": ["scanner (nuclei/nmap)", "proxy/burp", "khung CVSS + bằng chứng tái lập"],
+    "quan-tri-vien-he-thong": ["runbook", "giám sát + alert", "bài kiểm tra phục hồi sao lưu"],
+    "dieu-duong-vien": ["bảng theo dõi sinh tồn", "thang đau VAS", "checklist dùng thuốc 5 đúng"],
+    "bac-si-nha-khoa": ["X-quang/CBCT", "bảng tra túi nha chu", "bộ dụng cụ vô khuẩn"],
+    "chuyen-vien-tam-ly": ["bộ thang đo chuẩn hoá (PHQ-9, DASS-21)", "biểu mẫu đồng thuận", "sổ theo dõi phiên"],
+    "ky-thuat-vien-xet-nghiem": ["quy trình lấy mẫu", "khoảng tham chiếu", "kiểm chuẩn nội bộ (QC)"],
+    "giao-vien-mam-non": ["kế hoạch hoạt động 20–30 phút", "danh sách vật liệu an toàn", "bảng quan sát trẻ"],
+    "nha-nghien-cuu-khoa-hoc": ["sổ thí nghiệm + tiền đăng ký", "R/Python + notebook", "công cụ trích dẫn"],
+    "chuyen-vien-dao-tao": ["khảo sát trước/sau", "bài kiểm tra năng lực", "kịch bản thực hành"],
+    "chuyen-vien-nhan-su": ["ATS + rubric", "bộ câu hỏi STAR", "bảng lương/thang bậc"],
+    "quan-ly-du-an": ["WBS + đường găng", "bảng rủi ro", "báo cáo tuần theo mốc"],
+    "chuyen-vien-chuoi-cung-ung": ["ABC/XYZ", "bảng tồn an toàn", "scorecard nhà cung cấp"],
+    "chuyen-vien-xuat-nhap-khau": ["bộ chứng từ mẫu", "bảng mã HS", "cổng khai hải quan"],
+    "ky-su-co-khi": ["CAD + dung sai", "máy đo (thước panme, đồng hồ so)", "bảng tra vật liệu"],
+    "ky-su-dien-dien-tu": ["sơ đồ nguyên lý", "đồng hồ vạn năng + ampe kìm", "bảng chọn CB/dây"],
+    "ky-su-hoa-hoc": ["cân bằng vật chất", "thiết bị đo pH/nhiệt/áp", "MSDS + quy trình an toàn"],
+    "ky-su-moi-truong": ["bảng tải lượng", "thiết bị lấy mẫu", "bảng tra QCVN"],
+    "tham-phan-kiem-sat-vien": ["bảng đánh giá chứng cứ", "khung thời hạn tố tụng", "biểu mẫu quyết định"],
+    "cong-chung-vien": ["checklist hồ sơ", "máy scan + lưu trữ", "bảng kiểm năng lực chủ thể"],
+    "can-bo-cong-chuc": ["danh mục thủ tục", "kho biểu mẫu", "sổ theo dõi hồ sơ"],
+    "chuyen-vien-hanh-chinh": ["SOP + biểu mẫu", "bảng theo dõi công việc", "hệ thống lưu trữ"],
+    "nha-bao-phong-vien": ["máy ghi âm + micro", "bảng kiểm chứng nguồn", "kho tư liệu có bản quyền"],
+    "bien-tap-vien": ["style guide nội bộ", "checklist biên tập", "công cụ so sánh phiên bản"],
+    "dao-dien-quay-phim": ["shot list + storyboard", "máy quay + ống kính", "phần mềm dựng"],
+    "nhac-si-ca-si": ["DAW + MIDI", "máy đếm nhịp/BPM", "bảng quãng giọng"],
+    "huong-dan-vien-du-lich": ["lịch trình theo giờ", "bảng chi phí", "phương án thời tiết"],
+    "quan-ly-khach-san-nha-hang": ["PMS + POS", "sổ HACCP", "bảng RevPAR"],
+    "dau-bep-chuyen-nghiep": ["công thức chuẩn hoá gram/phần", "nhiệt kế thực phẩm", "bảng hao hụt sơ chế"],
+    "phi-cong-tiep-vien": ["checklist chuyến bay", "bảng tải/nhiên liệu", "quy trình khẩn nguy"],
+    "tai-xe-van-tai": ["định vị + nhật ký lái", "bảng tính cước", "checklist 5 điểm trước chuyến"],
+    "ky-su-nong-nghiep": ["lịch vụ theo giai đoạn", "bảng liều thuốc + cách ly", "nhật ký VietGAP"],
+    "tho-dien-bao-tri": ["đồng hồ đo cách điện", "LOTO", "lịch bảo trì định kỳ"],
+    "tho-co-khi-han": ["máy hàn + thông số dòng", "kiểm tra mối hàn (siêu âm/thẩm thấu)", "bảng mác que"],
+    "truyen-thong-giao-duc-bac-si": ["kịch bản tư vấn", "tài liệu hình ảnh dễ hiểu", "bảng câu hỏi thường gặp"],
+    "kien-truc-su-noi-that": ["mặt bằng nội thất + kích thước thông thuỷ", "bảng vật liệu", "checklist lối thoát hiểm"]
+  }
+}

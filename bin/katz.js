@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+/**
+ * CLI cài Katz cho mọi AI desktop.
+ *
+ *   katz doctor                 xem client nào có trên máy và trạng thái
+ *   katz install                cài cho tất cả client phát hiện được
+ *   katz install --targets claude-desktop,cursor
+ *   katz install --dry-run      chỉ in kế hoạch, không ghi
+ *   katz uninstall              gỡ mục katz khỏi mọi cấu hình
+ *   katz prompt [--target claude|chatgpt|compact]   xuất bộ luật
+ *   katz serve                  chạy MCP server (stdio) — dùng khi tự cấu hình
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import { TARGETS, detect, installAll } from '../lib/install.js'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.dirname(here)
+const MCP = path.join(root, 'mcp.js')
+const NODE = resolveNode()
+
+/**
+ * Chọn node "bền" để ghi vào cấu hình client: ưu tiên KATZ_NODE, rồi node
+ * trong PATH (sống độc lập với runtime của harness), cuối cùng là node đang chạy.
+ * @returns {string} đường dẫn node tuyệt đối.
+ */
+function resolveNode() {
+  if (typeof process.env.KATZ_NODE === 'string' && process.env.KATZ_NODE.length > 0) return process.env.KATZ_NODE
+  const exe = process.platform === 'win32' ? 'node.exe' : 'node'
+  for (const dir of (process.env.PATH ?? '').split(path.delimiter)) {
+    if (dir.length === 0) continue
+    const candidate = path.join(dir, exe)
+    try {
+      if (fs.existsSync(candidate) && !candidate.includes(`${path.sep}dsh-runtimes${path.sep}`)) return candidate
+    } catch {
+      // bỏ qua đường dẫn lỗi
+    }
+  }
+  return process.execPath
+}
+
+function parseArgs(argv) {
+  const args = { _: [] }
+  for (let i = 0; i < argv.length; i++) {
+    const token = argv[i]
+    if (token.startsWith('--')) {
+      const key = token.slice(2)
+      const next = argv[i + 1]
+      if (next !== undefined && !next.startsWith('--')) {
+        args[key] = next
+        i += 1
+      } else {
+        args[key] = true
+      }
+    } else {
+      args._.push(token)
+    }
+  }
+  return args
+}
+
+function printTable(rows) {
+  const width = Math.max(18, ...rows.map(r => r.name.length)) + 2
+  for (const row of rows) {
+    const status = String(row.status).padEnd(14)
+    console.log(`  ${row.name.padEnd(width)}${status}${row.file ?? row.note ?? ''}`)
+  }
+}
+
+function doctor() {
+  console.log(`Katz ${version()} · node ${NODE}`)
+  console.log(`MCP server: ${MCP}`)
+  const rows = detect({ nodePath: NODE, mcpPath: MCP })
+  printTable(rows)
+  const ready = rows.filter(r => ['installed', 'updated', 'present', 'would-install', 'would-update'].includes(r.status)).length
+  console.log(`\n${ready}/${rows.length} client dùng được Katz ngay. Cài: katz install`)
+}
+
+function version() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
+  } catch {
+    return '2.2.0'
+  }
+}
+
+function install(args) {
+  const report = installAll({
+    targets: typeof args.targets === 'string' ? args.targets.split(',').map(s => s.trim()).filter(Boolean) : undefined,
+    nodePath: NODE,
+    mcpPath: MCP,
+    dryRun: args['dry-run'] === true,
+    uninstall: args.uninstall === true,
+    create: args.force === true,
+  })
+  console.log(report.dryRun ? 'KẾ HOẠCH (chưa ghi gì):' : report.uninstall ? 'ĐÃ GỠ:' : 'ĐÃ CÀI:')
+  printTable(report.results)
+  const s = report.summary
+  console.log(`\ncài mới ${s.installed} · cập nhật ${s.updated} · đã có ${s.present} · gỡ ${s.removed} · cần làm tay ${s.manual} · chưa cài app ${s.notInstalled} · dự kiến ${s.planned} · lỗi ${s.errors}`)
+  const manual = report.results.filter(r => r.status === 'manual')
+  if (manual.length > 0) {
+    console.log('\nClient chỉ nhận chỉ dẫn (không có MCP cục bộ):')
+    for (const row of manual) console.log(`  · ${row.name}: ${row.note}`)
+    console.log('  → chạy: katz prompt --target chatgpt  (rồi dán vào Custom instructions)')
+  }
+  if (report.results.some(r => r.backup)) {
+    console.log('\nBản sao lưu đã tạo cạnh file cấu hình (đuôi .katz-backup-*).')
+  }
+  if (!report.dryRun && (s.installed > 0 || s.updated > 0)) {
+    console.log('Mở lại (thoát hẳn) ứng dụng AI để nó nạp MCP server.')
+  }
+}
+
+async function prompt(args) {
+  const { pack } = await import('../lib/export.js')
+  const markdown = fs.readFileSync(path.join(root, 'katz.prompt.md'), 'utf8')
+  const packed = pack({ markdown, persona: 'Katz', author: 'Love-or-tire', version: version(), target: args.target ?? 'any' })
+  if (args.out === true) {
+    console.log(packed.variants.full.file)
+    return
+  }
+  console.log(packed.text)
+  console.log(`\n-- ${packed.chars} ký tự, ~${packed.tokensEstimate} token · bản đầy đủ: ${packed.variants.full.file}`)
+}
+
+function serve() {
+  import(path.join(root, 'mcp.js')).catch(error => {
+    console.error(String(error?.message ?? error))
+    process.exitCode = 1
+  })
+}
+
+const args = parseArgs(process.argv.slice(2))
+const command = args._[0] ?? 'doctor'
+
+switch (command) {
+  case 'doctor':
+  case 'list':
+    doctor()
+    break
+  case 'install':
+    install(args)
+    break
+  case 'uninstall':
+    install({ ...args, uninstall: true })
+    break
+  case 'prompt':
+    await prompt(args)
+    break
+  case 'serve':
+    serve()
+    break
+  case 'targets':
+    for (const target of TARGETS) console.log(`${target.id.padEnd(18)}${target.name} (${target.kind})`)
+    break
+  default:
+    console.log('Dùng: katz doctor | install [--targets id,id] [--dry-run] | uninstall | prompt [--target claude|chatgpt|compact] | serve | targets')
+    process.exitCode = 1
+}
