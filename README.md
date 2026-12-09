@@ -1,5 +1,14 @@
 # Katz
 
+> **Cài trong 1 dòng — không cần biết gì: [xem INSTALL.md](INSTALL.md)**
+>
+> | Máy | Dán vào Terminal / PowerShell |
+> | --- | --- |
+> | **Windows** | `irm https://raw.githubusercontent.com/Love-or-tire/Katz/main/install.ps1 \| iex` |
+> | **macOS** | `curl -fsSL https://raw.githubusercontent.com/Love-or-tire/Katz/main/install.sh \| sh` |
+> | **Linux** | `curl -fsSL https://raw.githubusercontent.com/Love-or-tire/Katz/main/install.sh \| sh` |
+>
+> Script tự tìm app AI trên máy, thêm Katz vào từng app (có backup), tạo sẵn `Katz-plugin.zip` cho Claude Desktop. Xong thì **thoát hẳn app AI rồi mở lại**.
 **Katz** là bộ luật + công cụ dùng cho **mọi AI**, không riêng một hãng nào: cùng một bộ luật chạy như nhau trên DeepSeek, OpenAI, Claude, Gemini, Qwen, Llama local hay bất kỳ endpoint OpenAI-compatible nào.
 
 - Chạy trong DeepSeek Harness: plugin này (system prompt + 25 tool + trang cài đặt).
