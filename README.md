@@ -50,6 +50,18 @@ Cửa sổ **Katz Setup** hiện danh sách app tìm thấy trên máy (Claude D
 
 Không cần giao diện: `installer\Katz-Setup.ps1 -Headless` in bảng trạng thái; `-Action install -Targets claude-desktop,cursor` cài trực tiếp.
 
+### Claude Desktop — cài dạng Plugin (hiện trong mục Extensions/Plugins)
+
+Bản Claude Desktop mới (Microsoft Store) **không hiện MCP server trong danh sách plugin**: nó dùng hệ plugin riêng (`.claude-plugin/plugin.json` + `.mcp.json`). Katz đã đóng gói sẵn:
+
+```powershell
+cd <thư mục repo>
+node scripts/build-claude-plugin.mjs     # → dist/katz-plugin.zip  (~473 KB, tự chứa, không cần npm install)
+```
+
+Rồi trong Claude Desktop: **Settings → Extensions (hoặc Plugins) → Install from file / Advanced → chọn `dist/katz-plugin.zip`** → bật plugin → thoát hẳn app và mở lại.
+
+Gói gồm: `.claude-plugin/plugin.json` (tên, mô tả, icon, tác giả) · `.mcp.json` (`command: node`, `args: ${CLAUDE_PLUGIN_ROOT}/mcp.js`) · `skills/katz/SKILL.md` (bộ luật để Claude tự áp dụng) · `mcp.js` + `lib/` + `knowledge/` (19 tool, không dependency).
 ## 3. Cài bằng link (không cần tải thủ công)
 
 **DeepSeek Harness (plugin + trang Settings):**
