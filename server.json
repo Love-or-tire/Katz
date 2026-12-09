@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.Love-or-tire/katz",
-  "description": "Katz — bộ luật + 19 tool đa ngành cho mọi AI: 50 nghề, 21 lĩnh vực / 64 phần mềm chuyên ngành, 39 quy trình đọc kết quả (X-quang, CT, ECG, bảng xét nghiệm, bản vẽ, log…), 23 cổng tài liệu chính thống, kiểm duyệt văn phong chống AI, chống đạo văn, hội đồng đa mô hình.",
+  "description": "Bộ luật + 19 tool đa ngành: 50 nghề, 64 phần mềm, 39 quy trình đọc kết quả, chống văn AI.",
   "version": "2.5.0",
   "websiteUrl": "https://github.com/Love-or-tire/Katz",
   "repository": {
@@ -19,7 +19,7 @@
       "environmentVariables": [
         {
           "name": "KATZ_CONFIG",
-          "description": "Đường dẫn file cấu hình công tắc (bỏ trống dùng katz.config.json cạnh mcp.js)",
+          "description": "Đường dẫn file cấu hình công tắc",
           "isRequired": false
         }
       ]
@@ -29,7 +29,13 @@
     "io.modelcontextprotocol.registry/publisher-provided": {
       "tool": "katz",
       "author": "Love-or-tire",
-      "categories": ["productivity", "writing", "research", "health", "engineering"],
+      "categories": [
+        "productivity",
+        "writing",
+        "research",
+        "health",
+        "engineering"
+      ],
       "icon": "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
       "homepage": "https://github.com/Love-or-tire/Katz",
       "license": "MIT"

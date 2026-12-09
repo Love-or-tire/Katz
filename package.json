@@ -6,10 +6,10 @@
   "description": "Katz — bộ luật + công cụ cho MỌI AI (desktop và harness): lõi sản phẩm đa ngành, bộ công cụ 50 nghề, kỹ năng đọc tài liệu, kiểm duyệt văn phong chống AI, chống đạo văn, kho tài liệu chính thống, hội đồng đa mô hình, redteam tuỳ chọn. Cài qua MCP cho Claude Desktop / Cursor / Windsurf / VS Code / Cline / Zed.",
   "author": "Love-or-tire",
   "license": "MIT",
-  "homepage": "https://github.com/Love-or-tire/dsh-katz",
+  "homepage": "https://github.com/Love-or-tire/Katz",
   "icon": "./icon.png",
   "bin": {
-    "katz": "./bin/katz.js"
+    "katz": "bin/katz.js"
   },
   "scripts": {
     "test": "node test/smoke.mjs && node test/official.mjs && node test/toolkit.mjs && node test/host.mjs && node test/client.mjs && node test/council.mjs && node test/gen-inventory.mjs && node test/competence.mjs && node test/mcp-install.mjs",
@@ -66,8 +66,15 @@
     },
     "compatibility": {
       "dsh": ">=0.2.1 <0.3.0",
-      "profiles": ["desktop", "web"],
-      "platforms": ["windows", "macos", "linux"]
+      "profiles": [
+        "desktop",
+        "web"
+      ],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ]
     },
     "client": {
       "platform": "web",
