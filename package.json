@@ -12,7 +12,7 @@
     "katz": "./bin/katz.js"
   },
   "scripts": {
-    "test": "node test/smoke.mjs && node test/official.mjs && node test/toolkit.mjs && node test/host.mjs && node test/client.mjs && node test/council.mjs && node test/gen-inventory.mjs && node test/competence.mjs \&\& node test/mcp-install.mjs",
+    "test": "node test/smoke.mjs && node test/official.mjs && node test/toolkit.mjs && node test/host.mjs && node test/client.mjs && node test/council.mjs && node test/gen-inventory.mjs && node test/competence.mjs && node test/mcp-install.mjs",
     "doctor": "node bin/katz.js doctor",
     "install-desktop": "node bin/katz.js install"
   },
@@ -33,6 +33,7 @@
     "icon.png",
     "katz.prompt.md",
     "bin",
+    "installer",
     "lib",
     "knowledge",
     "locale",
@@ -41,6 +42,16 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "install": {
+      "preferred": "git",
+      "git": "https://github.com/Love-or-tire/Katz.git",
+      "tarball": "https://github.com/Love-or-tire/Katz/archive/refs/heads/main.tar.gz"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1 <0.3.0",
+      "profiles": ["desktop", "web"],
+      "platforms": ["windows", "macos", "linux"]
     },
     "client": {
       "platform": "web",

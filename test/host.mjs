@@ -140,8 +140,9 @@ const escaped = await tools.get('katz_escalate').execute({ text: 'Nhìn chung đ
 assert.equal(escaped.pass, false)
 assert.ok(escaped.directive.includes('MỘT biến'))
 
+const { version: PKG_VERSION } = await import('../lib/version.js')
 const status = await tools.get('katz_status').execute({})
-assert.equal(status.version, '1.4.0')
+assert.equal(status.version, PKG_VERSION, 'version phải đọc từ package.json')
 assert.equal(status.author, 'Love-or-tire')
 assert.ok(status.store.memoryDir.endsWith('AI'))
 
@@ -185,7 +186,7 @@ assert.ok(recalled.hits.length >= 1)
 assert.ok(routes.has('/dsh-plugin/katz/api'))
 assert.ok(commands.has('katz-status'))
 const statusText = commands.get('katz-status').handler().text
-assert.ok(statusText.includes('Katz 1.4.0'))
+assert.ok(statusText.includes(`Katz ${PKG_VERSION}`))
 
 // 4. Route trả JSON cho GET và chặn method lạ.
 const route = routes.get('/dsh-plugin/katz/api')
@@ -283,6 +284,6 @@ const good = await state2.tools.get('rt_report').execute({
 })
 assert.equal(good.ok, true)
 assert.ok(good.markdown.includes('curl -H'))
-assert.ok((await state2.tools.get('katz_status').execute({})).version === '1.4.0')
+assert.equal((await state2.tools.get('katz_status').execute({})).version, status.version)
 
 console.log('host ok', { sections: sections.length, tools: tools.size, redteamGated: state2.gates.size, route: [...routes.keys()][0] })

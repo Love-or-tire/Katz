@@ -33,7 +33,52 @@ Phiên bản: **2.4.0**. Ảnh icon: `icon.png` (512×512, đã bỏ đốm sán
 | Giả định đánh giá thực hư rồi mới trả lời | Prompt `katz:quality` yêu cầu chạy audit/escalate trước khi xuất bản dài; nhãn nguồn buộc tách "đã đo" khỏi "đang giả định" | `index.js` § qualityPrompt |
 | UI ghi tên tác giả + GitHub | Footer trang Settings: `Tác giả: Love-or-tire (Katz) · https://github.com/Love-or-tire · v2.0.0` | `client.js` |
 
-## 2. Cài / gỡ
+## 2. Cài bằng giao diện (Windows, 1 cú nhấp)
+
+```
+installer\Katz-Setup.cmd      ← nhấp đôi
+```
+
+Cửa sổ **Katz Setup** hiện danh sách app tìm thấy trên máy (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed, Continue) kèm trạng thái:
+
+| Nút | Việc |
+| --- | --- |
+| `Kiểm tra lại` | Quét lại app + trạng thái (installed / would-install / manual) |
+| `Cài cho mục đã chọn` | Thêm mục `katz` vào cấu hình MCP của các app được tích (có backup) |
+| `Gỡ khỏi mục đã chọn` | Chỉ xoá mục `katz`, giữ nguyên cấu hình khác |
+| `Xuất bộ luật (app không MCP)` | Sinh bộ luật cho ChatGPT/Gemini/Copilot để dán vào Custom instructions |
+
+Không cần giao diện: `installer\Katz-Setup.ps1 -Headless` in bảng trạng thái; `-Action install -Targets claude-desktop,cursor` cài trực tiếp.
+
+## 3. Cài bằng link (không cần tải thủ công)
+
+**DeepSeek Harness (plugin + trang Settings):**
+```powershell
+cd $env:USERPROFILE\.dsh\profiles\desktop
+npm install github:Love-or-tire/Katz
+```
+rồi thêm vào `cordis.patch.yml`:
+```yaml
+- insert:
+    - id: katz
+      name: dsh-katz
+      inject: [systemPrompt, tools]
+```
+`package.json` đã khai `dsh.install` (git + tarball) và `dsh.compatibility` như plugin mẫu, nên trình quản lý plugin đọc được link trực tiếp.
+
+**AI desktop bất kỳ (MCP):**
+```powershell
+npx -y github:Love-or-tire/Katz katz install
+```
+hoặc clone rồi cài:
+```powershell
+git clone https://github.com/Love-or-tire/Katz.git $env:USERPROFILE\Katz
+node $env:USERPROFILE\Katz\bin\katz.js install
+```
+
+**Chỉ dán bộ luật (ChatGPT / Gemini / Copilot):** `npx -y github:Love-or-tire/Katz katz prompt --target chatgpt`, hoặc copy `katz.prompt.md`.
+
+## 4. Cài / gỡ thủ công (từng app)
 
 **Cho mọi AI desktop (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed, Continue):**
 
@@ -54,7 +99,24 @@ Chi tiết từng client, cài tay, kiểm tra: [docs/INSTALL-DESKTOP.md](docs/I
 
 Gỡ: xoá dòng `katz` trong `cordis.patch.yml`, xoá junction, xoá dependency trong `package.json` của profile.
 
-## 3. Cấu hình
+## 5. Cài lại từ GitHub (đường ngắn nhất)
+
+```powershell
+# 1. Lấy mã
+git clone https://github.com/Love-or-tire/Katz.git $env:USERPROFILE\Katz
+
+# 2. Cài cho mọi AI desktop đang có (tự ghi cấu hình MCP, có backup)
+node $env:USERPROFILE\Katz\bin\katz.js install
+
+# 3. Hoặc mở giao diện
+$env:USERPROFILE\Katz\installer\Katz-Setup.cmd
+
+# 4. Kiểm tra
+node $env:USERPROFILE\Katz\bin\katz.js doctor
+```
+
+Cập nhật về sau: `cd $env:USERPROFILE\Katz; git pull; node bin\katz.js install` (idempotent, không mất sổ học).
+## 6. Cấu hình
 
 `cordis.patch.yml` (mặc định) ⟶ `%USERPROFILE%\.dsh\katz\config.json` (trang cài đặt ghi) ⟶ có hiệu lực ngay cho prompt/tool.
 

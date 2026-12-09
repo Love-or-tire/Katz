@@ -15,6 +15,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { TARGETS, detect, installAll } from '../lib/install.js'
+import { version } from '../lib/version.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.dirname(here)
@@ -69,21 +70,23 @@ function printTable(rows) {
   }
 }
 
-function doctor() {
+function doctor(args = {}) {
+  const rows = detect({ nodePath: NODE, mcpPath: MCP })
+  if (args.json === true) {
+    console.log(JSON.stringify({
+      version: version(),
+      node: NODE,
+      mcp: MCP,
+      rows,
+      ready: rows.filter(r => ['installed', 'updated', 'present', 'would-install', 'would-update'].includes(r.status)).length,
+    }))
+    return
+  }
   console.log(`Katz ${version()} · node ${NODE}`)
   console.log(`MCP server: ${MCP}`)
-  const rows = detect({ nodePath: NODE, mcpPath: MCP })
   printTable(rows)
   const ready = rows.filter(r => ['installed', 'updated', 'present', 'would-install', 'would-update'].includes(r.status)).length
   console.log(`\n${ready}/${rows.length} client dùng được Katz ngay. Cài: katz install`)
-}
-
-function version() {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
-  } catch {
-    return '2.2.0'
-  }
 }
 
 function install(args) {
@@ -138,7 +141,7 @@ const command = args._[0] ?? 'doctor'
 switch (command) {
   case 'doctor':
   case 'list':
-    doctor()
+    doctor(args)
     break
   case 'install':
     install(args)

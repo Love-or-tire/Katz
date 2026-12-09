@@ -12,6 +12,7 @@
  * mọi bản đóng gói của DSH.
  */
 import { DEFAULTS, loadConfig, saveConfig, memoryDir, dataDir } from './lib/config.js'
+import { version as PKG_VERSION } from './lib/version.js'
 import { audit } from './lib/audit.js'
 import { compare, localCorpus } from './lib/plagiarism.js'
 import { escalateStep } from './lib/escalate.js'
@@ -36,7 +37,7 @@ export const name = 'katz'
 export const inject = ['systemPrompt']
 
 /** Phiên bản host half, hiện ở trang cài đặt và trong lệnh chẩn đoán. */
-const VERSION = '1.4.0'
+const VERSION = PKG_VERSION
 const ROUTE = '/dsh-plugin/katz/api'
 const BODY_LIMIT = 512 * 1024
 

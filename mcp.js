@@ -10,8 +10,9 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import readline from 'node:readline'
+import { version as PKG_VERSION } from './lib/version.js'
 
-const VERSION = '2.2.0'
+const VERSION = PKG_VERSION
 
 /* Nạp lười các module dùng chung (tránh khởi động chậm khi client chỉ ping). */
 const mods = {}
