@@ -9,7 +9,7 @@
 | **Claude Desktop** | Settings → Plugin → **Add marketplace** → `Love-or-tire/Katz` → gõ `katz` → Install | ✅ có (sau khi thêm marketplace 1 lần) |
 | **Claude Code** | `/plugin marketplace add Love-or-tire/Katz` → `/plugin install katz@katz-marketplace` | ✅ |
 | **ChatGPT Desktop (app Codex)** | đã tự ghi `~/.codex/config.toml` → mục `[mcp_servers.katz]` | ✅ tự có sau khi cài |
-| **ChatGPT web / Apps** | phải host `mcp-http.js` rồi thêm Connector `https://<domain>/mcp`; vào chợ công khai thì gửi duyệt | 🟡 cần domain HTTPS |
+| **ChatGPT web / Apps** | phải host `mcp-http.js` rồi thêm Connector `https://katz-mcp.onrender.com/mcp`; vào chợ công khai thì gửi duyệt | 🟡 cần domain HTTPS |
 | **Google Antigravity** | đã tự ghi `~/.gemini/config/mcp_config.json` (hoặc copy `.antigravity-plugin/` vào thư mục plugin của nó) | ✅ tự có |
 | **Gemini CLI** | `gemini extensions install https://github.com/Love-or-tire/Katz` (repo có `gemini-extension.json`) | ✅ 1 lệnh |
 | **Gemini web (Gems)** | dán `katz.prompt.md` vào Gems → Instructions (Google chưa mở MCP cho Gemini web) | 🟡 chỉ dẫn |
@@ -46,13 +46,13 @@ curl https://<domain>/health        # {"ok":true,...,"tools":17}
 | --- | --- | --- |
 | **Render** | New → **Blueprint** → chọn repo `Love-or-tire/Katz` (đã có `render.yaml`) | `https://katz-mcp.onrender.com/mcp` |
 | **Fly.io** | `fly launch --no-deploy` → `fly deploy` (đã có `fly.toml`) | `https://katz-mcp.fly.dev/mcp` |
-| **VPS** | `docker build -t katz . && docker run -d -p 8787:8787 katz` + nginx/certbot | `https://<domain>/mcp` |
+| **VPS** | `docker build -t katz . && docker run -d -p 8787:8787 katz` + nginx/certbot | `https://katz-mcp.onrender.com/mcp` |
 | **Máy nhà** | `HOST=0.0.0.0 PORT=8787 node mcp-http.js` + `cloudflared tunnel --url http://127.0.0.1:8787` | `https://<random>.trycloudflare.com/mcp` |
 
 Kiểm: `curl https://<domain>/health` → `{"ok":true,"name":"katz","tools":17}`
 
 Rồi:
-- **ChatGPT** → Settings → Connectors → Add → dán `https://<domain>/mcp`.
+- **ChatGPT** → Settings → Connectors → Add → dán `https://katz-mcp.onrender.com/mcp`.
 - **Claude web** → Settings → Connectors → Add custom connector → cùng URL.
 - Muốn vào chợ công khai: gửi duyệt Apps SDK (OpenAI) / Connectors Directory (Anthropic) với URL trên + `PRIVACY.md` + icon.
 ## 3. Cài tất cả app trên máy bằng 1 lệnh

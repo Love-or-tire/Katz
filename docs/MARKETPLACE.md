@@ -49,12 +49,12 @@ cloudflared tunnel --url http://127.0.0.1:8787
 Kiểm tra: `curl https://<domain>/health` → `{"ok":true,"name":"katz",...}`
 
 Sau đó (theo Apps SDK của OpenAI):
-1. Tạo app, khai **MCP server URL** = `https://<domain>/mcp`.
+1. Tạo app, khai **MCP server URL** = `https://katz-mcp.onrender.com/mcp`.
 2. Khai tool annotations + privacy policy + support URL (dùng các URL trong `package.json`).
 3. Xác minh quyền sở hữu domain.
 4. Gửi duyệt → khi được duyệt, người khác gõ `katz` trong ChatGPT là thấy.
 
-Chưa duyệt xong thì người dùng vẫn thêm **Connector tùy chỉnh** trỏ `https://<domain>/mcp` (Developer mode) là dùng được ngay.
+Chưa duyệt xong thì người dùng vẫn thêm **Connector tùy chỉnh** trỏ `https://katz-mcp.onrender.com/mcp` (Developer mode) là dùng được ngay.
 
 ## 5. Cursor / Windsurf / VS Code / Cline / Zed / Antigravity
 

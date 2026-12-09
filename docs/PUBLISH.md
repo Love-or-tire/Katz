@@ -50,7 +50,7 @@ curl https://<domain>/health                       # ok:true
 ```
 
 Sau đó gửi theo hướng dẫn của Anthropic (Connectors Directory submission) với:
-- Server URL: `https://<domain>/mcp`
+- Server URL: `https://katz-mcp.onrender.com/mcp`
 - Trang chính sách: thêm file `PRIVACY.md` (đã có mẫu bên dưới)
 - Icon: `https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png`
 
@@ -59,7 +59,7 @@ Sau đó gửi theo hướng dẫn của Anthropic (Connectors Directory submiss
 ChatGPT chỉ nhận MCP từ xa. Metadata đã soạn ở `apps/chatgpt-app.json`.
 
 1. Host `mcp-http.js` như mục 2 (HTTPS).
-2. Trong ChatGPT → Settings → Connectors → Advanced/Developer mode → **Add connector** với URL `https://<domain>/mcp` → dùng được ngay cho tài khoản của bạn.
+2. Trong ChatGPT → Settings → Connectors → Advanced/Developer mode → **Add connector** với URL `https://katz-mcp.onrender.com/mcp` → dùng được ngay cho tài khoản của bạn.
 3. Muốn **mọi người gõ `katz` là thấy**: tạo app trong Apps SDK, khai MCP URL + icon + privacy + support → gửi duyệt.
 
 ## 4. Claude Desktop / Claude Code — marketplace (đã chạy được ngay hôm nay)

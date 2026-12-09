@@ -13,9 +13,9 @@
   "icon": "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
   "homepage": "https://github.com/Love-or-tire/Katz",
   "mcp": {
-    "endpoint": "https://REPLACE-WITH-YOUR-DOMAIN/mcp",
+    "endpoint": "https://katz-mcp.onrender.com/mcp",
     "transport": "streamable-http",
-    "health": "https://REPLACE-WITH-YOUR-DOMAIN/health"
+    "health": "https://katz-mcp.onrender.com/health"
   },
   "categories": ["productivity", "writing", "research", "education", "health", "engineering"],
   "tools_hint": [

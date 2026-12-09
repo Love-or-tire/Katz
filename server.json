@@ -40,5 +40,11 @@
                                                                               "homepage":  "https://github.com/Love-or-tire/Katz",
                                                                               "license":  "MIT"
                                                                           }
-              }
+              },
+    "remotes":  [
+                    {
+                        "type":  "streamable-http",
+                        "url":  "https://katz-mcp.onrender.com/mcp"
+                    }
+                ]
 }

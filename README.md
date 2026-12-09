@@ -26,7 +26,7 @@ Phiên bản: **2.4.0**. Ảnh icon: `icon.png` (512×512, đã bỏ đốm sán
 | --- | --- | --- |
 | **Claude Desktop / Claude Code** | Settings → Plugin → thêm marketplace `Love-or-tire/Katz` → gõ `katz` | làm 1 lần (repo đã có `.claude-plugin/marketplace.json`) |
 | **MCP Registry chính thức** (VS Code, Cursor, Claude… đọc registry) | gõ `katz` trong app có tích hợp registry | chạy `npx -y mcp-publisher publish` sau khi `npm publish` |
-| **ChatGPT (Apps)** | Settings → Connectors → thêm `https://<domain>/mcp` | phải host `mcp-http.js` + HTTPS; vào danh mục công khai thì gửi duyệt |
+| **ChatGPT (Apps)** | Settings → Connectors → thêm `https://katz-mcp.onrender.com/mcp` | phải host `mcp-http.js` + HTTPS; vào danh mục công khai thì gửi duyệt |
 | **Cursor · Windsurf · VS Code · Cline · Zed · Antigravity** | chỉ có danh sách MCP (không có chợ) | cài bằng 1 dòng lệnh bên dưới |
 
 Chi tiết + lệnh publish: **[docs/PUBLISH.md](docs/PUBLISH.md)** · Marketplace: **[docs/MARKETPLACE.md](docs/MARKETPLACE.md)**
@@ -104,7 +104,7 @@ Panel (web localhost, app AI nào có trình duyệt cũng mở được):
 | --- | --- |
 | **Claude Desktop** | Settings → Plugin → dấu **…** → **Add marketplace** → `Love-or-tire/Katz` → gõ `katz` → Install (cần icon: xem mục 2) |
 | **Claude Code** | `/plugin marketplace add Love-or-tire/Katz` → `/plugin install katz@katz-marketplace` |
-| **ChatGPT Desktop/web** | Chỉ nhận MCP từ xa: `HOST=0.0.0.0 PORT=8787 node mcp-http.js` + HTTPS (cloudflared/nginx) → Connector URL `https://<domain>/mcp`; muốn vào chợ thì gửi duyệt Apps SDK |
+| **ChatGPT Desktop/web** | Chỉ nhận MCP từ xa: `HOST=0.0.0.0 PORT=8787 node mcp-http.js` + HTTPS (cloudflared/nginx) → Connector URL `https://katz-mcp.onrender.com/mcp`; muốn vào chợ thì gửi duyệt Apps SDK |
 | Cursor · Windsurf · VS Code · Cline · Zed · Antigravity | Không có chợ plugin → đã cài tự động, hiện trong danh sách MCP |
 
 Chi tiết + giới hạn thật của từng app: [docs/MARKETPLACE.md](docs/MARKETPLACE.md). Repo đã có `.claude-plugin/marketplace.json` (tên marketplace `katz-marketplace`).
