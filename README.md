@@ -88,6 +88,16 @@ Panel (web localhost, app AI nào có trình duyệt cũng mở được):
 - **8 nhóm chức năng có công tắc**: Lõi & xuất bộ luật · Khung ngành nghề · Đọc tài liệu & kết quả · Kiểm duyệt văn phong · Sổ học · Kho tài liệu chính thống · Hội đồng đa mô hình · Redteam.
 - Công tắc ghi vào **`katz.config.json`** cạnh `mcp.js`; MCP server lọc `tools/list` theo file này → **mọi app đọc chung một bộ công tắc**, không phải bật từng app.
 - Bảng app phát hiện được kèm **Cài cho app đang bật / Gỡ khỏi tất cả / Quét lại**; cài luôn extension Claude (icon + Love-or-tire).
+## 2b. Hiện trong mục Plugin của app (gõ "katz" là ra)
+
+| App | Cách để gõ `katz` là thấy |
+| --- | --- |
+| **Claude Desktop** | Settings → Plugin → dấu **…** → **Add marketplace** → `Love-or-tire/Katz` → gõ `katz` → Install (cần icon: xem mục 2) |
+| **Claude Code** | `/plugin marketplace add Love-or-tire/Katz` → `/plugin install katz@katz-marketplace` |
+| **ChatGPT Desktop/web** | Chỉ nhận MCP từ xa: `HOST=0.0.0.0 PORT=8787 node mcp-http.js` + HTTPS (cloudflared/nginx) → Connector URL `https://<domain>/mcp`; muốn vào chợ thì gửi duyệt Apps SDK |
+| Cursor · Windsurf · VS Code · Cline · Zed · Antigravity | Không có chợ plugin → đã cài tự động, hiện trong danh sách MCP |
+
+Chi tiết + giới hạn thật của từng app: [docs/MARKETPLACE.md](docs/MARKETPLACE.md). Repo đã có `.claude-plugin/marketplace.json` (tên marketplace `katz-marketplace`).
 ## 3. Cài bằng link (không cần tải thủ công)
 
 **DeepSeek Harness (plugin + trang Settings):**
