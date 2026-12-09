@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "enabled": true,
+  "groups": {
+    "core": true,
+    "industry": true,
+    "read": true,
+    "writing": true,
+    "memory": true,
+    "sources": true,
+    "council": false,
+    "redteam": false
+  },
+  "note": "Sửa bằng: katz panel  (hoặc sửa tay file này)",
+  "updatedAt": "2026-12-09T12:18:40.215Z"
+}

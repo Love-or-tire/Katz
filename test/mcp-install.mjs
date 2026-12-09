@@ -65,9 +65,22 @@ child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/ini
 
 const list = await call('tools/list', {})
 const names = list.result.tools.map(t => t.name)
-for (const required of ['katz_canvas', 'katz_toolkit', 'katz_apply', 'katz_read', 'katz_audit', 'katz_deai', 'katz_claims', 'katz_council', 'katz_export', 'katz_status']) {
+for (const required of ['katz_canvas', 'katz_toolkit', 'katz_apply', 'katz_read', 'katz_audit', 'katz_deai', 'katz_claims', 'katz_export', 'katz_status']) {
   assert.ok(names.includes(required), `thiếu tool ${required}`)
 }
+// Công tắc: mặc định council + redteam TẮT; bật xong thì tools/list phải có.
+assert.equal(names.includes('katz_council'), false, 'council phải tắt mặc định')
+const caps = await import('../lib/capabilities.js')
+const before = caps.load()
+caps.save({ ...before, groups: { ...before.groups, council: true, redteam: true } })
+const listOn = await call('tools/list', {})
+const namesOn = listOn.result.tools.map(t => t.name)
+assert.ok(namesOn.includes('katz_council'), 'bật công tắc council thì phải thấy tool')
+assert.ok(namesOn.includes('katz_rt'), 'bật công tắc redteam thì phải thấy tool')
+assert.ok(namesOn.length > names.length, 'bật thêm phải nhiều tool hơn')
+caps.save(before)
+const listOff = await call('tools/list', {})
+assert.equal(listOff.result.tools.map(t => t.name).includes('katz_council'), false, 'tắt lại phải mất tool')
 assert.ok(list.result.tools.every(t => t.inputSchema.type === 'object'))
 
 const toolResult = await call('tools/call', { name: 'katz_toolkit', arguments: { industry: 'điều dưỡng' } })
