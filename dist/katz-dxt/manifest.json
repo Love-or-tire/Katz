@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "katz",
   "display_name": "Katz",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "description": "Bộ luật + 19 tool cho mọi AI: 50 nghề, 64 phần mềm chuyên ngành, 39 quy trình đọc kết quả, kho tài liệu chính thống, kiểm duyệt văn phong chống AI.",
   "long_description": "Katz ghim vai, tra khung chuyên môn theo nghề, kiểm số liệu thiếu nhãn, sửa văn AI, chống đạo văn, đọc tài liệu theo quy trình nghiệp vụ và gọi song song nhiều model để chọn câu trả lời tốt nhất.",
   "author": {

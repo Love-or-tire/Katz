@@ -94,6 +94,9 @@ ok "Ma nguon: $ROOT"
 
 # ---------- 3. Cai cho cac AI co tren may ----------
 say ""
+if [ "$UNINSTALL" -eq 0 ] && [ -f "$ROOT/scripts/build-claude-plugin.mjs" ]; then
+  "$NODE_BIN" "$ROOT/scripts/build-claude-plugin.mjs" >/dev/null 2>&1 || true
+fi
 if [ "$UNINSTALL" -eq 1 ]; then
   say "  Dang GO Katz khoi cac app..."
   "$NODE_BIN" "$ROOT/bin/katz.js" install --force --uninstall || true
@@ -118,6 +121,9 @@ fi
 # ---------- 5. Ket qua ----------
 say ""
 say "=========================================="
+if [ "$UNINSTALL" -eq 0 ] && [ -f "$ROOT/scripts/build-claude-plugin.mjs" ]; then
+  "$NODE_BIN" "$ROOT/scripts/build-claude-plugin.mjs" >/dev/null 2>&1 || true
+fi
 if [ "$UNINSTALL" -eq 1 ]; then say "  DA GO XONG"; else say "  XONG! Buoc cuoi: THOAT HAN app AI roi mo lai"; fi
 say "=========================================="
 say ""

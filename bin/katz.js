@@ -14,7 +14,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
-import { TARGETS, detect, installAll } from '../lib/install.js'
+import { TARGETS, detect, installAll, installClaudeExtension } from '../lib/install.js'
 import { version } from '../lib/version.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -110,6 +110,17 @@ function install(args) {
   }
   if (report.results.some(r => r.backup)) {
     console.log('\nBản sao lưu đã tạo cạnh file cấu hình (đuôi .katz-backup-*).')
+  }
+  if (!report.dryRun && args.uninstall !== true) {
+    const ext = installClaudeExtension({ sourceDir: path.join(root, 'dist', 'katz-dxt'), dryRun: args['dry-run'] === true })
+    if (ext.ok) {
+      for (const row of ext.results) {
+        console.log(`Extension Claude: ${row.status} -> ${row.target}${row.removedDuplicate ? ' (đã bỏ entry mcpServers trùng)' : ''}`)
+      }
+      console.log('Claude sẽ hiện Katz có ICON + "Của Love-or-tire" (thoát hẳn Claude rồi mở lại).')
+    } else if (ext.error === 'source-manifest-missing') {
+      console.log('Chưa có dist/katz-dxt — chạy: node scripts/build-claude-plugin.mjs')
+    }
   }
   if (!report.dryRun && (s.installed > 0 || s.updated > 0)) {
     console.log('Mở lại (thoát hẳn) ứng dụng AI để nó nạp MCP server.')

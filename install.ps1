@@ -99,6 +99,10 @@ $cli = Join-Path $root 'bin\katz.js'
 $cliArgs = @($cli, 'install', '--force')
 if ($Uninstall) { $cliArgs += '--uninstall' }
 Write-Host ''
+if (-not $Uninstall) {
+  $build = Join-Path $root 'scripts\build-claude-plugin.mjs'
+  if (Test-Path $build) { Write-Host '  Dong goi extension (.dxt) cho Claude...'; (& $node $build) 2>&1 | Out-Null }
+}
 if ($Uninstall) { Write-Host '  Dang GO Katz khoi cac app...' } else { Write-Host '  Dang cai Katz cho cac app tim thay tren may...' }
 (& $node @cliArgs) 2>&1 | Out-String | Write-Host
 

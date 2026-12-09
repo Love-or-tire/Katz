@@ -2,6 +2,10 @@
 
 > **Cài trong 1 dòng — không cần biết gì: [xem INSTALL.md](INSTALL.md)**
 >
+> **Cài xong là có icon + "Của Love-or-tire" trong Claude — không cần bấm gì thêm.**
+> Script tự: tải mã → đóng gói extension `.dxt` → chép vào `Claude Extensions\katz` của **mọi profile Claude** (bản Store `%LOCALAPPDATA%\Claude-Data\*` và bản thường `%APPDATA%\Claude`) → xoá entry `mcpServers` trùng.
+> Hỗ trợ: Claude Desktop · Cursor · Windsurf · VS Code · Cline · Zed · Continue · **Google Antigravity** · **ChatGPT/Codex**.
+>
 > | Máy | Dán vào Terminal / PowerShell |
 > | --- | --- |
 > | **Windows** | `irm https://raw.githubusercontent.com/Love-or-tire/Katz/main/install.ps1 \| iex` |
