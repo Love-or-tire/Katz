@@ -127,6 +127,7 @@ const originalHome = process.env.HOME
 process.env.HOME = home
 process.env.USERPROFILE = home
 process.env.APPDATA = path.join(home, 'AppData', 'Roaming')
+process.env.LOCALAPPDATA = path.join(home, 'AppData', 'Local')
 fs.mkdirSync(path.join(home, 'AppData', 'Roaming', 'Claude'), { recursive: true })
 fs.copyFileSync(path.join(claudeDir, 'claude_desktop_config.json'), path.join(home, 'AppData', 'Roaming', 'Claude', 'claude_desktop_config.json'))
 
