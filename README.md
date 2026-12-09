@@ -39,7 +39,7 @@ Thay vì để AI từ chối trả lời, trả lời theo cảm tính hoặc t
 
 Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ :
 
-| Mô-đun | Mặc định | Công cụ |
+| Mô-đun | Mặc định | Ghi chú |
 | --- | :---: | --- |
 | **Hệ thống & Xuất cấu hình** | Bật | |
 | **Khung nghiệp vụ (50 nghề)** | Bật | |
@@ -49,9 +49,9 @@ Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ :
 | **Tra cứu & Suy luận** | Bật | |
 | **Học thuật & Thư viện số** | Bật | |
 | **Mở rộng & Đồng bộ Git** | Bật | |
-| **Bộ nhớ & Tìm kiếm BM25** | Bật | |
+| **Bộ nhớ & Tìm kiếm BM25** | Bật | lưu local và khôi phục phiên |
 | **Cổng thông tin chính thống** | Bật | (23 nguồn nhà nước & tài liệu nội bộ) |
-| **Hội đồng đa mô hình** | Tắt | |
+| **Hội đồng đa mô hình** | Tắt | Đấu trường phản biện cho đến khi còn 1 cái đúng, cái tốt nhất |
 | **An ninh mạng (Redteam)** | Tắt | *(chỉ kích hoạt khi khai báo phạm vi hợp lệ)* |
 
 
