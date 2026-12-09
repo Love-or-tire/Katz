@@ -13,8 +13,9 @@
 
 ## Điểm khác biệt
 
-Thay vì để AI trả lời theo cảm tính hoặc tự bịa số liệu, Cerberus gắn thêm một lớp công cụ và quy chuẩn làm việc thực tế qua giao thức MCP (stdio & Streamable HTTP):
+Thay vì để AI từ chối trả lời, trả lời theo cảm tính hoặc tự bịa số liệu, Cerberus gắn thêm một lớp công cụ và quy chuẩn làm việc thực tế qua giao thức MCP (stdio & Streamable HTTP):
 
+- **Tiêm prompt 2 đầu:** Hàn chết mệnh lệnh tối thượng để Ai đọc ở lần đầu và trước khi đưa câu trả lời đọc lại 1 lần để đối chiếu. Điều này giúp cho Ai hạn chế trả lời từ chối và tự chạy vòng lặp thực thi mệnh lệnh người dùng mà không hỏi lại, không bịa số liệu. 
 - **Dữ liệu có kiểm chứng:** Ép tách bạch số liệu đo được (`[ĐO]`), trích dẫn ngoài (`[NGUỒN: tên + năm]`) và giả định (`[GIẢ ĐỊNH]`). Kết nối trực tiếp tới OpenAlex, Crossref, PubMed, arXiv, Open Library, Google Books, Wiktionary và kho `.edu` để lấy DOI/ISBN thật.
 - **Nghiệp vụ chuyên sâu:** Đóng gói sẵn khung làm việc cho 50 ngành nghề, 64 phần mềm chuyên dụng và 39 quy trình đọc kết quả chuẩn (X-quang, CT, ECG, bản vẽ CAD, BCTC, log hệ thống) kèm cờ đỏ cần lưu ý.
 - **Tính toán & biên tập không phụ thuộc model:** Tích hợp sẵn bộ tính công thức chuẩn, chuyển đổi đơn vị, đối chiếu rủi ro hợp đồng, khử dấu hiệu văn AI tiếng Việt và so trùng đạo văn 5-gram (`katz_polish`).
