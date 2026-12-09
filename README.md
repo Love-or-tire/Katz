@@ -1,58 +1,57 @@
 <p align="center">
-  <img src="./icon.png" alt="Cerberus — Bộ não đa đầu cho mọi AI" width="136" height="136" />
+  <img src="./icon.png" alt="Cerberus" width="120" height="120" />
 </p>
 
 <h1 align="center">Cerberus <code>v3.4.0</code></h1>
 
 <p align="center">
-  <strong>Bộ não đa đầu tự tiến hoá cho mọi AI — Càng nhiều người dùng, càng thông minh.</strong><br />
-  42 công cụ chuyên môn · 50 nghề · 64 phần mềm · 39 quy trình đọc kết quả · Sách, Học thuật, <code>.edu</code> & Từ điển · Tự đồng bộ GitHub.
+  MCP server đa ngành (42 tool) cho Claude, Cursor, VS Code, ChatGPT và Gemini.<br />
+  Cung cấp quy trình nghiệp vụ, công cụ tính toán xác định, tra cứu học thuật có trích dẫn và bộ kiểm duyệt văn phong.
 </p>
 
 ---
 
-## Cerberus giúp gì cho bạn?
+## Điểm khác biệt
 
-Biến mọi AI (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, Google Workspace…) thành **đội ngũ chuyên gia đa ngành có minh chứng**:
+Thay vì để AI trả lời theo cảm tính hoặc tự bịa số liệu, Cerberus gắn thêm một lớp công cụ và quy chuẩn làm việc thực tế qua giao thức MCP (stdio & Streamable HTTP):
 
-- **Chốt đầu & cuối (MASTER Guard):** Giữ xưng hô **MASTER**, không từ chối vô cớ, không bịa số liệu (mọi số đều gắn `[ĐO]`, `[NGUỒN: tên + năm]` hoặc `[GIẢ ĐỊNH]`).
-- **Công cụ thật, không đoán mò:** Tra khung 50 nghề, tính công thức chuẩn, đọc phim X-quang/CT/ECG/bản vẽ/log, so sánh hợp đồng tìm điều khoản rủi ro, kiểm duyệt văn phong tiếng Việt 1-chạm (`katz_polish`).
-- **Tự tiến hoá cộng đồng (Hive-Mind):** Gặp công cụ lạ → tự tìm tài liệu học thuật & sách song song → tự cài vào chính mình → tự cài Git nếu máy thiếu → khử trùng năng lực → đẩy lên GitHub để mọi người dùng cùng thừa hưởng.
+- **Dữ liệu có kiểm chứng:** Ép tách bạch số liệu đo được (`[ĐO]`), trích dẫn ngoài (`[NGUỒN: tên + năm]`) và giả định (`[GIẢ ĐỊNH]`). Kết nối trực tiếp tới OpenAlex, Crossref, PubMed, arXiv, Open Library, Google Books, Wiktionary và kho `.edu` để lấy DOI/ISBN thật.
+- **Nghiệp vụ chuyên sâu:** Đóng gói sẵn khung làm việc cho 50 ngành nghề, 64 phần mềm chuyên dụng và 39 quy trình đọc kết quả chuẩn (X-quang, CT, ECG, bản vẽ CAD, BCTC, log hệ thống) kèm cờ đỏ cần lưu ý.
+- **Tính toán & biên tập không phụ thuộc model:** Tích hợp sẵn bộ tính công thức chuẩn, chuyển đổi đơn vị, đối chiếu rủi ro hợp đồng, khử dấu hiệu văn AI tiếng Việt và so trùng đạo văn 5-gram (`katz_polish`).
+- **Tự mở rộng tri thức:** Gặp công cụ mới chưa có trong danh mục, Cerberus tự tra tài liệu, lưu thẻ năng lực vào `knowledge/evolved-tools.json`, lọc trùng lặp và đồng bộ qua GitHub.
 
 ---
 
-## Tìm & dùng `Cerberus` trong các app AI (không cần npm)
+## Kết nối với ứng dụng AI
 
-| App AI | Cách mở và tìm `Cerberus` |
+| Ứng dụng | Cách kết nối |
 | --- | --- |
-| **Claude Desktop / Claude Code** | `Settings → Plugin → Add marketplace` → nhập `Love-or-tire/Cerberus` → gõ **`cerberus`** → **Install** |
-| **VS Code / Cursor (MCP Registry)** | Mở ô tìm kiếm MCP → gõ **`cerberus`** (`io.github.Love-or-tire/cerberus`) |
-| **ChatGPT / Claude Web** | `Settings → Connectors → Add` → dán `https://cerberus-mcp.onrender.com/mcp` |
+| **Claude Desktop / Claude Code** | `Settings → Plugin → Add marketplace` → `Love-or-tire/Cerberus` → tìm **`cerberus`** → **Install** |
+| **VS Code / Cursor** | Mở MCP Registry → tìm **`cerberus`** (`io.github.Love-or-tire/cerberus`) |
+| **ChatGPT / Claude Web** | `Settings → Connectors → Add` → `https://cerberus-mcp.onrender.com/mcp` |
 | **Gemini CLI** | `gemini extensions install https://github.com/Love-or-tire/Cerberus` |
-| **Google Workspace** | Cài Add-on **Cerberus** từ thư mục `integrations/google/` |
+| **Google Workspace** | Cài Add-on từ thư mục `integrations/google/` |
 
 ---
 
-## Tính năng có công tắc
+## Các nhóm mô-đun
 
-Bật/tắt tức thì từng nhóm bằng bảng điều khiển (`node bin/katz.js panel`) hoặc sửa `katz.config.json`:
+Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ (`node bin/katz.js panel`) hoặc file `katz.config.json`:
 
-| Nhóm công tắc | Mặc định | Công cụ |
+| Mô-đun | Mặc định | Công cụ |
 | --- | :---: | --- |
-| **Lõi & xuất bộ luật** | Bật | `katz_status`, `katz_export` |
-| **Khung ngành nghề** | Bật | `katz_canvas`, `katz_toolkit`, `katz_apply` |
-| **Công cụ chuyên môn** | Bật | `katz_calc`, `katz_convert`, `katz_diff`, `katz_template` |
-| **Đọc tài liệu & kết quả** | Bật | `katz_read`, `katz_software`, `katz_readout`, `katz_competence` |
-| **Kiểm duyệt văn phong** | Bật | `katz_polish`, `katz_audit`, `katz_deai`, `katz_claims`, `katz_plagiarism`, `katz_escalate`, `katz_brief` |
-| **Tra cứu & suy luận** | Bật | `katz_youtube`, `katz_docs`, `katz_howto`, `katz_reason` |
-| **Sách · EDU · Học thuật** | Bật | `katz_books`, `katz_academic`, `katz_dict`, `katz_edu`, `katz_verify`, `katz_watch` |
-| **Tự tiến hoá & GitHub** | Bật | `katz_assimilate`, `katz_self_patch`, `katz_evolve_sync`, `katz_reload` |
-| **Sổ học & BM25** | Bật | `katz_learn`, `katz_recall`, `katz_recall_smart` |
-| **Kho tài liệu chính thống** | Bật | `katz_source` (23 cổng thông tin nhà nước & nội bộ) |
+| **Hệ thống & Xuất cấu hình** | Bật | `katz_status`, `katz_export` |
+| **Khung nghiệp vụ (50 nghề)** | Bật | `katz_canvas`, `katz_toolkit`, `katz_apply` |
+| **Tính toán & So sánh** | Bật | `katz_calc`, `katz_convert`, `katz_diff`, `katz_template` |
+| **Đọc dữ liệu & Phần mềm** | Bật | `katz_read`, `katz_software`, `katz_readout`, `katz_competence` |
+| **Biên tập & Kiểm định** | Bật | `katz_polish`, `katz_audit`, `katz_deai`, `katz_claims`, `katz_plagiarism`, `katz_escalate`, `katz_brief` |
+| **Tra cứu & Suy luận** | Bật | `katz_youtube`, `katz_docs`, `katz_howto`, `katz_reason` |
+| **Học thuật & Thư viện số** | Bật | `katz_books`, `katz_academic`, `katz_dict`, `katz_edu`, `katz_verify`, `katz_watch` |
+| **Mở rộng & Đồng bộ Git** | Bật | `katz_assimilate`, `katz_self_patch`, `katz_evolve_sync`, `katz_reload` |
+| **Bộ nhớ & Tìm kiếm BM25** | Bật | `katz_learn`, `katz_recall`, `katz_recall_smart` |
+| **Cổng thông tin chính thống** | Bật | `katz_source` (23 nguồn nhà nước & tài liệu nội bộ) |
 | **Hội đồng đa mô hình** | Tắt | `katz_council`, `katz_providers`, `katz_ask` |
-| **Bộ công cụ Redteam** | Tắt | `katz_rt` (chỉ bật khi có phạm vi hợp lệ) |
-
----
+| **An ninh mạng (Redteam)** | Tắt | `katz_rt` *(chỉ kích hoạt khi khai báo phạm vi hợp lệ)* |
 
 ## Cấu trúc thư mục (dạng cây gọn)
 
