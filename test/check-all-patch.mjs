@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import YAML from 'file:///C:/Users/Phuc/.dsh/profiles/desktop/node_modules/yaml/dist/index.js'
 
 for (const file of [
-  'C:/AI/workspace/projects/dsh-katz/cordis.patch.yml',
+  new URL('../cordis.patch.yml', import.meta.url).pathname.replace(/^\/+/,''),
   'C:/Users/Phuc/Downloads/dsh-katz/cordis.patch.yml',
   'C:/Users/Phuc/.dsh/profiles/desktop/cordis.patch.yml',
 ]) {
