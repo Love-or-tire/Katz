@@ -1,0 +1,29 @@
+{
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/chat.bot"
+  ],
+  "urlFetchWhitelist": [
+    "https://katz-mcp.onrender.com/",
+    "https://jaguar-carolina-barbara-glasgow.trycloudflare.com/"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Katz",
+      "logoUrl": "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
+      "layoutProperties": { "primaryColor": "#e0789c" },
+      "homepageTrigger": { "runFunction": "onHomepage" },
+      "openLinkUrlPrefixes": ["https://github.com/Love-or-tire/Katz"]
+    },
+    "gmail": { "contextualTriggers": [] },
+    "drive": { "homepageTrigger": { "runFunction": "onHomepage" } },
+    "calendar": { "homepageTrigger": { "runFunction": "onHomepage" } },
+    "chat": {
+      "homepageTrigger": { "runFunction": "onHomepage" }
+    }
+  }
+}

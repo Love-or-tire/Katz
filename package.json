@@ -36,6 +36,7 @@
     "mcp-http.js",
     "server.json",
     "apps",
+    "google",
     "Dockerfile",
     "render.yaml",
     "fly.toml",
