@@ -1,44 +1,44 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "io.github.Love-or-tire/katz",
-  "description": "Bộ luật + 19 tool đa ngành: 50 nghề, 64 phần mềm, 39 quy trình đọc kết quả, chống văn AI.",
-  "version": "2.5.0",
-  "websiteUrl": "https://github.com/Love-or-tire/Katz",
-  "repository": {
-    "url": "https://github.com/Love-or-tire/Katz",
-    "source": "github"
-  },
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "dsh-katz",
-      "version": "2.5.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
-        {
-          "name": "KATZ_CONFIG",
-          "description": "Đường dẫn file cấu hình công tắc",
-          "isRequired": false
-        }
-      ]
-    }
-  ],
-  "_meta": {
-    "io.modelcontextprotocol.registry/publisher-provided": {
-      "tool": "katz",
-      "author": "Love-or-tire",
-      "categories": [
-        "productivity",
-        "writing",
-        "research",
-        "health",
-        "engineering"
-      ],
-      "icon": "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
-      "homepage": "https://github.com/Love-or-tire/Katz",
-      "license": "MIT"
-    }
-  }
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+    "name":  "io.github.Love-or-tire/katz",
+    "description":  "Bộ luật + 19 tool đa ngành: 50 nghề, 64 phần mềm, 39 quy trình đọc kết quả, chống văn AI.",
+    "version":  "2.5.1",
+    "websiteUrl":  "https://github.com/Love-or-tire/Katz",
+    "repository":  {
+                       "url":  "https://github.com/Love-or-tire/Katz",
+                       "source":  "github"
+                   },
+    "packages":  [
+                     {
+                         "registryType":  "npm",
+                         "identifier":  "dsh-katz",
+                         "version":  "2.5.1",
+                         "transport":  {
+                                           "type":  "stdio"
+                                       },
+                         "environmentVariables":  [
+                                                      {
+                                                          "name":  "KATZ_CONFIG",
+                                                          "description":  "Đường dẫn file cấu hình công tắc",
+                                                          "isRequired":  false
+                                                      }
+                                                  ]
+                     }
+                 ],
+    "_meta":  {
+                  "io.modelcontextprotocol.registry/publisher-provided":  {
+                                                                              "tool":  "katz",
+                                                                              "author":  "Love-or-tire",
+                                                                              "categories":  [
+                                                                                                 "productivity",
+                                                                                                 "writing",
+                                                                                                 "research",
+                                                                                                 "health",
+                                                                                                 "engineering"
+                                                                                             ],
+                                                                              "icon":  "https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png",
+                                                                              "homepage":  "https://github.com/Love-or-tire/Katz",
+                                                                              "license":  "MIT"
+                                                                          }
+              }
 }
