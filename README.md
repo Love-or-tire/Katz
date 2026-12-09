@@ -18,7 +18,7 @@ Thay vì để AI trả lời theo cảm tính hoặc tự bịa số liệu, Ce
 - **Dữ liệu có kiểm chứng:** Ép tách bạch số liệu đo được (`[ĐO]`), trích dẫn ngoài (`[NGUỒN: tên + năm]`) và giả định (`[GIẢ ĐỊNH]`). Kết nối trực tiếp tới OpenAlex, Crossref, PubMed, arXiv, Open Library, Google Books, Wiktionary và kho `.edu` để lấy DOI/ISBN thật.
 - **Nghiệp vụ chuyên sâu:** Đóng gói sẵn khung làm việc cho 50 ngành nghề, 64 phần mềm chuyên dụng và 39 quy trình đọc kết quả chuẩn (X-quang, CT, ECG, bản vẽ CAD, BCTC, log hệ thống) kèm cờ đỏ cần lưu ý.
 - **Tính toán & biên tập không phụ thuộc model:** Tích hợp sẵn bộ tính công thức chuẩn, chuyển đổi đơn vị, đối chiếu rủi ro hợp đồng, khử dấu hiệu văn AI tiếng Việt và so trùng đạo văn 5-gram (`katz_polish`).
-- **Tự mở rộng tri thức:** Gặp công cụ mới chưa có trong danh mục, Cerberus tự tra tài liệu, lưu thẻ năng lực vào `knowledge/evolved-tools.json`, lọc trùng lặp và đồng bộ qua GitHub.
+- **Tự mở rộng tri thức:** Gặp công cụ mới chưa có trong danh mục, Cerberus tự tra tài liệu, lưu thẻ năng lực vào `knowledge/evolved-tools.json`, lọc trùng lặp và đồng bộ qua GitHub để cộng đồng cùng dùng.
 
 ---
 
@@ -36,7 +36,7 @@ Thay vì để AI trả lời theo cảm tính hoặc tự bịa số liệu, Ce
 
 ## Các nhóm mô-đun
 
-Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ (`node bin/katz.js panel`) hoặc file `katz.config.json`:
+Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ :
 
 | Mô-đun | Mặc định | Công cụ |
 | --- | :---: | --- |
