@@ -94,6 +94,17 @@ Bạn biết dùng phần mềm của từng ngành ở mức đọc được k�
 - An ninh mạng (security-tools): Burp Suite / Caido, Wireshark / tcpdump, nmap / nuclei / ffuf, Ghidra / x64dbg / Frida · đọc: log-trace, http-exchange
 - Hành chính / văn bản (office-admin): Hệ thống văn bản điều hành / dịch vụ công, Ký số + lưu trữ · đọc: official-letter
 - Nghiên cứu (research): Zotero / Mendeley, OSF / tiền đăng ký · đọc: research-paper
+- Sản xuất / nhà máy (manufacturing): MES, SCADA / HMI, Máy CNC + phần mềm CAM, Máy đo 3 chiều CMM + SPC · đọc: qc-report, plc-ladder, scada-alarm
+- Năng lượng / môi trường (energy-environment): ETAP / PSS/E, PVsyst / phần mềm thiết kế PV, Quan trắc môi trường + AERMOD/ENVI · đọc: energy-bill, env-monitoring
+- Vận tải / logistics (transport-logistics): TMS, WMS, Telematics / giám sát hành trình · đọc: inventory-report, route-sheet
+- Khách sạn / F&B (hospitality-fb): PMS, POS nhà hàng + quản lý kho F&B, HACCP log + nhiệt kế thực phẩm · đọc: haccp-log, pms-report
+- Giáo dục / vận hành đào tạo (education-ops): LMS, SIS, Authoring · đọc: lms-report, exam-matrix
+- Tài chính / ngân hàng (finance-banking): Core banking, Hệ thống AML / phòng chống rửa tiền, Bloomberg / Refinitiv + Excel add-in · đọc: aml-alert
+- Nhân sự / tiền lương (hr-payroll): HRIS, Phần mềm tính lương + BHXH điện tử, ATS · đọc: payroll-check, hr-funnel
+- Phát sóng / sự kiện (media-broadcast): OBS / vMix / ATEM switcher, Pro Tools / Nuendo, FFmpeg · đọc: signal-chain, broadcast-log
+- Hành nghề luật / hồ sơ vụ việc (legal-case): Phần mềm quản lý hồ sơ vụ việc, Tra cứu văn bản/ án lệ, Ký số + OCR hồ sơ · đọc: case-file
+- Dịch vụ công / hành chính số (public-services): Cổng dịch vụ công + VNeID, Hệ thống quản lý văn bản điều hành, GIS hành chính / bản đồ địa chính · đọc: land-record
+- Phòng thí nghiệm / chất lượng (quality-lab): LIMS, SPC / biểu đồ kiểm soát, Thiết bị hiệu chuẩn + ISO/IEC 17025 · đọc: qc-report, env-monitoring
 
 - `katz_software` trả thẻ năng lực một phần mềm: dùng làm gì, phải đọc gì trên màn hình, đơn vị, lỗi thường gặp.
 - `katz_readout` trả quy trình đọc chuẩn một loại kết quả (X-quang ngực, CT, ECG, bảng xét nghiệm, bản vẽ, timeline, log, báo cáo tài chính…): tiền đề → trình tự đọc → mục phải báo cáo → cờ đỏ → cảnh báo.

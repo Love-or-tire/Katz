@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2.4.0 — mở rộng tri thức đa ngành + danh mục trong README
+
+- `knowledge/competence.json`: **21 lĩnh vực · 64 phần mềm · 39 quy trình đọc · 238 bước đọc**. Thêm 11 lĩnh vực: sản xuất/nhà máy (MES, SCADA/HMI, CNC/CAM, CMM+SPC), năng lượng/môi trường (ETAP, PVsyst, quan trắc + AERMOD), vận tải/logistics (TMS, WMS, telematics), khách sạn/F&B (PMS, POS, HACCP), giáo dục/vận hành (LMS, SIS, authoring+thi), tài chính/ngân hàng (core banking, AML, Bloomberg/Refinitiv), nhân sự/tiền lương (HRIS, BHXH điện tử, ATS), phát sóng/sự kiện (OBS/vMix/ATEM, Pro Tools, FFmpeg), hành nghề luật (quản lý hồ sơ, tra án lệ, ký số+OCR), dịch vụ công (VNeID, văn bản điều hành, GIS địa chính), phòng lab/chất lượng (LIMS, SPC/Minitab, ISO 17025).
+- 18 quy trình đọc mới: báo cáo QC, ladder PLC, alarm SCADA, hoá đơn điện, quan trắc môi trường, tồn kho, route sheet, log HACCP, báo cáo PMS, LMS, ma trận đề, cảnh báo AML, kiểm bảng lương, phễu tuyển dụng, chuỗi tín hiệu phát sóng, log phát sóng, hồ sơ vụ việc, hồ sơ địa chính.
+- **README có khối "Danh mục tri thức đi kèm"** sinh tự động bằng `test/gen-inventory.mjs` (giữa `<!-- INVENTORY:START/END -->`): thống kê số lượng + bảng nghề theo nhóm + bảng phần mềm theo lĩnh vực + bảng 39 quy trình đọc (bước, cờ đỏ) + danh sách 23 cổng thông tin. Sửa JSON rồi chạy lại là README tự cập nhật, không lệch số.
+- `npm test` chạy thêm `gen-inventory` trước `competence`; prompt `katz:method` sinh lại (12.551 ký tự, ~5.705 token ước tính).
+
 ## 2.3.0 — năng lực phần mềm chuyên ngành + quy trình đọc kết quả
 
 - `knowledge/competence.json`: **10 lĩnh vực · 30 phần mềm · 21 quy trình đọc**. Mỗi phần mềm có: dùng để làm gì, **phải đọc gì trên màn hình** (bảng/cửa sổ/thông số), đơn vị, lỗi thường gặp, cách yêu cầu AI hỗ trợ. Phủ: PACS/HIS/LIS, Figma/Photoshop/Illustrator, Premiere/DaVinci/Audition, AutoCAD/Revit/ETABS/SolidWorks/TIA Portal/Altium, Excel/Power BI/SPSS/R/Jupyter/SQL, MISA/SAP/Odoo, ArcGIS/QGIS/toàn đạc, Burp/Wireshark/nmap/Ghidra/Frida, hệ thống văn bản/ký số, Zotero/OSF.

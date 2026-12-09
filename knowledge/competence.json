@@ -301,6 +301,344 @@
         }
       ],
       "readouts": ["research-paper"]
+    },
+    "manufacturing": {
+      "label": "Sản xuất / nhà máy",
+      "software": [
+        {
+          "name": "MES (Manufacturing Execution System)",
+          "use": "Điều độ sản xuất, truy xuất lô, OEE",
+          "mustRead": ["Lệnh sản xuất + mã lô", "Trạng thái công đoạn (chờ/đang chạy/dừng)", "OEE = availability × performance × quality", "Số phế và lý do dừng"],
+          "units": "% OEE, pcs, phút",
+          "mistakes": ["Đọc OEE gộp mà không tách 3 thành phần nên sửa sai chỗ", "Không ghi lý do dừng nên không phân tích được"],
+          "ask": "Nêu OEE hiện tại + 3 thành phần, hỏi thành phần nào đang kéo xuống và hành động tương ứng."
+        },
+        {
+          "name": "SCADA / HMI (WinCC, Ignition, Citect)",
+          "use": "Giám sát, điều khiển dây chuyền",
+          "mustRead": ["Tag + đơn vị + ngưỡng alarm", "Trạng thái thiết bị (auto/manual/fault)", "Trend theo thời gian", "Alarm log (first-out)"],
+          "units": "bar, °C, A, %",
+          "mistakes": ["Sửa setpoint khi chưa hiểu interlock", "Bỏ qua alarm đầu tiên (first-out)"],
+          "ask": "Mô tả hiện tượng + trend, hỏi thứ tự kiểm theo nguyên nhân gốc thay vì reset alarm."
+        },
+        {
+          "name": "Máy CNC + phần mềm CAM",
+          "use": "Gia công chi tiết, mô phỏng đường dao",
+          "mustRead": ["Mã G-code + hệ toạ độ phôi", "Dao: loại, đường kính, thông số cắt (S/F)", "Dung sai + lượng dư", "Mô phỏng va chạm"],
+          "units": "mm, mm/ph, vòng/ph",
+          "mistakes": ["Chạy mô phỏng không kiểm gốc toạ độ", "Bỏ dung sai khiến chi tiết ngoài dung sai"],
+          "ask": "Nêu vật liệu + dao + dung sai, hỏi thông số cắt và thứ tự nguyên công."
+        },
+        {
+          "name": "Máy đo 3 chiều CMM + SPC",
+          "use": "Kiểm kích thước, theo dõi năng lực quá trình",
+          "mustRead": ["Chương trình đo + datum", "Sai số thiết bị (MPE)", "Cp/Cpk (≥1,33)", "Biểu đồ kiểm soát"],
+          "units": "µm, Cp/Cpk",
+          "mistakes": ["Kết luận khi Cpk < 1 và mẫu nhỏ", "Bỏ hiệu chuẩn thiết bị"],
+          "ask": "Nêu kích thước + dung sai + số mẫu, hỏi cách tính Cpk và kết luận."
+        }
+      ],
+      "readouts": ["qc-report", "plc-ladder", "scada-alarm"]
+    },
+    "energy-environment": {
+      "label": "Năng lượng / môi trường",
+      "software": [
+        {
+          "name": "ETAP / PSS/E",
+          "use": "Tính toán lưới điện, ngắn mạch, ổn định",
+          "mustRead": ["Sơ đồ một sợi + cấp điện áp", "Dòng ngắn mạch 3 pha/1 pha", "Sụt áp và mang tải", "Chỉnh định bảo vệ"],
+          "units": "kV, kA, %, MVA",
+          "mistakes": ["Bỏ hệ số đồng thời khi tính tải", "Chỉnh định không phối hợp cấp trên/dưới"],
+          "ask": "Nêu cấp điện áp + tải, hỏi chế độ tính và kiểm phối hợp bảo vệ."
+        },
+        {
+          "name": "PVsyst / phần mềm thiết kế PV",
+          "use": "Mô phỏng sản lượng điện mặt trời",
+          "mustRead": ["Bức xạ (kWh/m2/năm) + nguồn dữ liệu", "PR (performance ratio)", "Tổn thất từng nhóm", "Nhiệt độ cell"],
+          "units": "kWp, kWh, %, °C",
+          "mistakes": ["Dùng dữ liệu bức xạ vệ tinh sai vùng", "Bỏ tổn thất bụi và chênh nhiệt"],
+          "ask": "Nêu vị trí + công suất, hỏi PR kỳ vọng và các tổn thất phải khai."
+        },
+        {
+          "name": "Quan trắc môi trường + AERMOD/ENVI",
+          "use": "Đo và mô phỏng phát thải",
+          "mustRead": ["QCVN áp dụng + cột giới hạn", "Đơn vị mg/m3 (điều kiện chuẩn?)", "Thời gian lấy mẫu", "Nồng độ nền"],
+          "units": "mg/m3, mg/L, dB",
+          "mistakes": ["So sai cột QCVN (nguồn thải vs xung quanh)", "Không quy đổi về điều kiện chuẩn"],
+          "ask": "Nêu thông số + QCVN, hỏi cách quy đổi và kết luận đạt/không đạt."
+        }
+      ],
+      "readouts": ["energy-bill", "env-monitoring"]
+    },
+    "transport-logistics": {
+      "label": "Vận tải / logistics",
+      "software": [
+        {
+          "name": "TMS (Transport Management)",
+          "use": "Điều vận, tối ưu tuyến, tính cước",
+          "mustRead": ["Lệnh điều vận + tải/kiện", "Cửa sổ thời gian giao", "Cước và phụ phí", "Trạng thái chuyến"],
+          "units": "km, tấn, đồng",
+          "mistakes": ["Bỏ thời gian bốc dỡ khi tính ETA", "Không tính phụ phí nhiên liệu"],
+          "ask": "Nêu tuyến + tải + cửa sổ giao, hỏi cách tính ETA và cước đầy đủ."
+        },
+        {
+          "name": "WMS (quản lý kho)",
+          "use": "Nhập xuất tồn, vị trí lấy hàng",
+          "mustRead": ["Mã hàng + lô/hạn dùng", "Vị trí bin", "Tồn khả dụng vs tồn giữ", "Độ chính xác tồn kho"],
+          "units": "thùng, pallet, %",
+          "mistakes": ["Trừ tồn theo hệ thống mà không kiểm thực tế", "Bỏ FEFO khi xuất hàng có hạn"],
+          "ask": "Nêu SKU + tồn hệ thống, hỏi quy trình kiểm và cách xử lý lệch."
+        },
+        {
+          "name": "Telematics / giám sát hành trình",
+          "use": "Theo dõi xe, nhiên liệu, lái xe",
+          "mustRead": ["Tốc độ + thời gian lái liên tục", "Mức tiêu thụ L/100km", "Sự kiện phanh gấp/vượt tốc", "Nhiệt độ hàng lạnh"],
+          "units": "km/h, L/100km, °C",
+          "mistakes": ["Kết luận lãng phí nhiên liệu khi chưa trừ tải và địa hình", "Bỏ nhiệt độ hàng lạnh"],
+          "ask": "Nêu tuyến + tải + số liệu, hỏi nguyên nhân chênh tiêu thụ và cách kiểm."
+        }
+      ],
+      "readouts": ["inventory-report", "route-sheet"]
+    },
+    "hospitality-fb": {
+      "label": "Khách sạn / F&B",
+      "software": [
+        {
+          "name": "PMS (Opera, Smile, Bravo)",
+          "use": "Đặt phòng, buồng phòng, doanh thu",
+          "mustRead": ["Công suất + ADR + RevPAR", "Trạng thái phòng (OOO/OOS)", "Đặt phòng theo kênh", "Yêu cầu đặc biệt của khách"],
+          "units": "% công suất, đồng",
+          "mistakes": ["Tính công suất gồm phòng OOO", "Bỏ hoa hồng OTA khi tính doanh thu thực"],
+          "ask": "Nêu công suất + ADR + kênh, hỏi RevPAR và chiến lược giá."
+        },
+        {
+          "name": "POS nhà hàng + quản lý kho F&B",
+          "use": "Bán hàng, định lượng, hao hụt",
+          "mustRead": ["Food cost % theo món", "Định lượng gram/phần", "Hao hụt sơ chế", "Thời gian phục vụ"],
+          "units": "%, gram, phút",
+          "mistakes": ["Bỏ hao hụt khi tính giá món", "Không đối chiếu tồn kho với doanh số"],
+          "ask": "Nêu giá vốn + giá bán, hỏi food cost và cách giảm hao hụt."
+        },
+        {
+          "name": "HACCP log + nhiệt kế thực phẩm",
+          "use": "Kiểm soát an toàn thực phẩm",
+          "mustRead": ["Nhiệt độ bảo quản (≤5 °C mát, ≤-18 °C đông)", "Nhiệt độ nấu tâm (>75 °C)", "Thời gian giữ nóng/lạnh", "Người ký kiểm"],
+          "units": "°C, giờ",
+          "mistakes": ["Ghi log sau khi đã qua giờ kiểm", "Bỏ CCP khi thiết bị hỏng"],
+          "ask": "Nêu món + quy trình, hỏi CCP và ngưỡng tới hạn."
+        }
+      ],
+      "readouts": ["haccp-log", "pms-report"]
+    },
+    "education-ops": {
+      "label": "Giáo dục / vận hành đào tạo",
+      "software": [
+        {
+          "name": "LMS (Moodle, Canvas, Google Classroom)",
+          "use": "Giao bài, chấm, theo dõi tiến độ",
+          "mustRead": ["Tỉ lệ hoàn thành theo hoạt động", "Điểm trung bình + phân bố", "Thời gian học thực tế", "Câu hỏi có tỉ lệ sai cao"],
+          "units": "% , điểm",
+          "mistakes": ["Đọc điểm trung bình mà bỏ phân bố", "Bỏ tỉ lệ bỏ học giữa chừng"],
+          "ask": "Nêu số liệu hoàn thành + điểm, hỏi nút thắt và cách can thiệp."
+        },
+        {
+          "name": "SIS (thông tin sinh viên)",
+          "use": "Hồ sơ, đăng ký môn, xét tốt nghiệp",
+          "mustRead": ["Số tín chỉ tích luỹ + GPA", "Môn tiên quyết", "Trạng thái học phí", "Cảnh báo học vụ"],
+          "units": "tín chỉ, GPA hệ 4",
+          "mistakes": ["Bỏ môn tiên quyết khi xét tốt nghiệp", "Tính GPA thiếu môn học lại"],
+          "ask": "Nêu bảng điểm, hỏi kiểm điều kiện tốt nghiệp theo quy chế."
+        },
+        {
+          "name": "Authoring (Articulate, H5P) + thi trực tuyến",
+          "use": "Soạn học liệu tương tác, tổ chức thi",
+          "mustRead": ["Cấu trúc bài học + thời lượng", "Ngân hàng câu hỏi + ma trận", "Chống gian lận (thời gian, IP)", "Kết quả từng câu"],
+          "units": "phút, điểm",
+          "mistakes": ["Ngân hàng câu hỏi không đủ biến thể", "Bỏ phân tích câu hỏi kém phân biệt"],
+          "ask": "Nêu mục tiêu + thời lượng, hỏi cấu trúc học liệu và ma trận đề."
+        }
+      ],
+      "readouts": ["lms-report", "exam-matrix"]
+    },
+    "finance-banking": {
+      "label": "Tài chính / ngân hàng",
+      "software": [
+        {
+          "name": "Core banking (T24, Flexcube, BANCS)",
+          "use": "Giao dịch, số dư, lãi, phí",
+          "mustRead": ["Loại giao dịch + mã sản phẩm", "Ngày giá trị (value date) vs ngày giao dịch", "Lãi suất áp dụng + cách tính", "Trạng thái hạch toán"],
+          "units": "đồng, %/năm, ngày",
+          "mistakes": ["Nhầm ngày giá trị khi tính lãi", "Bỏ phí và thuế khi đối chiếu"],
+          "ask": "Nêu giao dịch + kỳ, hỏi công thức lãi/phí và cách đối chiếu."
+        },
+        {
+          "name": "Hệ thống AML / phòng chống rửa tiền",
+          "use": "Sinh cảnh báo, điều tra, báo cáo",
+          "mustRead": ["Quy tắc sinh cảnh báo + ngưỡng", "Điểm rủi ro khách hàng", "Chuỗi giao dịch liên quan", "Hạn báo cáo"],
+          "units": "điểm rủi ro, đồng, ngày",
+          "mistakes": ["Đóng cảnh báo mà không ghi lý do", "Bỏ giao dịch chia nhỏ dưới ngưỡng"],
+          "ask": "Nêu cảnh báo + dữ liệu, hỏi hướng điều tra và căn cứ kết luận."
+        },
+        {
+          "name": "Bloomberg / Refinitiv + Excel add-in",
+          "use": "Dữ liệu thị trường, định giá",
+          "mustRead": ["Mã chứng khoán + sàn + loại giá", "Ngày dữ liệu (as-of)", "Đơn vị tiền và đơn vị niêm yết", "Nguồn từng trường"],
+          "units": "đồng/USD, %, bp",
+          "mistakes": ["Trộn giá điều chỉnh và giá chưa điều chỉnh", "Bỏ múi giờ khi ghép dữ liệu"],
+          "ask": "Nêu mã + kỳ, hỏi trường dữ liệu cần lấy và cách kiểm chéo."
+        }
+      ],
+      "readouts": ["aml-alert"]
+    },
+    "hr-payroll": {
+      "label": "Nhân sự / tiền lương",
+      "software": [
+        {
+          "name": "HRIS (Base, BambooHR, MISA HRM)",
+          "use": "Hồ sơ, chấm công, nghỉ phép",
+          "mustRead": ["Loại hợp đồng + ngày hiệu lực", "Bảng chấm công + ca", "Số ngày phép còn lại", "Lịch sử lương/chức danh"],
+          "units": "ngày, giờ, đồng",
+          "mistakes": ["Bỏ ngày hiệu lực khi tăng lương", "Trừ phép sai do làm tròn tháng"],
+          "ask": "Nêu loại hợp đồng + chấm công, hỏi cách tính phép và lương tháng."
+        },
+        {
+          "name": "Phần mềm tính lương + BHXH điện tử",
+          "use": "Tính lương, bảo hiểm, thuế TNCN",
+          "mustRead": ["Mức đóng BHXH + tỉ lệ các bên", "Giảm trừ gia cảnh", "Biểu thuế luỹ tiến từng phần", "Hạn kê khai"],
+          "units": "đồng, %",
+          "mistakes": ["Bỏ trần đóng BHXH", "Áp thuế sai bậc khi có thu nhập nhiều nguồn"],
+          "ask": "Nêu lương + phụ cấp + người phụ thuộc, hỏi cách tính và hồ sơ cần nộp."
+        },
+        {
+          "name": "ATS (tuyển dụng)",
+          "use": "Lọc hồ sơ, hẹn phỏng vấn",
+          "mustRead": ["Phễu theo bước + tỉ lệ chuyển đổi", "Nguồn ứng viên", "Thời gian từ ứng tuyển đến nhận việc", "Điểm rubric từng vòng"],
+          "units": "% , ngày",
+          "mistakes": ["Đọc số hồ sơ mà bỏ tỉ lệ chuyển đổi", "Chấm không có rubric"],
+          "ask": "Nêu số liệu phễu, hỏi nút thắt và cách sửa JD/rubric."
+        }
+      ],
+      "readouts": ["payroll-check", "hr-funnel"]
+    },
+    "media-broadcast": {
+      "label": "Phát sóng / sự kiện",
+      "software": [
+        {
+          "name": "OBS / vMix / ATEM switcher",
+          "use": "Phát trực tiếp, chuyển cảnh, trộn hình",
+          "mustRead": ["Bitrate + độ phân giải + fps đầu ra", "Cảnh đang phát (PGM) và cảnh chờ (PVW)", "Mức audio + delay", "Tình trạng mạng (dropped frames)"],
+          "units": "Mbps, fps, dB, %",
+          "mistakes": ["Bitrate vượt băng thông đường truyền", "Quên bật delay audio khi qua xử lý"],
+          "ask": "Nêu băng thông + thiết bị, hỏi thông số phát và phương án dự phòng."
+        },
+        {
+          "name": "Pro Tools / Nuendo",
+          "use": "Hậu kỳ âm thanh, mix phim",
+          "mustRead": ["Sample rate/ bit depth của session", "Bố cục track (thoại/M&E)", "Loudness theo chuẩn (EBU R128, ATSC A/85)", "Sync timecode"],
+          "units": "LUFS, dBTP, fps",
+          "mistakes": ["Mix vượt -23 LUFS cho broadcast", "Bỏ timecode khi ghép hình"],
+          "ask": "Nêu chuẩn phát, hỏi loudness đích và thứ tự xử lý."
+        },
+        {
+          "name": "FFmpeg (xử lý hàng loạt)",
+          "use": "Chuyển mã, cắt, ghép, chuẩn hoá",
+          "mustRead": ["Codec/ container + profile", "Keyframe interval", "Bố cục kênh audio", "Lệnh và log lỗi"],
+          "units": "kbps, fps, kênh",
+          "mistakes": ["Chuyển mã nhiều lần làm giảm chất lượng", "Bỏ -movflags faststart cho web"],
+          "ask": "Nêu đầu vào/đầu ra, hỏi tham số ffmpeg tối thiểu và cách kiểm file."
+        }
+      ],
+      "readouts": ["signal-chain", "broadcast-log"]
+    },
+    "legal-case": {
+      "label": "Hành nghề luật / hồ sơ vụ việc",
+      "software": [
+        {
+          "name": "Phần mềm quản lý hồ sơ vụ việc",
+          "use": "Theo dõi vụ án, thời hạn, tài liệu",
+          "mustRead": ["Mã vụ + loại quan hệ pháp luật", "Mốc thời hạn tố tụng", "Tài liệu đã nộp/ còn thiếu", "Người phụ trách"],
+          "units": "ngày",
+          "mistakes": ["Bỏ mốc gia hạn", "Thiếu bản sao chứng cứ"],
+          "ask": "Nêu loại vụ + mốc, hỏi trình tự và hồ sơ cần bổ sung."
+        },
+        {
+          "name": "Tra cứu văn bản/ án lệ (vbpl, án lệ)",
+          "use": "Tìm căn cứ, án lệ tương tự",
+          "mustRead": ["Số hiệu + hiệu lực", "Cấp xét xử + ngày", "Tình tiết then chốt", "Phần nhận định của toà"],
+          "units": "—",
+          "mistakes": ["Trích án lệ đã bị huỷ/ không còn hiệu lực", "Bỏ khác biệt tình tiết"],
+          "ask": "Nêu tình tiết vụ việc, hỏi căn cứ và mức tương đồng với án lệ."
+        },
+        {
+          "name": "Ký số + OCR hồ sơ",
+          "use": "Ký điện tử, số hoá tài liệu",
+          "mustRead": ["Định dạng ký (PAdES/CAdES)", "Tính hợp lệ chứng thư", "Chất lượng OCR + trang thiếu", "Bản gốc để đối chiếu"],
+          "units": "DPI, ngày",
+          "mistakes": ["Nộp bản scan mất dấu/ mất trang", "Ký khi tài liệu còn sửa"],
+          "ask": "Nêu nơi nộp, hỏi định dạng và cách kiểm chữ ký sau khi ký."
+        }
+      ],
+      "readouts": ["case-file"]
+    },
+    "public-services": {
+      "label": "Dịch vụ công / hành chính số",
+      "software": [
+        {
+          "name": "Cổng dịch vụ công + VNeID",
+          "use": "Nộp hồ sơ, tra cứu, định danh",
+          "mustRead": ["Mã thủ tục + mức độ dịch vụ", "Thành phần hồ sơ số", "Trạng thái xử lý", "Hạn trả kết quả"],
+          "units": "ngày làm việc",
+          "mistakes": ["Nộp thiếu thành phần nên bị trả", "Bỏ bước xác thực định danh"],
+          "ask": "Nêu thủ tục, hỏi danh mục hồ sơ và mốc thời hạn."
+        },
+        {
+          "name": "Hệ thống quản lý văn bản điều hành",
+          "use": "Văn bản đến/đi, xử lý nội bộ",
+          "mustRead": ["Số ký hiệu + ngày", "Độ khẩn/ mật", "Đơn vị chủ trì", "Hạn xử lý"],
+          "units": "ngày",
+          "mistakes": ["Chuyển sai đơn vị chủ trì", "Bỏ độ mật khi gửi"],
+          "ask": "Nêu văn bản, hỏi thẩm quyền và mốc xử lý."
+        },
+        {
+          "name": "GIS hành chính / bản đồ địa chính",
+          "use": "Tra cứu thửa đất, quy hoạch",
+          "mustRead": ["Số tờ/ số thửa + diện tích", "Mục đích sử dụng đất", "Quy hoạch treo/ điều chỉnh", "Toạ độ và hệ quy chiếu"],
+          "units": "m2, ha",
+          "mistakes": ["Đọc bản đồ quy hoạch cũ", "Bỏ sai lệch diện tích với giấy chứng nhận"],
+          "ask": "Nêu thửa đất, hỏi cách kiểm quy hoạch và hồ sơ liên quan."
+        }
+      ],
+      "readouts": ["land-record"]
+    },
+    "quality-lab": {
+      "label": "Phòng thí nghiệm / chất lượng",
+      "software": [
+        {
+          "name": "LIMS",
+          "use": "Quản lý mẫu, kết quả, chuỗi kiểm soát",
+          "mustRead": ["Mã mẫu + thời gian nhận", "Phương pháp + LOD/LOQ", "QC: blank, duplicate, spike", "Người thực hiện + thiết bị"],
+          "units": "mg/L, %, ppm",
+          "mistakes": ["Báo kết quả dưới LOQ như một con số", "Bỏ QC khi mẫu ngoài chuỗi"],
+          "ask": "Nêu phương pháp + kết quả QC, hỏi kết luận và cách xử lý mẫu vượt QC."
+        },
+        {
+          "name": "SPC / biểu đồ kiểm soát (Minitab)",
+          "use": "Theo dõi ổn định quá trình",
+          "mustRead": ["Loại biểu đồ (X-bar/R/I-MR)", "Giới hạn kiểm soát vs giới hạn quy định", "Dấu hiệu ngoài kiểm soát (7 điểm, xu hướng)", "Cp/Cpk"],
+          "units": "đơn vị đo, chỉ số",
+          "mistakes": ["Dùng giới hạn quy định thay giới hạn kiểm soát", "Kết luận từ 5 điểm"],
+          "ask": "Nêu dữ liệu + loại biểu đồ, hỏi dấu hiệu bất thường và nguyên nhân khả năng."
+        },
+        {
+          "name": "Thiết bị hiệu chuẩn + ISO/IEC 17025",
+          "use": "Đảm bảo giá trị đo tin cậy",
+          "mustRead": ["Số giấy hiệu chuẩn + hạn", "Độ không đảm bảo đo (U)", "Điều kiện môi trường khi đo", "Truy xuất nguồn gốc"],
+          "units": "đơn vị đo, %",
+          "mistakes": ["Đo khi chứng chỉ hết hạn", "Bỏ độ không đảm bảo khi so ngưỡng"],
+          "ask": "Nêu thông số + ngưỡng, hỏi cách so khi có U và kết luận đạt/không đạt."
+        }
+      ],
+      "readouts": ["qc-report", "env-monitoring"]
     }
   },
   "readouts": {
@@ -471,6 +809,150 @@
       "report": ["Khổ + bleed", "Số màu", "Lỗi cần sửa trước khi in"],
       "redFlags": ["Ảnh < 200 dpi", "Đen 4 màu cho chữ nhỏ", "Thiếu bleed"],
       "cautions": ["Màn hình RGB không đại diện bản in"]
+    },
+    "qc-report": {
+      "label": "Đọc báo cáo kiểm chất lượng (CMM/ đo lường)",
+      "prerequisites": ["Bản vẽ + datum", "Số mẫu và tần suất lấy mẫu"],
+      "sequence": ["Kiểm datum và chương trình đo", "Đọc giá trị thực vs dung sai từng kích thước", "Kiểm xu hướng theo thời gian (drift dao/ máy)", "Tính Cp/Cpk cho đặc tính tới hạn", "Đối chiếu sai số thiết bị (MPE/ U)", "Kết luận đạt/ không đạt + hành động"],
+      "report": ["Kích thước + giá trị + dung sai", "Cpk", "Thiết bị và hạn hiệu chuẩn"],
+      "redFlags": ["Cpk < 1,0", "Đo bằng thiết bị hết hiệu chuẩn", "Dung sai không khớp bản vẽ"],
+      "cautions": ["Mẫu nhỏ không đủ kết luận năng lực quá trình", "Nhiệt độ phòng đo ảnh hưởng kết quả"]
+    },
+    "plc-ladder": {
+      "label": "Đọc chương trình PLC (ladder/FBD)",
+      "prerequisites": ["Sơ đồ địa chỉ I/O", "Chu kỳ quét và yêu cầu an toàn"],
+      "sequence": ["Đọc bảng I/O: đầu vào thực/ đầu ra thực", "Xác định khối an toàn (interlock, E-stop)", "Đọc từng network theo thứ tự thực thi", "Tìm timer/counter và điều kiện treo", "Kiểm chế độ manual/auto", "Mô phỏng trước khi nạp xuống máy"],
+      "report": ["Địa chỉ I/O liên quan", "Điều kiện dừng/ cho phép chạy", "Thay đổi cần thử và cách rollback"],
+      "redFlags": ["Bỏ interlock an toàn", "Sửa khi máy đang chạy", "Không có bản sao chương trình"],
+      "cautions": ["Nạp chương trình sai gây hỏng cơ cấu", "Chu kỳ quét dài làm mất tín hiệu xung"]
+    },
+    "scada-alarm": {
+      "label": "Đọc alarm và trend SCADA",
+      "prerequisites": ["Bảng tag + ngưỡng", "Thời điểm sự cố"],
+      "sequence": ["Lọc alarm theo khung giờ", "Xác định alarm đầu tiên (first-out)", "Xem trend 3 tag liên quan cùng lúc", "Kiểm trạng thái thiết bị (auto/manual/fault)", "Đối chiếu với nhật ký vận hành", "Kết luận nguyên nhân gốc"],
+      "report": ["Alarm first-out + thời điểm", "Giá trị trend trước/ sau", "Hành động khắc phục"],
+      "redFlags": ["Alarm dồn dập sau một alarm gốc", "Setpoint bị đổi tay", "Cảm biến mất tín hiệu"],
+      "cautions": ["Alarm flood che mất nguyên nhân", "Đồng hồ máy trạm lệch giờ"]
+    },
+    "energy-bill": {
+      "label": "Đọc hoá đơn điện",
+      "prerequisites": ["Biểu giá áp dụng + cấp điện áp", "Kỳ ghi chỉ số"],
+      "sequence": ["Kiểm chỉ số đầu/cuối kỳ", "Tách giá theo giờ cao điểm/thấp điểm/bình thường", "Kiểm công suất phản kháng và phí vượt", "Tính công suất tiêu thụ bình quân", "So cùng kỳ năm trước", "Tìm nguyên nhân chênh (tải mới, rò, hệ số công suất)"],
+      "report": ["kWh theo khung giờ", "Phí từng thành phần", "Chênh so cùng kỳ + nguyên nhân"],
+      "redFlags": ["Chỉ số nhảy bất thường", "Phí công suất phản kháng tăng vọt", "Kỳ ghi sai ngày"],
+      "cautions": ["Đổi biểu giá giữa kỳ", "Đồng hồ đo từ xa vs ghi tay"]
+    },
+    "env-monitoring": {
+      "label": "Đọc kết quả quan trắc môi trường",
+      "prerequisites": ["QCVN và cột giới hạn áp dụng", "Điều kiện chuẩn khi quy đổi"],
+      "sequence": ["Xác định nguồn thải/ môi trường xung quanh", "Kiểm phương pháp và thời gian lấy mẫu", "Quy đổi về điều kiện chuẩn (nếu khí)", "So với cột giới hạn đúng", "Kiểm nồng độ nền và sai số", "Kết luận đạt/ không đạt + tần suất giám sát"],
+      "report": ["Thông số + giá trị + QCVN", "Đơn vị và điều kiện quy đổi", "Kết luận từng thông số"],
+      "redFlags": ["So sai cột QCVN", "Vượt 1,5 lần giới hạn", "Mẫu không đủ thời gian lấy"],
+      "cautions": ["Kết quả một lần không đại diện mùa", "Thiết bị đo chưa hiệu chuẩn"]
+    },
+    "inventory-report": {
+      "label": "Đọc báo cáo tồn kho",
+      "prerequisites": ["Đơn vị tồn và cách quy đổi", "Kỳ chốt kho"],
+      "sequence": ["Kiểm tồn hệ thống vs kiểm kê thực tế", "Tách tồn khả dụng/ tồn giữ/ hàng đang về", "Xem hàng chậm luân chuyển và hạn dùng", "Tính vòng quay tồn", "Đối chiếu giá trị tồn với sổ kế toán", "Kết luận mức tồn và điểm cần xử lý"],
+      "report": ["Tồn theo SKU/ nhóm", "Vòng quay + ngày tồn", "Chênh lệch kiểm kê"],
+      "redFlags": ["Lệch kiểm kê > 2%", "Hàng cận hạn > 5%", "Tồn âm trên hệ thống"],
+      "cautions": ["Kho nhiều đơn vị quy đổi", "Hàng ký gửi tính sai chủ sở hữu"]
+    },
+    "route-sheet": {
+      "label": "Đọc lệnh điều vận/ route sheet",
+      "prerequisites": ["Tải trọng và loại hàng", "Cửa sổ thời gian giao"],
+      "sequence": ["Kiểm điểm lấy/ giao + thứ tự tối ưu", "Tính thời gian di chuyển thực tế và bốc dỡ", "Kiểm tải từng chặng", "Kiểm điều kiện hàng (lạnh, dễ vỡ)", "Kiểm giấy tờ đi kèm", "Xác định phương án khi trễ"],
+      "report": ["Số điểm + km + thời gian", "Tải từng chặng", "Rủi ro và phương án"],
+      "redFlags": ["Vượt tải cho phép", "Cửa sổ giao chồng nhau", "Hàng lạnh không có nguồn điện"],
+      "cautions": ["Thời gian bốc dỡ thực tế dài hơn kế hoạch", "Giờ cấm tải theo tuyến"]
+    },
+    "haccp-log": {
+      "label": "Đọc log HACCP",
+      "prerequisites": ["Sơ đồ CCP của quy trình", "Ngưỡng tới hạn từng CCP"],
+      "sequence": ["Kiểm tần suất ghi và người ký", "So giá trị với ngưỡng tới hạn", "Tìm điểm vượt ngưỡng và hành động sửa", "Kiểm hiệu chuẩn nhiệt kế", "Đối chiếu lô hàng bị ảnh hưởng", "Kết luận lô đạt/ không đạt"],
+      "report": ["CCP + giá trị + ngưỡng", "Lô bị ảnh hưởng", "Hành động khắc phục"],
+      "redFlags": ["Ghi log một lần cho cả ngày", "Thiếu chữ ký người kiểm", "Nhiệt độ vượt ngưỡng kéo dài"],
+      "cautions": ["Log giấy bị mất/ sửa", "Thiết bị hiển thị sai"]
+    },
+    "pms-report": {
+      "label": "Đọc báo cáo khách sạn (PMS)",
+      "prerequisites": ["Kỳ báo cáo và loại phòng", "Kênh bán"],
+      "sequence": ["Đọc công suất (trừ OOO/OOS)", "Đọc ADR và RevPAR theo kênh", "Kiểm doanh thu F&B và dịch vụ", "Trừ hoa hồng OTA và phí", "So cùng kỳ/ kế hoạch", "Kết luận chiến lược giá"],
+      "report": ["Công suất/ ADR/ RevPAR", "Doanh thu theo nguồn", "Chênh so kế hoạch"],
+      "redFlags": ["Công suất tính gồm phòng hỏng", "Hoa hồng OTA > 20% doanh thu", "ADR giảm mà công suất không tăng"],
+      "cautions": ["Kỳ cao điểm làm sai lệch bình quân", "Phòng nội bộ/ compliment"]
+    },
+    "lms-report": {
+      "label": "Đọc báo cáo LMS",
+      "prerequisites": ["Số học viên đăng ký và số thực học", "Định nghĩa 'hoàn thành'"],
+      "sequence": ["Tỉ lệ tham gia theo hoạt động", "Phân bố điểm (không chỉ trung bình)", "Tỉ lệ bỏ học theo tuần", "Câu hỏi có tỉ lệ sai cao", "Thời gian học thực tế vs thiết kế", "Kết luận nút thắt và can thiệp"],
+      "report": ["Tỉ lệ hoàn thành", "Phân bố điểm", "Top 5 câu hỏi khó"],
+      "redFlags": ["Bỏ học > 30% sau tuần 2", "Điểm trung bình cao nhưng phân bố lệch", "Thời gian học gần 0"],
+      "cautions": ["Học viên mở bài nhưng không xem", "Điểm do tự chấm"]
+    },
+    "exam-matrix": {
+      "label": "Đọc ma trận đề/ ngân hàng câu hỏi",
+      "prerequisites": ["Chuẩn đầu ra và trọng số", "Thời lượng làm bài"],
+      "sequence": ["Đối chiếu số câu theo mức nhận thức", "Kiểm độ khó p và độ phân biệt D", "Kiểm thời gian ước tính mỗi câu", "Kiểm trùng lặp/ câu dẫn dắt", "Kiểm đáp án nhiễu hợp lý", "Kết luận điều chỉnh đề"],
+      "report": ["Bảng mức độ - số câu - điểm", "Câu cần loại (D < 0,1)", "Thời gian dự kiến"],
+      "redFlags": ["80% câu mức nhớ", "Câu có D âm", "Tổng điểm không khớp thang 10"],
+      "cautions": ["Đề cũ bị lộ", "Câu hỏi phụ thuộc nhau"]
+    },
+    "aml-alert": {
+      "label": "Đọc cảnh báo AML",
+      "prerequisites": ["Quy tắc sinh cảnh báo + ngưỡng", "Hồ sơ KYC của khách"],
+      "sequence": ["Đọc quy tắc và ngưỡng sinh cảnh báo", "Xem chuỗi giao dịch trong cửa sổ thời gian", "Đối chiếu hồ sơ KYC và ngành nghề", "Kiểm chia nhỏ giao dịch và bên đối ứng", "Đánh giá điểm rủi ro", "Kết luận: đóng có lý do / chuyển điều tra / báo cáo"],
+      "report": ["Quy tắc + giá trị giao dịch", "Lý do kết luận", "Hồ sơ cần bổ sung"],
+      "redFlags": ["Nhiều giao dịch dưới ngưỡng liên tiếp", "Bên đối ứng trong danh sách cấm", "Khách từ chối cung cấp thông tin"],
+      "cautions": ["Đóng cảnh báo không ghi lý do", "Dữ liệu KYC lỗi thời"]
+    },
+    "payroll-check": {
+      "label": "Kiểm bảng lương",
+      "prerequisites": ["Hợp đồng + bảng chấm công", "Mức đóng BHXH và biểu thuế hiện hành"],
+      "sequence": ["Đối chiếu ngày công thực tế", "Kiểm lương cơ bản + phụ cấp theo hợp đồng", "Tính BHXH/BHYT/BHTN đúng mức và trần", "Tính thuế TNCN theo bậc sau giảm trừ", "Kiểm khấu trừ khác (tạm ứng, phạt)", "Đối chiếu tổng chi với sổ"],
+      "report": ["Từng khoản và căn cứ", "Tổng chi phí doanh nghiệp", "Chênh lệch so kỳ trước"],
+      "redFlags": ["Bỏ trần BHXH", "Ngày công âm/ vượt 26", "Thuế áp sai bậc"],
+      "cautions": ["Luật thay đổi giữa năm", "Nhân viên nghỉ giữa tháng"]
+    },
+    "hr-funnel": {
+      "label": "Đọc phễu tuyển dụng",
+      "prerequisites": ["Số lượng theo từng bước", "Thời gian của kỳ báo cáo"],
+      "sequence": ["Đọc số ứng viên mỗi bước", "Tính tỉ lệ chuyển đổi từng bước", "Xác định bước rơi nhiều nhất", "Kiểm thời gian xử lý mỗi bước", "So nguồn ứng viên", "Kết luận nút thắt và sửa JD/ rubric/ kênh"],
+      "report": ["Phễu số lượng - tỉ lệ", "Thời gian từng bước", "Nguồn hiệu quả"],
+      "redFlags": ["Rơi > 70% ở bước sàng lọc", "Thời gian phản hồi > 7 ngày", "Một nguồn chiếm > 80%"],
+      "cautions": ["Một kỳ ngắn chưa đủ kết luận", "Vị trí khác nhau không so trực tiếp"]
+    },
+    "signal-chain": {
+      "label": "Đọc chuỗi tín hiệu phát sóng",
+      "prerequisites": ["Sơ đồ chuỗi: camera → switcher → encoder → CDN", "Thông số đầu ra mong muốn"],
+      "sequence": ["Kiểm nguồn: độ phân giải/ fps/ màu", "Kiểm switcher: PGM/PVW, genlock", "Kiểm audio: mức, sync, kênh", "Kiểm encoder: bitrate, keyframe", "Kiểm mạng: jitter, dropped frames", "Kết luận điểm gây lỗi"],
+      "report": ["Thông số từng chặng", "Điểm nghẽn", "Phương án dự phòng"],
+      "redFlags": ["Dropped frames > 1%", "Audio lệch hình > 1 khung", "Bitrate vượt băng thông"],
+      "cautions": ["Wi-Fi cho phát sóng", "Máy tính chạy nhiều tác vụ nặng"]
+    },
+    "broadcast-log": {
+      "label": "Đọc log phát sóng",
+      "prerequisites": ["Khung giờ và kênh", "Định nghĩa sự kiện lỗi"],
+      "sequence": ["Khoanh khung giờ lỗi", "Lọc sự kiện mất tín hiệu/ giảm bitrate", "Nối với log encoder và CDN", "Kiểm thay đổi cấu hình gần đó", "Đối chiếu phản hồi người xem", "Kết luận nguyên nhân + biện pháp"],
+      "report": ["Thời điểm + thời lượng lỗi", "Chặng gây lỗi", "Số người xem ảnh hưởng"],
+      "redFlags": ["Mất tín hiệu lặp lại theo chu kỳ", "Lỗi sau khi đổi cấu hình", "CDN báo lỗi xác thực"],
+      "cautions": ["Log đồng hồ lệch", "Cache CDN che lỗi nguồn"]
+    },
+    "case-file": {
+      "label": "Đọc hồ sơ vụ việc",
+      "prerequisites": ["Loại quan hệ pháp luật", "Mốc thời hạn tố tụng"],
+      "sequence": ["Kiểm danh mục tài liệu và bản gốc/ bản sao", "Dựng dòng thời gian sự kiện", "Đối chiếu chứng cứ với từng tình tiết cần chứng minh", "Xác định tài liệu còn thiếu", "Kiểm thời hạn và thẩm quyền", "Kết luận hướng xử lý"],
+      "report": ["Dòng thời gian", "Chứng cứ - tình tiết", "Việc cần làm + hạn"],
+      "redFlags": ["Thiếu chứng cứ gốc", "Quá hạn kháng cáo", "Mâu thuẫn lời khai"],
+      "cautions": ["Bản scan mất trang", "Tài liệu hết hiệu lực"]
+    },
+    "land-record": {
+      "label": "Đọc hồ sơ địa chính",
+      "prerequisites": ["Số tờ/ số thửa", "Hệ toạ độ và mốc địa chính"],
+      "sequence": ["Đối chiếu số tờ/ thửa với bản đồ", "Kiểm diện tích và hình thể thửa", "Kiểm mục đích sử dụng và thời hạn", "Kiểm nguồn gốc sử dụng (giấy tờ cũ)", "Kiểm quy hoạch và tranh chấp", "Kết luận pháp lý và hồ sơ cần bổ sung"],
+      "report": ["Diện tích + mục đích", "Chênh lệch với giấy chứng nhận", "Vướng mắc pháp lý"],
+      "redFlags": ["Diện tích lệch > 5%", "Nằm trong quy hoạch treo", "Đang tranh chấp"],
+      "cautions": ["Bản đồ cũ chưa cập nhật", "Đo đạc thực tế khác sổ"]
     }
   }
 }
