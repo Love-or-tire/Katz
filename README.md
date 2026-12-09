@@ -40,45 +40,20 @@ Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ (`node
 
 | Mô-đun | Mặc định | Công cụ |
 | --- | :---: | --- |
-| **Hệ thống & Xuất cấu hình** | Bật | `katz_status`, `katz_export` |
-| **Khung nghiệp vụ (50 nghề)** | Bật | `katz_canvas`, `katz_toolkit`, `katz_apply` |
-| **Tính toán & So sánh** | Bật | `katz_calc`, `katz_convert`, `katz_diff`, `katz_template` |
-| **Đọc dữ liệu & Phần mềm** | Bật | `katz_read`, `katz_software`, `katz_readout`, `katz_competence` |
-| **Biên tập & Kiểm định** | Bật | `katz_polish`, `katz_audit`, `katz_deai`, `katz_claims`, `katz_plagiarism`, `katz_escalate`, `katz_brief` |
-| **Tra cứu & Suy luận** | Bật | `katz_youtube`, `katz_docs`, `katz_howto`, `katz_reason` |
-| **Học thuật & Thư viện số** | Bật | `katz_books`, `katz_academic`, `katz_dict`, `katz_edu`, `katz_verify`, `katz_watch` |
-| **Mở rộng & Đồng bộ Git** | Bật | `katz_assimilate`, `katz_self_patch`, `katz_evolve_sync`, `katz_reload` |
-| **Bộ nhớ & Tìm kiếm BM25** | Bật | `katz_learn`, `katz_recall`, `katz_recall_smart` |
-| **Cổng thông tin chính thống** | Bật | `katz_source` (23 nguồn nhà nước & tài liệu nội bộ) |
-| **Hội đồng đa mô hình** | Tắt | `katz_council`, `katz_providers`, `katz_ask` |
-| **An ninh mạng (Redteam)** | Tắt | `katz_rt` *(chỉ kích hoạt khi khai báo phạm vi hợp lệ)* |
+| **Hệ thống & Xuất cấu hình** | Bật | |
+| **Khung nghiệp vụ (50 nghề)** | Bật | |
+| **Tính toán & So sánh** | Bật | |
+| **Đọc dữ liệu & Phần mềm** | Bật | |
+| **Biên tập & Kiểm định** | Bật | |
+| **Tra cứu & Suy luận** | Bật | |
+| **Học thuật & Thư viện số** | Bật | |
+| **Mở rộng & Đồng bộ Git** | Bật | |
+| **Bộ nhớ & Tìm kiếm BM25** | Bật | |
+| **Cổng thông tin chính thống** | Bật | (23 nguồn nhà nước & tài liệu nội bộ) |
+| **Hội đồng đa mô hình** | Tắt | |
+| **An ninh mạng (Redteam)** | Tắt | *(chỉ kích hoạt khi khai báo phạm vi hợp lệ)* |
 
-## Cấu trúc thư mục (dạng cây gọn)
 
-```text
-Cerberus/
-├── icon.png                  # Biểu tượng Cerberus (cuốn sách + bộ não phát sáng)
-├── README.md                 # Giới thiệu & hướng dẫn nhanh
-├── PRIVACY.md · LICENSE      # Chính sách quyền riêng tư & giấy phép MIT
-├── server.json               # Manifest MCP Registry (remote HTTPS, không cần npm)
-├── gemini-extension.json     # Manifest Gemini CLI Extension
-├── cerberus.prompt.md        # Bộ luật Cerberus (chốt đầu & cuối MASTER Guard)
-├── mcp.js · mcp-http.js      # Cổng MCP (stdio & Streamable HTTP)
-├── index.js · client.js      # Plugin host & giao diện cài đặt công tắc
-├── .claude-plugin/           # Manifest Claude Marketplace
-├── .antigravity-plugin/      # Manifest Antigravity Plugin
-├── .github/workflows/        # CI kiểm thử & Release tự động
-├── bin/                      # CLI quản lý & bảng công tắc (panel/doctor)
-├── lib/                      # 25+ module lõi (research, evolve, pro-tools, polish, bm25, watchdog...)
-├── knowledge/                # Tri thức 50 nghề, 64 phần mềm, 39 quy trình đọc, sách/.edu
-├── integrations/             # Tích hợp phụ (ChatGPT app metadata, Google Workspace Add-on)
-├── deploy/                   # Cấu hình deploy phụ (fly.toml)
-├── docs/                     # Tài liệu chi tiết
-├── scripts/                  # Script đồng bộ manifest & đóng gói
-└── test/                     # Bộ kiểm thử tự động
-```
-
-<!-- INVENTORY:START (sinh tự động bởi node test/gen-inventory.mjs — đừng sửa tay) -->
 
 ## Danh mục tri thức đi kèm
 
