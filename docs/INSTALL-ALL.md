@@ -40,6 +40,21 @@ docker build -t katz . && docker run -d -p 8787:8787 --name katz katz
 curl https://<domain>/health        # {"ok":true,...,"tools":17}
 ```
 
+## 2b. Deploy HTTPS 1 click (cho ChatGPT web / Claude web connector)
+
+| Nền tảng | Cách | Kết quả |
+| --- | --- | --- |
+| **Render** | New → **Blueprint** → chọn repo `Love-or-tire/Katz` (đã có `render.yaml`) | `https://katz-mcp.onrender.com/mcp` |
+| **Fly.io** | `fly launch --no-deploy` → `fly deploy` (đã có `fly.toml`) | `https://katz-mcp.fly.dev/mcp` |
+| **VPS** | `docker build -t katz . && docker run -d -p 8787:8787 katz` + nginx/certbot | `https://<domain>/mcp` |
+| **Máy nhà** | `HOST=0.0.0.0 PORT=8787 node mcp-http.js` + `cloudflared tunnel --url http://127.0.0.1:8787` | `https://<random>.trycloudflare.com/mcp` |
+
+Kiểm: `curl https://<domain>/health` → `{"ok":true,"name":"katz","tools":17}`
+
+Rồi:
+- **ChatGPT** → Settings → Connectors → Add → dán `https://<domain>/mcp`.
+- **Claude web** → Settings → Connectors → Add custom connector → cùng URL.
+- Muốn vào chợ công khai: gửi duyệt Apps SDK (OpenAI) / Connectors Directory (Anthropic) với URL trên + `PRIVACY.md` + icon.
 ## 3. Cài tất cả app trên máy bằng 1 lệnh
 
 ```powershell

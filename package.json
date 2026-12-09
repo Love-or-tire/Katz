@@ -37,6 +37,8 @@
     "server.json",
     "apps",
     "Dockerfile",
+    "render.yaml",
+    "fly.toml",
     "PRIVACY.md",
     ".claude-plugin",
     ".antigravity-plugin",

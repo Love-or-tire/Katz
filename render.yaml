@@ -1,0 +1,15 @@
+# Deploy 1 click: Render → New → Blueprint → chọn repo Love-or-tire/Katz
+services:
+  - type: web
+    name: katz-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: KATZ_PUBLIC
+        value: "1"
