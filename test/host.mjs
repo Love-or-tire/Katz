@@ -140,7 +140,7 @@ const escaped = await tools.get('katz_escalate').execute({ text: 'Nhìn chung đ
 assert.equal(escaped.pass, false)
 assert.ok(escaped.directive.includes('MỘT biến'))
 
-const { version: PKG_VERSION } = await import('../lib/version.js')
+const { VERSION: PKG_VERSION } = await import('../lib/version.js')
 const status = await tools.get('katz_status').execute({})
 assert.equal(status.version, PKG_VERSION, 'version phải đọc từ package.json')
 assert.equal(status.author, 'Love-or-tire')

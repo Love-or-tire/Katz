@@ -13,6 +13,7 @@ process.env.DSH_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'katz-gen-'))
 
 const plugin = await import('../index.js')
 const { pack } = await import('../lib/export.js')
+const { VERSION: PKG_VERSION } = await import('../lib/version.js')
 
 const sections = []
 const ctx = {
@@ -34,7 +35,7 @@ const markdown = sections
   .filter(Boolean)
   .join('\n\n---\n\n')
 
-const packed = pack({ markdown, persona: 'Katz', author: 'Love-or-tire', version: '2.0.0' })
+const packed = pack({ markdown, persona: 'Katz', author: 'Love-or-tire', version: PKG_VERSION })
 fs.writeFileSync(path.join(pkg, 'katz.prompt.md'), `${packed.text}\n`, 'utf8')
 fs.mkdirSync(path.join(pkg, 'docs'), { recursive: true })
 fs.writeFileSync(path.join(pkg, 'docs', 'katz.prompt.compact.md'), `${packed.variants.compact.file ? fs.readFileSync(packed.variants.compact.file, 'utf8') : ''}`, 'utf8')

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2.4.1 — bộ cài có giao diện + cài bằng link
+
+- installer/Katz-Setup.ps1 + Katz-Setup.cmd: cửa sổ WinForms liệt kê app phát hiện được kèm trạng thái, tích chọn rồi Cài/Gỡ/Xuất bộ luật; có -Headless, -Action, -Targets cho CI.
+- in/katz.js doctor --json để GUI/script đọc trạng thái bằng máy.
+- package.json: thêm dsh.install (git + tarball) và dsh.compatibility như plugin mẫu → cài bằng link 
+pm i github:Love-or-tire/Katz hoặc 
+px -y github:Love-or-tire/Katz katz install.
+- Một nguồn version duy nhất: lib/version.js đọc package.json (trước đó index.js/mcp.js/bin lệch nhau 1.4.0 / 2.2.0).
+- README: mục 2 cài bằng giao diện, mục 3 cài bằng link, mục 5 cài lại từ GitHub.
+
 ## 2.4.0 — mở rộng tri thức đa ngành + danh mục trong README
 
 - `knowledge/competence.json`: **21 lĩnh vực · 64 phần mềm · 39 quy trình đọc · 238 bước đọc**. Thêm 11 lĩnh vực: sản xuất/nhà máy (MES, SCADA/HMI, CNC/CAM, CMM+SPC), năng lượng/môi trường (ETAP, PVsyst, quan trắc + AERMOD), vận tải/logistics (TMS, WMS, telematics), khách sạn/F&B (PMS, POS, HACCP), giáo dục/vận hành (LMS, SIS, authoring+thi), tài chính/ngân hàng (core banking, AML, Bloomberg/Refinitiv), nhân sự/tiền lương (HRIS, BHXH điện tử, ATS), phát sóng/sự kiện (OBS/vMix/ATEM, Pro Tools, FFmpeg), hành nghề luật (quản lý hồ sơ, tra án lệ, ký số+OCR), dịch vụ công (VNeID, văn bản điều hành, GIS địa chính), phòng lab/chất lượng (LIMS, SPC/Minitab, ISO 17025).

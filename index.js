@@ -12,7 +12,7 @@
  * mọi bản đóng gói của DSH.
  */
 import { DEFAULTS, loadConfig, saveConfig, memoryDir, dataDir } from './lib/config.js'
-import { version as PKG_VERSION } from './lib/version.js'
+import { VERSION as PKG_VERSION } from './lib/version.js'
 import { audit } from './lib/audit.js'
 import { compare, localCorpus } from './lib/plagiarism.js'
 import { escalateStep } from './lib/escalate.js'
