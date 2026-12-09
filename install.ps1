@@ -9,6 +9,7 @@ param(
   [string]$Dir = "",
   [switch]$Uninstall,
   [switch]$Plugin,
+  [switch]$Headless,
   [switch]$Yes
 )
 
@@ -82,6 +83,16 @@ if (-not $root) {
 }
 if (-not (Test-Path (Join-Path $root 'bin\katz.js'))) { Fail "Khong thay ma nguon trong $root"; exit 1 }
 Ok "Ma nguon: $root"
+
+# ---------- 2b. Mo bang tich chon (GUI) ----------
+$headless = $Yes -or ($env:KATZ_HEADLESS -eq '1')
+$setup = Join-Path $root 'installer\Katz-Setup.ps1'
+if ((-not $headless) -and (Test-Path $setup)) {
+  Write-Host ''
+  Write-Host '  Mo bang chon AI de cai...'
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $setup
+  exit 0
+}
 
 # ---------- 3. Cai cho cac AI co tren may ----------
 $cli = Join-Path $root 'bin\katz.js'
