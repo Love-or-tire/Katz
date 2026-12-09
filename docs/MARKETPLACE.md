@@ -65,7 +65,7 @@ node bin/katz.js install          # tự ghi cấu hình từng app
 node bin/katz.js scan             # xem app nào có UI hiện danh sách
 ```
 
-Rồi mở app → mục MCP → thấy `katz` (19 tool, bật/tắt nhóm bằng `node bin/katz.js panel`).
+Rồi mở app → mục MCP → thấy `katz` (27 tool, bật/tắt nhóm bằng `node bin/katz.js panel`).
 
 ## 6. Tự kiểm tra sau khi thêm marketplace
 

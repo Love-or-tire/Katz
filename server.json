@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.Love-or-tire/cerberus",
-  "description": "Cerberus — bộ não đa đầu tự tiến hoá cho mọi AI (42 công cụ: 50 nghề, 64 phần mềm, 39 quy trình đọc, kết nối sách/học thuật/.edu/từ điển có minh chứng, công tắc bật/tắt). Tác giả: Love-or-tire.",
+  "description": "Cerberus — bộ não đa đầu tự tiến hoá cho mọi AI (27 công cụ: 50 nghề, 64 phần mềm, 39 quy trình đọc, kết nối sách/học thuật/.edu/từ điển có minh chứng, công tắc bật/tắt). Tác giả: Love-or-tire.",
   "version": "3.4.0",
   "websiteUrl": "https://github.com/Love-or-tire/Cerberus",
   "repository": {

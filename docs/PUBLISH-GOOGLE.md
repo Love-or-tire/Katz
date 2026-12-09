@@ -39,7 +39,7 @@ Website:             https://github.com/Love-or-tire/Katz
 Chính sách riêng tư: https://github.com/Love-or-tire/Katz/blob/main/PRIVACY.md
 Điều khoản:          https://github.com/Love-or-tire/Katz/blob/main/LICENSE
 Hỗ trợ:              https://github.com/Love-or-tire/Katz/issues
-Mô tả ngắn:          Bộ luật + 19 tool đa ngành cho công việc chuyên môn (50 nghề).
+Mô tả ngắn:          Bộ luật + 27 tool đa ngành cho công việc chuyên môn (50 nghề).
 Mô tả dài:           Katz tra khung chuyên môn theo nghề, đọc tài liệu theo quy trình
                      nghiệp vụ (X-quang, CT, ECG, bảng xét nghiệm, bản vẽ, log…),
                      kiểm số liệu thiếu nhãn, sửa văn AI, chống đạo văn, tra 23 cổng

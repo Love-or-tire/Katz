@@ -1,6 +1,6 @@
 # Cài Katz cho từng app — 1 dòng mỗi app
 
-> Cùng một bộ luật + 19 tool. Chỗ nào "gõ tên là cài" được thì ghi rõ; chỗ nào phải 1 lệnh thì đưa lệnh.
+> Cùng một bộ luật + 27 tool. Chỗ nào "gõ tên là cài" được thì ghi rõ; chỗ nào phải 1 lệnh thì đưa lệnh.
 
 ## 1. Bảng nhanh
 

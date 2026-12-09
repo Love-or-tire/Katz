@@ -44,7 +44,7 @@ Thêm đoạn sau vào cấu hình MCP của client, thay đường dẫn bằng
   "mcpServers": {
     "katz": {
       "command": "C:\\Program Files\\nodejs\\node.exe",
-      "args": ["C:\\Users\\Phuc\\Downloads\\Katz\\mcp.js"],
+      "args": ["PATH_TO_KATZ/mcp.js"],
       "env": {}
     }
   }

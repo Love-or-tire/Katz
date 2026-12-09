@@ -5,7 +5,7 @@
 <h1 align="center">Cerberus <code>v3.4.0</code></h1>
 
 <p align="center">
-  MCP server đa ngành (42 tool) cho Claude, Cursor, VS Code, ChatGPT và Gemini.<br />
+  MCP server đa ngành (27 tool) cho Claude, Cursor, VS Code, ChatGPT và Gemini.<br />
   Cung cấp quy trình nghiệp vụ, công cụ tính toán xác định, tra cứu học thuật có trích dẫn và bộ kiểm duyệt văn phong.
 </p>
 

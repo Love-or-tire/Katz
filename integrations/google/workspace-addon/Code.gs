@@ -42,7 +42,7 @@ function onHomepage() {
   var card = CardService.newCardBuilder()
   card.setHeader(CardService.newCardHeader()
     .setTitle('Katz')
-    .setSubtitle('Bộ luật + 19 tool đa ngành')
+    .setSubtitle('Bộ luật + 27 tool đa ngành')
     .setImageUrl('https://raw.githubusercontent.com/Love-or-tire/Katz/main/icon.png'))
 
   var section = CardService.newCardSection().setHeader('Kế hoạch theo nghề')
