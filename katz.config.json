@@ -6,11 +6,12 @@
     "industry": true,
     "read": true,
     "writing": true,
+    "skills": true,
     "memory": true,
     "sources": true,
     "council": false,
     "redteam": false
   },
   "note": "Sửa bằng: katz panel  (hoặc sửa tay file này)",
-  "updatedAt": "2026-12-09T12:18:51.685Z"
+  "updatedAt": "2026-12-09T14:25:56.399Z"
 }

@@ -43,6 +43,13 @@ export const GROUPS = [
     default: true,
   },
   {
+    id: 'skills',
+    label: 'Kỹ năng tra cứu & suy luận',
+    description: 'YouTube theo ngành, tra tài liệu chính thống, cách dùng phần mềm chuyên ngành, khung suy luận nâng cao.',
+    tools: ['katz_youtube', 'katz_docs', 'katz_howto', 'katz_reason'],
+    default: true,
+  },
+  {
     id: 'memory',
     label: 'Sổ học',
     description: 'Ghi và tra lại tri thức đã học (sống ngoài phiên, dùng chung mọi app).',

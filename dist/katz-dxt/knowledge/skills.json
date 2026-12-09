@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "note": "Bộ kỹ năng tra cứu: YouTube, tài liệu chuyên môn, cách dùng phần mềm, suy luận nâng cao. Dùng qua tool katz_youtube / katz_docs / katz_howto / katz_reason.",
+  "youtube": {
+    "search_templates": [
+      "{domain} {software} tutorial chính thức",
+      "{domain} {task} hướng dẫn thực hành",
+      "{software} full course {domain}",
+      "{domain} case study {task}",
+      "site:youtube.com {software} {task} 2025"
+    ],
+    "operators": [
+      "site:youtube.com",
+      "site:youtu.be",
+      "\"full course\"",
+      "intitle:tutorial",
+      "before:2024 after:2023"
+    ],
+    "prefer_channels": [
+      "kênh chính thức của hãng phần mềm",
+      "kênh đại học / bệnh viện / viện chuyên ngành",
+      "kênh hiệp hội nghề (bar association, medical association…)",
+      "kênh có playlist theo chương và mô tả kèm tài liệu"
+    ],
+    "avoid": [
+      "video không nêu phiên bản phần mềm",
+      "video dài >2h không chia chương",
+      "kênh chỉ đọc lại slide",
+      "nội dung 'mẹo vặt' không nêu nguồn"
+    ],
+    "transcript_plan": [
+      "1. Mở video, mở phần mô tả: lấy mốc thời gian + link tài liệu gốc.",
+      "2. Mở transcript (… → Hiện bản ghi), tải về để trích dẫn.",
+      "3. Đối chiếu 2 nguồn độc lập trước khi kết luận.",
+      "4. Ghi lại: phiên bản phần mềm + mốc thời gian + câu trích nguyên văn."
+    ]
+  },
+  "docs": {
+    "operators": [
+      "site:{official_domain} {term}",
+      "filetype:pdf {term} {domain} hướng dẫn",
+      "intitle:\"hướng dẫn\" {software}",
+      "site:vbpl.vn {term}",
+      "site:thuvienphapluat.vn {term}",
+      "site:who.int {term} guideline",
+      "\"{term}\" \"quy trình\" filetype:pdf"
+    ],
+    "source_tiers": [
+      "T1 văn bản quy phạm / tiêu chuẩn (vbpl.vn, ISO/TCVN, GMP, WHO)",
+      "T2 tài liệu hãng (manual, datasheet, release note)",
+      "T3 giáo trình đại học, hiệp hội nghề",
+      "T4 diễn đàn chuyên ngành (chỉ để tìm manh mối, không trích dẫn)",
+      "T5 blog/AI (không dùng làm căn cứ)"
+    ],
+    "verify_rules": [
+      "Mỗi khẳng định phải có ≥1 nguồn T1–T2; T4 chỉ để gợi ý.",
+      "Ghi rõ phiên bản/ngày ban hành; văn bản luật phải kiểm hiệu lực.",
+      "Số liệu thiếu nguồn → gắn nhãn [GIẢ ĐỊNH].",
+      "Trích nguyên văn ≤25 từ, kèm số trang/mục."
+    ]
+  },
+  "howto": {
+    "steps": [
+      "1. Xác định phiên bản: Help → About (hoặc tên file cài).",
+      "2. Tìm đúng tên chức năng trong ngôn ngữ của bản cài (Anh/Việt/Pháp…).",
+      "3. Tra 3 nơi theo thứ tự: trang docs của hãng → phím tắt (Help → Keyboard shortcuts) → diễn đàn chính thức.",
+      "4. Ghi lại đường dẫn menu chính xác từng cấp, ví dụ: File → Export → PDF/X-4.",
+      "5. Thử trên file/bản sao, chụp lại kết quả trước khi áp lên dữ liệu thật."
+    ],
+    "universal_shortcuts": {
+      "tìm chức năng": "Ctrl+Shift+P / F1 (command palette)",
+      "trợ giúp": "F1",
+      "phím tắt": "Ctrl+Alt+K (hoặc Help → Shortcuts)",
+      "xuất/nhúng": "Ctrl+E / File → Export"
+    },
+    "fallbacks": [
+      "Nếu không thấy chức năng: kiểm gói/license và role (một số menu bị ẩn theo quyền).",
+      "Nếu bản cài đổi tên: tra theo từ khoá chức năng trong command palette.",
+      "Nếu vẫn không có: dùng API/CLI hoặc macro của phần mềm đó."
+    ]
+  },
+  "reason": {
+    "scaffold": [
+      "1. Mục tiêu: phát biểu lại bằng 1 câu, nêu tiêu chí đúng/sai.",
+      "2. Dữ kiện: liệt kê cái đã biết + nguồn; đánh dấu cái chưa biết.",
+      "3. Giả định: nêu rõ, gắn [GIẢ ĐỊNH], nói cách kiểm.",
+      "4. Chia nhỏ: 3–7 bước, mỗi bước có đầu vào/ra.",
+      "5. Tính/so sánh: công thức, đơn vị, làm tròn.",
+      "6. Kiểm tra ngược: thay kết quả vào điều kiện ban đầu; kiểm biên.",
+      "7. Phản biện: nêu 2 cách hiểu khác và lý do loại.",
+      "8. Kết luận: 1 câu + độ tin cậy + điều kiện áp dụng."
+    ],
+    "failure_modes": [
+      "Số liệu không đơn vị",
+      "Nhân quả nhầm với tương quan",
+      "Bỏ qua điều kiện biên",
+      "Kết luận vượt dữ kiện"
+    ]
+  },
+  "domains": {
+    "y-te": {
+      "label": "Y tế / lâm sàng",
+      "software": ["PACS (Carestream, Synapse)", "HIS (Vimes, Medisoft)", "ECG viewer", "SPSS/R", "ImageJ", "EPI INFO"],
+      "docs": ["who.int", "cdc.gov", "bvag.com.vn", "kcb.vn"],
+      "youtube_queries": ["PACS đọc phim CT hướng dẫn", "ECG interpretation systematic"],
+      "tasks": ["đọc X-quang/CT/MRI", "đọc ECG 12 chuyển đạo", "đọc bảng xét nghiệm", "viết bệnh án"]
+    },
+    "luat": {
+      "label": "Luật / pháp chế",
+      "software": ["Luật Việt Nam (vinhphat)", "Westlaw", "LexisNexis", "DocuSign", "Caseware"],
+      "docs": ["vbpl.vn", "thuvienphapluat.vn", "luatvietnam.vn", "congbao.chinhphu.vn"],
+      "youtube_queries": ["kỹ năng soạn hợp đồng thương mại", "tra cứu án lệ Việt Nam"],
+      "tasks": ["soạn hợp đồng", "tra án lệ", "rà soát điều khoản rủi ro", "tư vấn tuân thủ"]
+    },
+    "ke-toan": {
+      "label": "Kế toán / thuế",
+      "software": ["MISA AMIS", "Fast Accounting", "SAP FI", "Excel pivot", "Power Query", "eTax"],
+      "docs": ["gdt.gov.vn", "mof.gov.vn", "ifrs.org"],
+      "youtube_queries": ["MISA AMIS hướng dẫn quyết toán", "Power Query đối chiếu sổ"],
+      "tasks": ["đối chiếu sổ", "lập BCTC", "quyết toán thuế", "rà soát hoá đơn điện tử"]
+    },
+    "xay-dung": {
+      "label": "Xây dựng / kết cấu",
+      "software": ["AutoCAD", "Revit", "Etabs", "SAP2000", "Safe", "Civil 3D", "Navisworks"],
+      "docs": ["tcvn.gov.vn", "bxd.gov.vn", "ashrae.org", "aci-int.org"],
+      "youtube_queries": ["Etabs mô hình nhà cao tầng", "Revit triển khai shopdrawing"],
+      "tasks": ["đọc bản vẽ kết cấu", "kiểm tra tải trọng", "bóc tách khối lượng", "nghiệm thu"]
+    },
+    "co-khi": {
+      "label": "Cơ khí / chế tạo",
+      "software": ["SolidWorks", "Inventor", "Fusion 360", "Mastercam", "ANSYS", "GD&T tools"],
+      "docs": ["iso.org", "asme.org", "tcvn.gov.vn"],
+      "youtube_queries": ["SolidWorks GD&T drawing", "Mastercam toolpath cơ bản"],
+      "tasks": ["đọc bản vẽ dung sai", "lập quy trình gia công", "kiểm CMM"]
+    },
+    "cntt": {
+      "label": "CNTT / phần mềm",
+      "software": ["VS Code", "Docker", "Git", "Kubernetes", "Postman", "Jira", "Grafana"],
+      "docs": ["developer.mozilla.org", "docs.docker.com", "kubernetes.io", "learn.microsoft.com"],
+      "youtube_queries": ["docker compose production", "kubernetes debugging"],
+      "tasks": ["review code", "viết test", "debug production", "thiết kế API"]
+    },
+    "marketing": {
+      "label": "Marketing / tăng trưởng",
+      "software": ["GA4", "Meta Ads Manager", "Google Ads", "Ahrefs", "SEMrush", "HubSpot", "Looker Studio"],
+      "docs": ["support.google.com", "developers.facebook.com", "ahrefs.com/academy"],
+      "youtube_queries": ["GA4 funnel report", "Meta ads scaling"],
+      "tasks": ["đọc phễu chuyển đổi", "tối ưu ROAS", "viết landing", "phân tích đối thủ"]
+    },
+    "tai-chinh": {
+      "label": "Tài chính / đầu tư",
+      "software": ["Bloomberg Terminal", "TradingView", "Excel model", "Python (pandas)", "MetaTrader"],
+      "docs": ["sbv.gov.vn", "ssc.gov.vn", "sec.gov", "imf.org"],
+      "youtube_queries": ["DCF model excel", "đọc báo cáo tài chính ngân hàng"],
+      "tasks": ["định giá", "đọc BCTC", "quản trị rủi ro", "phân tích cổ phiếu"]
+    },
+    "giao-duc": {
+      "label": "Giáo dục / đào tạo",
+      "software": ["Moodle", "Google Classroom", "Kahoot", "Turnitin", "Articulate"],
+      "docs": ["moet.gov.vn", "unesco.org", "oecd.org"],
+      "youtube_queries": ["Moodle quiz bank", "thiết kế rubric"],
+      "tasks": ["soạn đề", "rubric chấm", "kế hoạch bài dạy", "phân tích kết quả học tập"]
+    },
+    "logistics": {
+      "label": "Logistics / chuỗi cung ứng",
+      "software": ["SAP MM", "WMS (Infor, Blue Yonder)", "Excel solver", "AnyLogic", "Flexport"],
+      "docs": ["vinamarine.gov.vn", "wto.org", "iata.org"],
+      "youtube_queries": ["WMS nhập xuất tồn", "tối ưu tuyến vận tải"],
+      "tasks": ["tối ưu tuyến", "dự báo tồn kho", "chứng từ xuất nhập khẩu"]
+    },
+    "nhan-su": {
+      "label": "Nhân sự / tuyển dụng",
+      "software": ["LinkedIn Recruiter", "Greenhouse", "Base.vn", "Excel KPI", "Power BI"],
+      "docs": ["molisa.gov.vn", "shrm.org", "ilo.org"],
+      "youtube_queries": ["structured interview scoring", "Power BI dashboard nhân sự"],
+      "tasks": ["viết JD", "khung năng lực", "đánh giá KPI", "phỏng vấn có cấu trúc"]
+    },
+    "thiet-ke": {
+      "label": "Thiết kế / sáng tạo",
+      "software": ["Figma", "Illustrator", "Photoshop", "After Effects", "Blender", "InDesign"],
+      "docs": ["helpx.adobe.com", "help.figma.com", "blender.org/manual"],
+      "youtube_queries": ["Figma auto layout hệ thống", "Blender topology cơ bản"],
+      "tasks": ["design system", "dàn trang in", "motion 12 nguyên lý", "chuẩn bị file in"]
+    },
+    "duoc": {
+      "label": "Dược / GMP",
+      "software": ["LIMS", "MES", "HPLC software (Empower)", "TrackWise", "SAP QM"],
+      "docs": ["dav.gov.vn", "ich.org", "who.int/medicines"],
+      "youtube_queries": ["HPLC Empower integration", "GMP deviation handling"],
+      "tasks": ["SOP", "OOS/OOT", "validation IQ/OQ/PQ", "hồ sơ lô"]
+    },
+    "nong-nghiep": {
+      "label": "Nông nghiệp / thuỷ sản",
+      "software": ["QGIS", "AgriWebb", "FarmOS", "Excel budget", "drone mapping (DJI Terra)"],
+      "docs": ["mard.gov.vn", "fao.org", "plantwise.org"],
+      "youtube_queries": ["QGIS tính diện tích thửa", "DJI Terra map ruộng"],
+      "tasks": ["bản đồ thửa", "lịch canh tác", "tính năng suất", "truy xuất nguồn gốc"]
+    },
+    "khach-san": {
+      "label": "Du lịch / khách sạn",
+      "software": ["Opera PMS", "Amadeus", "Booking extranet", "Channel manager", "Power BI"],
+      "docs": ["vietnamtourism.gov.vn", "unwto.org", "ihg/accommodation standards"],
+      "youtube_queries": ["Opera PMS check-in", "revenue management khách sạn"],
+      "tasks": ["đặt phòng", "doanh thu phòng (RevPAR)", "xử lý overbooking"]
+    },
+    "san-xuat": {
+      "label": "Sản xuất / LEAN",
+      "software": ["MES", "ERP (SAP PP)", "Minitab", "Arena", "Andon board"],
+      "docs": ["iso.org", "lean.org", "asq.org"],
+      "youtube_queries": ["Minitab control chart", "value stream mapping"],
+      "tasks": ["SPC", "OEE", "VSM", "kaizen"]
+    }
+  }
+}
