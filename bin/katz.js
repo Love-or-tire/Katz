@@ -16,6 +16,8 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { TARGETS, detect, installAll, installClaudeExtension } from '../lib/install.js'
 import { version } from '../lib/version.js'
+import { startPanel, scanMatrix } from '../lib/panel.js'
+import { describe as capsDescribe } from '../lib/capabilities.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.dirname(here)
@@ -163,7 +165,30 @@ switch (command) {
   case 'prompt':
     await prompt(args)
     break
-  case 'serve':
+  case 'panel': {
+    const port = Number.isFinite(Number(args.port)) ? Number(args.port) : 7801
+    const panel = await startPanel({ port, open: args['no-open'] !== true })
+    console.log(`Katz panel: ${panel.url}  (Ctrl+C để dừng)`)
+    break
+  }
+  case 'scan': {
+    const rows = scanMatrix()
+    console.log('App AI trên máy — nơi hiện danh sách/bảng bật tắt:')
+    for (const row of rows) {
+      console.log(`  ${row.name.padEnd(28)} ${String(row.status).padEnd(15)} ${row.hasUi ? 'CÓ UI' : 'không'}  ${row.where}`)
+    }
+    console.log('\nCông tắc chức năng (dùng chung cho mọi app): katz panel')
+    break
+  }
+  case 'caps': {
+    const seen = capsDescribe()
+    console.log(`Cấu hình: ${seen.path}`)
+    for (const group of seen.groups) {
+      console.log(`  [${group.on ? 'x' : ' '}] ${group.label.padEnd(26)} ${group.tools.join(', ')}`)
+    }
+    console.log(`\n${seen.enabledTools.length}/${seen.totalTools} tool đang bật`)
+    break
+  }  case 'serve':
     serve()
     break
   case 'targets':

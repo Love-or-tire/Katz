@@ -75,6 +75,19 @@ node scripts/build-claude-plugin.mjs     # → dist/katz-plugin.zip  (~473 KB, t
 Rồi trong Claude Desktop: **Settings → Extensions (hoặc Plugins) → Install from file / Advanced → chọn `dist/katz-plugin.zip`** → bật plugin → thoát hẳn app và mở lại.
 
 Gói gồm: `.claude-plugin/plugin.json` (tên, mô tả, icon, tác giả) · `.mcp.json` (`command: node`, `args: ${CLAUDE_PLUGIN_ROOT}/mcp.js`) · `skills/katz/SKILL.md` (bộ luật để Claude tự áp dụng) · `mcp.js` + `lib/` + `knowledge/` (19 tool, không dependency).
+### Bảng điều khiển + công tắc (dùng cho MỌI app, mọi máy)
+
+```bash
+node bin/katz.js panel      # mở http://127.0.0.1:7801
+node bin/katz.js scan       # app nào trên máy có UI hiện danh sách/bật tắt
+node bin/katz.js caps       # xem nhanh công tắc trong terminal
+```
+
+Panel (web localhost, app AI nào có trình duyệt cũng mở được):
+
+- **8 nhóm chức năng có công tắc**: Lõi & xuất bộ luật · Khung ngành nghề · Đọc tài liệu & kết quả · Kiểm duyệt văn phong · Sổ học · Kho tài liệu chính thống · Hội đồng đa mô hình · Redteam.
+- Công tắc ghi vào **`katz.config.json`** cạnh `mcp.js`; MCP server lọc `tools/list` theo file này → **mọi app đọc chung một bộ công tắc**, không phải bật từng app.
+- Bảng app phát hiện được kèm **Cài cho app đang bật / Gỡ khỏi tất cả / Quét lại**; cài luôn extension Claude (icon + Love-or-tire).
 ## 3. Cài bằng link (không cần tải thủ công)
 
 **DeepSeek Harness (plugin + trang Settings):**

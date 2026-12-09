@@ -61,19 +61,37 @@ Add-Type -AssemblyName System.Drawing
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'Katz Setup — cài cho mọi AI desktop'
 $form.Width = 860
-$form.Height = 640
+$form.Height = 700
 $form.StartPosition = 'CenterScreen'
 $form.BackColor = [System.Drawing.Color]::FromArgb(24, 24, 32)
 $form.ForeColor = [System.Drawing.Color]::White
 
-$title = New-Object System.Windows.Forms.Label
+$title$btnPanel = New-Object System.Windows.Forms.Button
+$btnPanel.Text = 'Mo bang dieu khien (cong tac)'
+$btnPanel.SetBounds(346, 594, 220, 30)
+$btnPanel.Add_Click({
+  $nodePath = (Get-Command node).Source
+  Start-Process $nodePath -ArgumentList ((Join-Path $root 'bin\katz.js'), 'panel')
+  Write-Log 'Da mo bang dieu khien trong trinh duyet (http://127.0.0.1:7801).'
+})
+$form.Controls.Add($btnPanel)
+ = New-Object System.Windows.Forms.Label
 $title.Text = 'Katz — bộ luật + 19 tool cho mọi AI desktop'
 $title.Font = New-Object System.Drawing.Font('Segoe UI', 14, [System.Drawing.FontStyle]::Bold)
 $title.ForeColor = [System.Drawing.Color]::FromArgb(240, 150, 190)
 $title.SetBounds(20, 14, 800, 30)
 $form.Controls.Add($title)
 
-$sub = New-Object System.Windows.Forms.Label
+$sub$btnPanel = New-Object System.Windows.Forms.Button
+$btnPanel.Text = 'Mo bang dieu khien (cong tac)'
+$btnPanel.SetBounds(346, 594, 220, 30)
+$btnPanel.Add_Click({
+  $nodePath = (Get-Command node).Source
+  Start-Process $nodePath -ArgumentList ((Join-Path $root 'bin\katz.js'), 'panel')
+  Write-Log 'Da mo bang dieu khien trong trinh duyet (http://127.0.0.1:7801).'
+})
+$form.Controls.Add($btnPanel)
+ = New-Object System.Windows.Forms.Label
 $sub.Text = 'Tích những app bạn muốn cài, rồi bấm "Cài cho mục đã chọn". Cấu hình cũ được backup tự động.'
 $sub.SetBounds(20, 46, 800, 22)
 $form.Controls.Add($sub)
@@ -162,7 +180,16 @@ $btnClose.Add_Click({ $form.Close() })
 
 foreach ($btn in @($btnRefresh, $btnInstall, $btnPrompt, $btnUninstall, $btnClose)) { $form.Controls.Add($btn) }
 
-$foot = New-Object System.Windows.Forms.Label
+$foot$btnPanel = New-Object System.Windows.Forms.Button
+$btnPanel.Text = 'Mo bang dieu khien (cong tac)'
+$btnPanel.SetBounds(346, 594, 220, 30)
+$btnPanel.Add_Click({
+  $nodePath = (Get-Command node).Source
+  Start-Process $nodePath -ArgumentList ((Join-Path $root 'bin\katz.js'), 'panel')
+  Write-Log 'Da mo bang dieu khien trong trinh duyet (http://127.0.0.1:7801).'
+})
+$form.Controls.Add($btnPanel)
+ = New-Object System.Windows.Forms.Label
 $foot.Text = 'Tác giả: Love-or-tire (Katz) · https://github.com/Love-or-tire/Katz'
 $foot.SetBounds(20, 594, 800, 20)
 $foot.ForeColor = [System.Drawing.Color]::FromArgb(150, 150, 160)

@@ -11,6 +11,7 @@ import os from 'node:os'
 import path from 'node:path'
 import readline from 'node:readline'
 import { VERSION as PKG_VERSION } from './lib/version.js'
+import { enabledTools, load as loadCaps } from './lib/capabilities.js'
 
 const VERSION = PKG_VERSION
 
@@ -292,12 +293,18 @@ async function handle(request) {
     return
   }
   if (method === 'tools/list') {
-    reply({ tools: TOOLS.map(tool => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema })) })
+    const allowed = new Set(enabledTools(loadCaps()))
+    reply({ tools: TOOLS.filter(tool => allowed.has(tool.name)).map(tool => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema })) })
     return
   }
   if (method === 'tools/call') {
     const name = params?.name
+    const allowed = new Set(enabledTools(loadCaps()))
     const tool = TOOLS.find(entry => entry.name === name)
+    if (tool !== undefined && !allowed.has(tool.name)) {
+      reply({ content: text({ error: 'group-disabled', tool: name, hint: 'Bật nhóm này trong bảng điều khiển: katz panel' }), isError: true })
+      return
+    }
     if (tool === undefined) {
       fail(-32602, `unknown tool: ${name}`)
       return
