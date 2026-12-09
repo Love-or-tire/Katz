@@ -1,7 +1,7 @@
 {
   "name": "katz-mcp",
   "mcpName": "io.github.Love-or-tire/katz",
-  "version": "2.6.2",
+  "version": "2.6.3",
   "private": false,
   "type": "module",
   "description": "Katz — bộ luật + công cụ cho MỌI AI (desktop và harness): lõi sản phẩm đa ngành, bộ công cụ 50 nghề, kỹ năng đọc tài liệu, kiểm duyệt văn phong chống AI, chống đạo văn, kho tài liệu chính thống, hội đồng đa mô hình, redteam tuỳ chọn. Cài qua MCP cho Claude Desktop / Cursor / Windsurf / VS Code / Cline / Zed.",

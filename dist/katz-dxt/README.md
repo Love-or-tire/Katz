@@ -41,11 +41,6 @@ Cài xong, mở lại app AI là dùng. Trên Windows có thêm bản cửa sổ
 - **Văn phong**: `katz_audit` · `katz_deai` · `katz_claims` · `katz_plagiarism` · `katz_escalate` · `katz_brief`
 - **Khác**: `katz_source` (23 cổng tài liệu) · `katz_learn`/`katz_recall` (sổ học) · `katz_council` (hội đồng đa mô hình) · `katz_export` · `katz_status` · `katz_rt` (redteam, mặc định tắt)
 
-## Icon + nhà phát triển
-
-- Claude Desktop: cài xong sẽ thấy **Katz** có icon và dòng **“Của Love-or-tire”** (`Settings → Plugin`).
-- Các app khác hiện trong danh sách MCP với tên `katz`.
-- Gói chợ: `.claude-plugin/marketplace.json` · `.antigravity-plugin/plugin.json` · `gemini-extension.json` · `server.json` (MCP Registry: `io.github.Love-or-tire/katz`).
 
 ## MCP qua HTTP (cho app chỉ nhận remote MCP)
 
