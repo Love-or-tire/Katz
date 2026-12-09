@@ -38,7 +38,7 @@ async function lib() {
   return mods
 }
 
-/** Cấu hình đọc từ đĩa (cùng thư mục với plugin DSH) + biến môi trường. */
+/** Cấu hình đọc từ đĩa (cùng thư mục với plugin Katz) + biến môi trường. */
 async function config() {
   const m = await lib()
   const raw = process.env.KATZ_CONFIG ? JSON.parse(fs.readFileSync(process.env.KATZ_CONFIG, 'utf8')) : {}

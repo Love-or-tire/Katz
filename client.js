@@ -1,18 +1,18 @@
 /**
- * dsh-katz — client half.
+ * katz-mcp — client half.
  *
  * Một trang trong Settings > "Katz": chỉnh cấu hình (ngưỡng kiểm
  * duyệt, chế độ học, đám mây), chạy thử bộ dò văn phong trên đoạn văn dán vào,
  * và xem sổ học. Cuối trang ghi tên tác giả + đường dẫn GitHub.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-katz',
+  id: 'katz-mcp',
   factory(require) {
     const React = require('react')
     const h = React.createElement
     const { useState, useEffect, useCallback } = React
 
-    const API = '/dsh-plugin/katz/api'
+    const API = '/Katz-plugin/katz/api'
 
     const S = {
       wrap: { display: 'flex', flexDirection: 'column', gap: 18, padding: '4px 2px 24px', fontSize: 13, lineHeight: 1.55 },
@@ -533,7 +533,7 @@ window.__ModuleLoader__.load({
           h('span', null, '·'),
           h('a', { style: S.link, href: config.github, target: '_blank', rel: 'noreferrer noopener' }, config.github ?? 'https://github.com/Love-or-tire'),
           h('span', null, '·'),
-          h('span', { style: S.hint }, `dsh-katz v${version || '1.0.0'}`),
+          h('span', { style: S.hint }, `katz-mcp v${version || '1.0.0'}`),
         ),
       )
     }

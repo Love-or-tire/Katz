@@ -1,15 +1,15 @@
 /**
- * dsh-katz — host half.
+ * katz-mcp — host half.
  *
  * Ba phần:
  *  1. System prompt: ghim vai Katz + luật cứng + khung canvas +
  *     kỷ luật chống bịa số liệu + quy trình kiểm duyệt/leo thang.
  *  2. Tool: katz_canvas, katz_audit, katz_plagiarism, katz_escalate,
  *     katz_learn, katz_recall.
- *  3. HTTP bridge cho trang cài đặt trong GUI (`/dsh-plugin/katz/api`).
+ *  3. HTTP bridge cho trang cài đặt trong GUI (`/Katz-plugin/katz/api`).
  *
  * Chỉ dùng node builtins — không import package ngoài để plugin nạp được trong
- * mọi bản đóng gói của DSH.
+ * mọi bản đóng gói của Katz.
  */
 import { DEFAULTS, loadConfig, saveConfig, memoryDir, dataDir } from './lib/config.js'
 import { VERSION as PKG_VERSION } from './lib/version.js'
@@ -38,7 +38,7 @@ export const inject = ['systemPrompt']
 
 /** Phiên bản host half, hiện ở trang cài đặt và trong lệnh chẩn đoán. */
 const VERSION = PKG_VERSION
-const ROUTE = '/dsh-plugin/katz/api'
+const ROUTE = '/Katz-plugin/katz/api'
 const BODY_LIMIT = 512 * 1024
 
 /** Cấu hình hiệu lực của lượt chạy này; trang cài đặt ghi lại thì làm mới. */
@@ -231,7 +231,7 @@ function qualityPrompt(cfg) {
 
 /* ───────────────────────────────── tools ───────────────────────────────── */
 
-/** Dựng một tool definition thuần (không import @deepseek-ai/dsh-tools). */
+/** Dựng một tool definition thuần (không import @deepseek-ai/Katz-tools). */
 function tool(spec) {
   return {
     name: spec.name,

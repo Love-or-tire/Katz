@@ -63,7 +63,7 @@ Trong client: mở danh sách MCP/tool và gọi `katz_status` — phải thấy
 
 ## 6. Danh mục dữ liệu dùng chung
 
-MCP server và plugin DSH dùng **cùng** thư mục dữ liệu: `~/.dsh/katz/` (cấu hình) và `~/Downloads/AI/` (sổ học, kho tài liệu, biên bản). Nên bật cùng một nơi là mọi client thấy chung tri thức.
+MCP server và plugin Katz dùng **cùng** thư mục dữ liệu: `~/.Katz/katz/` (cấu hình) và `~/Downloads/AI/` (sổ học, kho tài liệu, biên bản). Nên bật cùng một nơi là mọi client thấy chung tri thức.
 
 ---
 

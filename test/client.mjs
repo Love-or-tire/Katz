@@ -1,5 +1,5 @@
 /**
- * Kiểm client half: nạp bundle theo đúng giao thức của DSH (window.__ModuleLoader__),
+ * Kiểm client half: nạp bundle theo đúng giao thức của Katz (window.__ModuleLoader__),
  * dựng React giả, chạy apply() và xác nhận nó đăng ký một settings.section.
  */
 import assert from 'node:assert/strict'
@@ -26,7 +26,7 @@ globalThis.window = {
 // eslint-disable-next-line no-new-func
 new Function(source)()
 
-assert.equal(loaded?.id, 'dsh-katz', 'id bundle phải trùng tên package')
+assert.equal(loaded?.id, 'katz-mcp', 'id bundle phải trùng tên package')
 const factory = loaded.factory
 assert.equal(typeof factory, 'function')
 

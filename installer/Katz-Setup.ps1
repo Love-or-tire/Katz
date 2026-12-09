@@ -22,7 +22,7 @@ function Resolve-Node {
   foreach ($dir in ($env:PATH -split ';')) {
     if (-not $dir) { continue }
     $candidate = Join-Path $dir 'node.exe'
-    if ((Test-Path $candidate) -and ($candidate -notmatch 'dsh-runtimes')) { return $candidate }
+    if ((Test-Path $candidate) -and ($candidate -notmatch 'Katz-runtimes')) { return $candidate }
   }
   $fallback = (Get-Command node -ErrorAction SilentlyContinue).Source
   if ($fallback) { return $fallback }

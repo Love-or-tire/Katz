@@ -1,9 +1,9 @@
 import fs from 'node:fs'
-import YAML from 'file:///C:/Users/Phuc/.dsh/profiles/desktop/node_modules/yaml/dist/index.js'
+import YAML from 'file:///C:/Users/Phuc/.Katz/profiles/desktop/node_modules/yaml/dist/index.js'
 
 const candidates = [
   new URL('../cordis.patch.yml', import.meta.url).pathname.replace(/^[/\\]+/, ''),
-  'C:/Users/Phuc/.dsh/profiles/desktop/cordis.patch.yml',
+  'C:/Users/Phuc/.Katz/profiles/desktop/cordis.patch.yml',
 ]
 for (const file of candidates) {
   let text

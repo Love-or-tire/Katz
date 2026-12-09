@@ -6,7 +6,7 @@ Tác giả: **Love-or-tire** · MIT.
 ## Cài bằng 1 lệnh (không cần clone, không cần mở web)
 
 ```bash
-npx dsh-katz
+npx katz-mcp
 ```
 
 Nó sẽ **quét mọi AI đang có trên máy** rồi hiện bảng tích:
@@ -20,18 +20,18 @@ Nó sẽ **quét mọi AI đang có trên máy** rồi hiện bảng tích:
 >            ← Enter để cài
 ```
 
-Cài xong, mở lại app AI là dùng. Trên Windows có thêm bản cửa sổ: `npx dsh-katz install --gui`.
+Cài xong, mở lại app AI là dùng. Trên Windows có thêm bản cửa sổ: `npx katz-mcp install --gui`.
 
 ## Dùng hàng ngày
 
 | Lệnh | Việc |
 | --- | --- |
-| `npx dsh-katz` | quét + bảng tích + cài cho app đã chọn |
-| `npx dsh-katz panel` | bảng công tắc 9 nhóm chức năng → http://127.0.0.1:7801 |
-| `npx dsh-katz scan` | app nào có UI hiện danh sách/bật tắt |
-| `npx dsh-katz caps` | xem công tắc ngay trong terminal |
-| `npx dsh-katz doctor` | kiểm trạng thái từng app |
-| `npx dsh-katz install --uninstall` | gỡ khỏi mọi app |
+| `npx katz-mcp` | quét + bảng tích + cài cho app đã chọn |
+| `npx katz-mcp panel` | bảng công tắc 9 nhóm chức năng → http://127.0.0.1:7801 |
+| `npx katz-mcp scan` | app nào có UI hiện danh sách/bật tắt |
+| `npx katz-mcp caps` | xem công tắc ngay trong terminal |
+| `npx katz-mcp doctor` | kiểm trạng thái từng app |
+| `npx katz-mcp install --uninstall` | gỡ khỏi mọi app |
 
 ## 26 tool (nhóm bật/tắt trong panel)
 
@@ -50,7 +50,7 @@ Cài xong, mở lại app AI là dùng. Trên Windows có thêm bản cửa sổ
 ## MCP qua HTTP (cho app chỉ nhận remote MCP)
 
 ```bash
-npx dsh-katz-mcp-http          # hoặc: node mcp-http.js
+npx katz-mcp-mcp-http          # hoặc: node mcp-http.js
 # endpoint: http://127.0.0.1:8787/mcp
 ```
 Bản công khai: `https://katz-mcp.onrender.com/mcp` (17 tool, dùng cho connector của ChatGPT/Claude web).

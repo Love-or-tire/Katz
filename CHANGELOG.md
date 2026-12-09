@@ -4,7 +4,7 @@
 
 - installer/Katz-Setup.ps1 + Katz-Setup.cmd: cửa sổ WinForms liệt kê app phát hiện được kèm trạng thái, tích chọn rồi Cài/Gỡ/Xuất bộ luật; có -Headless, -Action, -Targets cho CI.
 - in/katz.js doctor --json để GUI/script đọc trạng thái bằng máy.
-- package.json: thêm dsh.install (git + tarball) và dsh.compatibility như plugin mẫu → cài bằng link 
+- package.json: thêm Katz.install (git + tarball) và Katz.compatibility như plugin mẫu → cài bằng link 
 pm i github:Love-or-tire/Katz hoặc 
 px -y github:Love-or-tire/Katz katz install.
 - Một nguồn version duy nhất: lib/version.js đọc package.json (trước đó index.js/mcp.js/bin lệch nhau 1.4.0 / 2.2.0).
@@ -29,7 +29,7 @@ px -y github:Love-or-tire/Katz katz install.
 
 ## 2.2.0 — cài được cho mọi AI desktop
 
-- **MCP server `mcp.js`** (stdio JSON-RPC 2.0): phơi 17 tool dùng chung logic với plugin (`katz_canvas/toolkit/apply/read/audit/deai/claims/plagiarism/escalate/brief/source/learn/recall/council/export/status/rt`), đọc cùng thư mục dữ liệu `~/.dsh/katz/` + `~/Downloads/AI/`. Không phụ thuộc DeepSeek Harness.
+- **MCP server `mcp.js`** (stdio JSON-RPC 2.0): phơi 17 tool dùng chung logic với plugin (`katz_canvas/toolkit/apply/read/audit/deai/claims/plagiarism/escalate/brief/source/learn/recall/council/export/status/rt`), đọc cùng thư mục dữ liệu `~/.Katz/katz/` + `~/Downloads/AI/`. Không phụ thuộc DeepSeek Harness.
 - **Bộ cài `lib/install.js` + CLI `bin/katz.js`**: `doctor` / `install` / `uninstall` / `prompt` / `serve` / `targets`, hỗ trợ `--targets`, `--dry-run`. 10 đích: Claude Desktop, Cursor, Windsurf, VS Code (`servers` + `type: stdio`), Cline, Zed (`context_servers`), Continue, ChatGPT Desktop, Gemini Desktop, LM Studio/Ollama (provider hint).
 - An toàn khi ghi: chỉ thêm khoá `katz`, giữ nguyên mọi khoá/server khác, backup `*.katz-backup-<ts>` trước mỗi lần ghi, idempotent (chạy lại chỉ cập nhật khi đường dẫn đổi), `--dry-run` không ghi gì.
 - `docs/INSTALL-DESKTOP.md`: bảng client → file cấu hình → khoá, cách cài tay bằng JSON, cách kiểm (`katz_status` phải trả `host: "mcp-stdio"`), lưu ý dùng chung dữ liệu giữa các client.
@@ -46,10 +46,10 @@ px -y github:Love-or-tire/Katz katz install.
 
 ## 2.0.0 — đổi tên thành Katz, dùng cho mọi AI
 
-- Đổi nhận diện: gói `dsh-katz`, plugin id `katz`, route `/dsh-plugin/katz/api`, prompt section `katz:*`, tool `katz_*`, command `/katz-status`, thư mục dữ liệu `~/.dsh/katz/`. Cấu hình cũ ở `~/.dsh/little-sauce/` tự di trú một lần.
+- Đổi nhận diện: gói `katz-mcp`, plugin id `katz`, route `/Katz-plugin/katz/api`, prompt section `katz:*`, tool `katz_*`, command `/katz-status`, thư mục dữ liệu `~/.Katz/katz/`. Cấu hình cũ ở `~/.Katz/little-sauce/` tự di trú một lần.
 - **Không phụ thuộc hãng**: thêm `personaName` (đổi tên nhân vật), `language` (vi/en/zh/ja) ảnh hưởng thẳng câu trả lời, ghi rõ trong luật là bộ luật chạy giống nhau trên mọi model.
 - `katz.prompt.md` (sinh tự động từ prompt đang chạy, `test/gen-prompt.mjs`) + `docs/katz.prompt.compact.md` cho context hẹp — dùng ngoài harness.
-- Tool `katz_export`: 4 định dạng (đầy đủ / bọc `<katz_rules>` cho Claude / ChatGPT custom instructions / bản nén) + ước lượng token + hướng dẫn dán cho ChatGPT, Claude, Gemini, model local, API; ghi file vào `<dsh home>/katz/export/`.
+- Tool `katz_export`: 4 định dạng (đầy đủ / bọc `<katz_rules>` cho Claude / ChatGPT custom instructions / bản nén) + ước lượng token + hướng dẫn dán cho ChatGPT, Claude, Gemini, model local, API; ghi file vào `<Katz home>/katz/export/`.
 - Bỏ BOM khỏi mọi file để JSON/prompt đọc được trên mọi môi trường.
 
 ## 1.4.0
@@ -93,7 +93,7 @@ Thêm 4 tool và 3 nút trong trang cài đặt:
 - `katz_claims` — kiểm bịa số liệu: bóc số ngoài code block, báo câu chưa có nhãn `[ĐO]` / `[NGUỒN: tên+năm]` / `[GIẢ ĐỊNH]`; câu vừa có số vừa viện dẫn nguồn mơ hồ bị đánh `fabricated-risk`; cờ `label: true` tự chèn `[GIẢ ĐỊNH]`.
 - `katz_brief` — nén văn bản dài thành dàn ý giữ câu có thuật ngữ + vị trí, trả tỉ lệ nén và số ký tự tiết kiệm (tiết kiệm token khi đọc lại ngữ cảnh).
 - `katz_sync` — đẩy hàng đợi học lên đám mây và **kéo** tri thức mới về `rules-learned.jsonl` (dedupe theo hash); `recall` và prompt section `katz:quality` giờ đọc cả tri thức kéo về.
-- Route `/dsh-plugin/katz/api` thêm action `deai`, `claims`, `sync`.
+- Route `/Katz-plugin/katz/api` thêm action `deai`, `claims`, `sync`.
 - Trang cài đặt: nút "Sửa văn AI", "Kiểm số liệu", "Đồng bộ (push + pull)"; thống kê thêm `learnedFromCloud`.
 - Prompt: thêm mục "KIỂM SỐ LIỆU VÀ TIẾT KIỆM TOKEN", yêu cầu chạy `katz_deai` trước vòng leo thang 1.
 - `knowledge/ai-tells.vi.json`: thêm bảng `rewrites` (12 luật thay thế).

@@ -1,5 +1,5 @@
 /**
- * Kiểm host half mà không cần khởi động DSH: dựng ctx giả, chạy apply(), rồi
+ * Kiểm host half mà không cần khởi động Katz: dựng ctx giả, chạy apply(), rồi
  * xác nhận prompt section, tool, route, command đều được đăng ký và tool chạy
  * được thật.
  */
@@ -183,13 +183,13 @@ const recalled = await tools.get('katz_recall').execute({ q: 'dòng tiền' })
 assert.ok(recalled.hits.length >= 1)
 
 // 3. Route + command.
-assert.ok(routes.has('/dsh-plugin/katz/api'))
+assert.ok(routes.has('/Katz-plugin/katz/api'))
 assert.ok(commands.has('katz-status'))
 const statusText = commands.get('katz-status').handler().text
 assert.ok(statusText.includes(`Katz ${PKG_VERSION}`))
 
 // 4. Route trả JSON cho GET và chặn method lạ.
-const route = routes.get('/dsh-plugin/katz/api')
+const route = routes.get('/Katz-plugin/katz/api')
 let payload
 const res = {
   statusCode: 0,

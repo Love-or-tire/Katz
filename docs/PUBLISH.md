@@ -27,7 +27,7 @@ npx -y mcp-publisher publish
 curl "https://registry.modelcontextprotocol.io/v0/servers?search=katz"
 ```
 
-Lưu ý: bản `stdio` trỏ tới gói npm `dsh-katz`, nên **phải publish npm** trước:
+Lưu ý: bản `stdio` trỏ tới gói npm `katz-mcp`, nên **phải publish npm** trước:
 
 ```bash
 npm publish --access public     # cần token npm: npm login

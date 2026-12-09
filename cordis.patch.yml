@@ -1,10 +1,10 @@
-# dsh-katz bundle patch
+# katz-mcp bundle patch
 #
 # Một dòng plugin duy nhất: host half (index.js) giữ system prompt + tool,
 # client half (client.js) giữ trang cài đặt "Katz".
 - insert:
     - id: katz
-      name: dsh-katz
+      name: katz-mcp
       inject: [systemPrompt, tools]
       config:
         enabled: true

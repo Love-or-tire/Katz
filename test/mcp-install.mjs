@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.join(here, '..')
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'katz-mcp-'))
-process.env.DSH_HOME = path.join(home, '.dsh')
+process.env.DSH_HOME = path.join(home, '.Katz')
 
 /* ───────────── 1. MCP server: giao thức + tool thật ───────────── */
 

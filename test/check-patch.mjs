@@ -1,7 +1,7 @@
 import fs from 'node:fs'
-import YAML from 'file:///C:/Users/Phuc/.dsh/profiles/desktop/node_modules/yaml/dist/index.js'
+import YAML from 'file:///C:/Users/Phuc/.Katz/profiles/desktop/node_modules/yaml/dist/index.js'
 
-const doc = YAML.parse(fs.readFileSync('C:/Users/Phuc/.dsh/profiles/desktop/cordis.patch.yml', 'utf8'))
+const doc = YAML.parse(fs.readFileSync('C:/Users/Phuc/.Katz/profiles/desktop/cordis.patch.yml', 'utf8'))
 const rows = doc.filter(e => e.insert).flatMap(e => e.insert)
 console.log('entries:', doc.length)
 console.log('insert rows:', JSON.stringify(rows.map(r => r.id ?? r.name)))

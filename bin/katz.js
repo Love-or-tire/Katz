@@ -37,7 +37,7 @@ function resolveNode() {
     if (dir.length === 0) continue
     const candidate = path.join(dir, exe)
     try {
-      if (fs.existsSync(candidate) && !candidate.includes(`${path.sep}dsh-runtimes${path.sep}`)) return candidate
+      if (fs.existsSync(candidate) && !candidate.includes(`${path.sep}Katz-runtimes${path.sep}`)) return candidate
     } catch {
       // bỏ qua đường dẫn lỗi
     }
@@ -142,7 +142,7 @@ async function prompt(args) {
   console.log(`\n-- ${packed.chars} ký tự, ~${packed.tokensEstimate} token · bản đầy đủ: ${packed.variants.full.file}`)
 }
 
-/** Bảng tích chọn app AI ngay trong terminal (mặc định khi gọi `npx dsh-katz`). */
+/** Bảng tích chọn app AI ngay trong terminal (mặc định khi gọi `npx katz-mcp`). */
 async function installTui() {
   const rows = detect({ nodePath: process.execPath, mcpPath: path.join(root, 'mcp.js') })
   const pick = rows.map(row => ({ row, on: String(row.status) === 'present' }))
@@ -169,7 +169,7 @@ async function installTui() {
   console.log(`\nXong: cài ${s.installed} · cập nhật ${s.updated} · đã có ${s.present} · lỗi ${s.failed}`)
   const ext = installClaudeExtension({ sourceDir: path.join(root, 'dist', 'katz-dxt') })
   if (ext.ok) console.log(`Claude extension (icon + Love-or-tire): ${ext.results.map(r => r.status).join(', ')}`)
-  console.log('Mở lại app AI để nạp Katz. Công tắc: npx dsh-katz panel')
+  console.log('Mở lại app AI để nạp Katz. Công tắc: npx katz-mcp panel')
 }
 function serve() {
   import(path.join(root, 'mcp.js')).catch(error => {

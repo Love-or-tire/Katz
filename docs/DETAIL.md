@@ -44,14 +44,14 @@ Bản ghi: `{ id (sha256 16 ký tự), ts, kind, industry, outcome, prompt, answ
 
 Trước khi ghi/đẩy, `redact()` che: email, số điện thoại VN, số 9/12 chữ số (giấy tờ), chuỗi 13–19 số (thẻ), token (`sk-`, `ghp_`, `xox*`), hex ≥ 32, URL có credential. Sau đó `compress()` giữ 70% đầu + 30% cuối, chèn `[... N ký tự đã lược ...]`.
 
-Đám mây: `POST cloudEndpoint` body `{ source: "dsh-katz", batch: [...] }`, header `Authorization: Bearer <token>`, `X-Katz-Author`, `X-Katz-Version`. Thành công thì cắt hàng đợi; lỗi thì giữ nguyên `queue.jsonl`. Có timer 120 s đẩy lại. Chế độ `local` không bao giờ gọi mạng.
+Đám mây: `POST cloudEndpoint` body `{ source: "katz-mcp", batch: [...] }`, header `Authorization: Bearer <token>`, `X-Katz-Author`, `X-Katz-Version`. Thành công thì cắt hàng đợi; lỗi thì giữ nguyên `queue.jsonl`. Có timer 120 s đẩy lại. Chế độ `local` không bao giờ gọi mạng.
 
 ## 6. Ranh giới đã cố ý đặt
 
-- Không import `@deepseek-ai/dsh-tools`: tool definition viết thuần `{ name, description, parameters (JSON Schema), output: { schema, render }, execute }` để plugin nạp được cả khi package đó không có `lib/` trong bản đóng gói.
-- Route kiểm `Origin` giống `dsh-session-delete`; body giới hạn 512 KB; chỉ nhận `GET`/`POST`.
+- Không import `@deepseek-ai/Katz-tools`: tool definition viết thuần `{ name, description, parameters (JSON Schema), output: { schema, render }, execute }` để plugin nạp được cả khi package đó không có `lib/` trong bản đóng gói.
+- Route kiểm `Origin` giống `Katz-session-delete`; body giới hạn 512 KB; chỉ nhận `GET`/`POST`.
 - `cloudToken` khi đã lưu chỉ trả về `***`; gửi lại `***` thì không ghi đè.
-- Toàn bộ dữ liệu nằm trong `%USERPROFILE%\.dsh\katz\` (cấu hình) và `~/Downloads/AI` (sổ học).
+- Toàn bộ dữ liệu nằm trong `%USERPROFILE%\.Katz\katz\` (cấu hình) và `~/Downloads/AI` (sổ học).
 
 ---
 

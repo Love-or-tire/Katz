@@ -13,7 +13,7 @@
 | **Google Antigravity** | đã tự ghi `~/.gemini/config/mcp_config.json` (hoặc copy `.antigravity-plugin/` vào thư mục plugin của nó) | ✅ tự có |
 | **Gemini CLI** | `gemini extensions install https://github.com/Love-or-tire/Katz` (repo có `gemini-extension.json`) | ✅ 1 lệnh |
 | **Gemini web (Gems)** | dán `katz.prompt.md` vào Gems → Instructions (Google chưa mở MCP cho Gemini web) | 🟡 chỉ dẫn |
-| **DeepSeek Harness (DSH)** | plugin đã cài: `- insert: id: katz` trong `cordis.patch.yml` | ✅ |
+| **DeepSeek Harness (Katz)** | plugin đã cài: `- insert: id: katz` trong `cordis.patch.yml` | ✅ |
 | **DeepSeek app/web** | dán `katz.prompt.md` (DeepSeek chưa có chợ MCP) | 🟡 chỉ dẫn |
 | **Cursor** | `node bin/katz.js install --targets cursor` → Settings → MCP | ✅ tự có |
 | **Windsurf** | `node bin/katz.js install --targets windsurf` | ✅ |
@@ -81,7 +81,7 @@ Manifest: `gemini-extension.json` (dùng `${extensionPath}` trỏ `mcp.js`, kèm
 
 ## 6. DeepSeek
 
-- **Harness (DSH)**: plugin `dsh-katz` — đã có trong profile, Settings → Katz.
+- **Harness (Katz)**: plugin `katz-mcp` — đã có trong profile, Settings → Katz.
 - **App/web DeepSeek**: chưa có cơ chế MCP/plugin cho bên thứ ba, nên dùng `katz.prompt.md` (bộ luật đầy đủ) hoặc bản nén `docs/katz.prompt.compact.md` nếu giới hạn ký tự.
 
 ---

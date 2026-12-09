@@ -13,7 +13,7 @@
       "name": "katz",
       "source": "./dist/katz-plugin",
       "description": "Katz: 50 nghề, 21 lĩnh vực / 64 phần mềm, 39 quy trình đọc kết quả (X-quang, CT, ECG, bản vẽ, log…), 23 cổng tài liệu chính thống, kiểm duyệt văn phong chống AI, chống đạo văn, hội đồng đa mô hình.",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "author": {
         "name": "Love-or-tire",
         "url": "https://github.com/Love-or-tire"
