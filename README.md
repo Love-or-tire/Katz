@@ -2,8 +2,7 @@
 
 **Katz** là bộ luật + công cụ dùng cho **mọi AI**, không riêng một hãng nào: cùng một bộ luật chạy như nhau trên DeepSeek, OpenAI, Claude, Gemini, Qwen, Llama local hay bất kỳ endpoint OpenAI-compatible nào.
 
-- Chạy trong DeepSeek Harness: plugin này (system prompt + 25 tool + trang cài đặt).
-- Chạy ở nơi khác: `katz.prompt.md` — dán vào Custom instructions / Project instructions / `system_instruction` / system message của bất kỳ model nào. Bản nén `docs/katz.prompt.compact.md` (~1.4k token) cho cửa sổ ngữ cảnh hẹp.
+- Chạy ở AI Desktop : `katz.prompt.md` — dán vào Custom instructions / Project instructions / `system_instruction` / system message của bất kỳ model nào. Bản nén `docs/katz.prompt.compact.md` (~1.4k token) cho cửa sổ ngữ cảnh hẹp.
 
 Phiên bản: **2.1.0**. Ảnh icon: `icon.png` (512×512, đã bỏ đốm sáng Gemini ở góc dưới-phải, bo góc mềm).
 
@@ -152,20 +151,6 @@ lib/canvas.js         tra khung nghề (có stopword, khớp mờ)
 knowledge/            canvases.json, ai-tells.vi.json (gồm bảng rewrites)
 ```
 
-## 7. Push lên GitHub
 
-```bash
-cd <thư mục này>
-git init -b main
-git add -A
-git commit -m "feat: dsh-katz 1.1.0"
-git remote add origin https://github.com/Love-or-tire/dsh-katz.git
-git push -u origin main
-```
-
-`package.json` đã có `name`, `version`, `icon`, `exports`, `dsh.bundle.patch`, `dsh.client` — cài lại bằng
-`npm i github:Love-or-tire/dsh-katz` rồi thêm dòng patch như mục 2.
-
----
 
 Tác giả: **Love-or-tire** (Katz) · GitHub: <https://github.com/Love-or-tire>
