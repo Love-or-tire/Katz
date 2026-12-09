@@ -97,12 +97,13 @@ if (-not $Uninstall) {
     $build = Join-Path $root 'scripts\build-claude-plugin.mjs'
     if (Test-Path $build) {
       (& $node $build) 2>&1 | Out-Null
-      $zipPlugin = Join-Path $root 'dist\katz-plugin.zip'
-      if (Test-Path $zipPlugin) {
-        $desktop = [Environment]::GetFolderPath('Desktop')
-        $target = Join-Path $desktop 'Katz-plugin.zip'
-        Copy-Item $zipPlugin $target -Force
-        Ok "Da chep plugin Claude ra Desktop: $target"
+      $desktop = [Environment]::GetFolderPath('Desktop')
+      foreach ($name in @('katz.dxt', 'katz.mcpb', 'katz-plugin.zip')) {
+        $src = Join-Path $root "dist\$name"
+        if (Test-Path $src) {
+          Copy-Item $src (Join-Path $desktop $name) -Force
+          Ok "Da chep ra Desktop: $name"
+        }
       }
     }
   } catch { Warn 'Khong tao duoc plugin Claude (khong bat buoc).' }

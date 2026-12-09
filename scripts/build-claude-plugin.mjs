@@ -190,11 +190,61 @@ function crc32(buf) {
 const zipPath = path.join(dist, 'katz-plugin.zip')
 fs.writeFileSync(zipPath, zipDirectory(outDir))
 
+/* ───────────── 6. Gói Desktop Extension (.dxt / .mcpb) ─────────────
+ * Claude Desktop hiển thị TÊN + ICON + NHÀ PHÁT TRIỂN chỉ khi cài bằng
+ * Desktop Extension (manifest.json ở gốc zip). MCP thuần (mcpServers) sẽ
+ * hiện "Nhà phát triển không xác định" và icon rỗng — đó là lý do cần gói này.
+ */
+const dxtDir = path.join(dist, 'katz-dxt')
+rmrf(dxtDir)
+fs.mkdirSync(dxtDir, { recursive: true })
+for (const rel of ['mcp.js', 'katz.prompt.md', 'icon.png', 'README.md', 'LICENSE', 'package.json']) {
+  fs.copyFileSync(path.join(root, rel), path.join(dxtDir, rel))
+}
+for (const rel of ['lib', 'knowledge', 'locale']) fs.cpSync(path.join(root, rel), path.join(dxtDir, rel), { recursive: true })
+
+const dxtManifest = {
+  manifest_version: '0.2',
+  name: 'katz',
+  display_name: 'Katz',
+  version,
+  description: 'Bộ luật + 19 tool cho mọi AI: 50 nghề, 64 phần mềm chuyên ngành, 39 quy trình đọc kết quả, kho tài liệu chính thống, kiểm duyệt văn phong chống AI.',
+  long_description: 'Katz ghim vai, tra khung chuyên môn theo nghề, kiểm số liệu thiếu nhãn, sửa văn AI, chống đạo văn, đọc tài liệu theo quy trình nghiệp vụ và gọi song song nhiều model để chọn câu trả lời tốt nhất.',
+  author: { name: 'Love-or-tire', url: 'https://github.com/Love-or-tire' },
+  repository: { type: 'git', url: 'https://github.com/Love-or-tire/Katz.git' },
+  homepage: 'https://github.com/Love-or-tire/Katz',
+  documentation: 'https://github.com/Love-or-tire/Katz#readme',
+  support: 'https://github.com/Love-or-tire/Katz/issues',
+  icon: 'icon.png',
+  keywords: ['katz', 'multi-industry', 'writing', 'anti-ai-detection', 'plagiarism', 'research', 'redteam', 'mcp'],
+  license: 'MIT',
+  server: {
+    type: 'node',
+    entry_point: 'mcp.js',
+    mcp_config: {
+      command: 'node',
+      args: ['${__dirname}/mcp.js'],
+      env: {},
+    },
+  },
+  compatibility: {
+    platforms: ['darwin', 'win32', 'linux'],
+    runtimes: { node: '>=18' },
+  },
+}
+fs.writeFileSync(path.join(dxtDir, 'manifest.json'), JSON.stringify(dxtManifest, null, 2) + '\n', 'utf8')
+
+const dxtZip = path.join(dist, 'katz.dxt')
+fs.writeFileSync(dxtZip, zipDirectory(dxtDir))
+fs.copyFileSync(dxtZip, path.join(dist, 'katz.mcpb'))
+
 const sizeKB = n => `${Math.round(n / 1024)} KB`
 console.log('build-claude-plugin ok', {
   version,
-  dir: outDir,
-  files: fs.readdirSync(outDir).length,
-  zip: zipPath,
-  zipSize: sizeKB(fs.statSync(zipPath).size),
+  pluginDir: outDir,
+  pluginZip: zipPath,
+  pluginSize: sizeKB(fs.statSync(zipPath).size),
+  dxt: dxtZip,
+  dxtSize: sizeKB(fs.statSync(dxtZip).size),
+  mcpb: path.join(dist, 'katz.mcpb'),
 })

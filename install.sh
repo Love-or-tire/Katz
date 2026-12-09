@@ -105,9 +105,14 @@ fi
 # ---------- 4. Plugin Claude ----------
 if [ "$UNINSTALL" -eq 0 ] && [ -f "$ROOT/scripts/build-claude-plugin.mjs" ]; then
   "$NODE_BIN" "$ROOT/scripts/build-claude-plugin.mjs" >/dev/null 2>&1 || true
-  if [ -f "$ROOT/dist/katz-plugin.zip" ]; then
-    ok "Plugin Claude: $ROOT/dist/katz-plugin.zip (Settings -> Extensions -> Install from file)"
-  fi
+  DESKTOP="$HOME/Desktop"
+  for name in katz.dxt katz.mcpb katz-plugin.zip; do
+    if [ -f "$ROOT/dist/$name" ]; then
+      cp "$ROOT/dist/$name" "$DESKTOP/$name" 2>/dev/null || true
+      ok "Da chep ra Desktop: $name"
+    fi
+  done
+  ok "Claude Desktop: Settings -> Extensions -> Install from file -> chon katz.dxt"
 fi
 
 # ---------- 5. Ket qua ----------
