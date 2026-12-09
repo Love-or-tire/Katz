@@ -1,0 +1,25 @@
+# dsh-katz bundle patch
+#
+# Một dòng plugin duy nhất: host half (index.js) giữ system prompt + tool,
+# client half (client.js) giữ trang cài đặt "Katz".
+- insert:
+    - id: katz
+      name: dsh-katz
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        injectPrompt: true
+        learning: local
+        language: vi
+        innerThinking: en
+        escalationRounds: 6
+        humanThreshold: 82
+        similarityThreshold: 12
+        author: Love-or-tire
+        authorAlias: Katz
+        github: https://github.com/Love-or-tire
+        rtEnabled: false
+        rtScope: ''
+        officialAutoRefresh: true
+        officialRefreshHours: 6
+

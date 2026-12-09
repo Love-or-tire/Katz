@@ -1,0 +1,41 @@
+{
+  "name": "dsh-katz",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Katz — bộ luật + công cụ cho MỌI AI: lõi sản phẩm đa ngành, khung canvas theo nghề, kiểm duyệt văn phong chống AI, chống đạo văn, kho tài liệu chính thống, hội đồng đa mô hình, redteam tuỳ chọn.",
+  "author": "Love-or-tire",
+  "license": "MIT",
+  "homepage": "https://github.com/Love-or-tire/dsh-katz",
+  "icon": "./icon.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon.png": "./icon.png",
+    "./prompt": "./katz.prompt.md",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.png",
+    "katz.prompt.md",
+    "lib",
+    "knowledge",
+    "locale",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
