@@ -12,6 +12,41 @@ Bộ công cụ xác định, kiểm chứng được cho mọi AI: dàn ý, tr�
 
 Chọn bản bằng biến môi trường `KATZ_PROFILE` (`marketplace` | mặc định `full`). Bản marketplace khóa cứng danh sách tool; không bật thêm được bằng cấu hình.
 
+## Cài đặt bằng một lệnh
+
+Cần Node.js 18 trở lên. Chạy đúng lệnh cho hệ điều hành của bạn:
+
+**macOS / Linux**
+```
+curl -fsSL https://raw.githubusercontent.com/Love-or-tire/cerberus/main/install.sh | bash
+```
+
+**Windows (PowerShell)**
+```
+irm https://raw.githubusercontent.com/Love-or-tire/cerberus/main/install.ps1 | iex
+```
+
+Trình cài tải mã vào `~/.cerberus`, rồi ghi một mục `katz` vào cấu hình MCP của các app AI đã có trên máy (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed, Continue, Antigravity, Codex/ChatGPT desktop). Nó sao lưu file cũ trước khi ghi và không sửa mục khác.
+
+| Ứng dụng | Cách hoạt động |
+| --- | --- |
+| Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Cline, Zed, Continue, Antigravity, Codex | Tự cài qua MCP cục bộ (stdio). Khởi động lại app sau khi cài. |
+| ChatGPT | Ứng dụng ChatGPT trên máy không nạp MCP cục bộ. Dán `~/.cerberus/prompts/chatgpt-custom-instructions.txt` vào Settings → Personalization → Custom instructions. Để dùng đủ công cụ trong ChatGPT, cần một máy chủ HTTPS (xem bên dưới). |
+| DeepSeek | Chat DeepSeek không nạp MCP cục bộ. Dùng `~/.cerberus/prompts/deepseek-system-prompt.txt` làm system prompt khi gọi API. |
+| Gemini (Gems) | Dán bộ luật vào Gems → Instructions. |
+
+Tuỳ chọn:
+```
+curl -fsSL .../install.sh | bash -s -- --targets claude-desktop,cursor   # chỉ một số app
+curl -fsSL .../install.sh | bash -s -- --dry-run                         # xem trước, không ghi
+curl -fsSL .../install.sh | bash -s -- --uninstall                       # gỡ sạch
+```
+Gỡ hoàn toàn: chạy `--uninstall`, rồi xoá thư mục `~/.cerberus`.
+
+**Ghi chú về bảo mật:** lệnh `curl | bash` chạy mã từ mạng. Nếu muốn kiểm tra trước, tải `install.sh` về, đọc, rồi chạy. Đặt `--ref <tag>` để ghim một phiên bản cụ thể thay vì `main`.
+
+**ChatGPT với công cụ đầy đủ:** ChatGPT chỉ kết nối tới máy chủ HTTPS công khai. Chạy `mcp-http.js` trên máy chủ của bạn (có `Dockerfile` và `render.yaml`), đặt `KATZ_PROFILE=marketplace`, rồi trong ChatGPT (Developer mode) thêm URL `https://<host>/mcp`.
+
 ## Dùng nhanh
 
 ```
