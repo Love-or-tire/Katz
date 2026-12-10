@@ -4,7 +4,7 @@
  * Lõi tool nằm ở lib/mcp-core.js (dùng chung với bản HTTP cho marketplace).
  */
 import readline from 'node:readline'
-import { TOOLS, PKG_VERSION, config, lib } from './lib/mcp-core.js'
+import { TOOLS, PKG_VERSION, config, describeTool } from './lib/mcp-core.js'
 import { enabledTools, load as loadCaps } from './lib/capabilities.js'
 const VERSION = PKG_VERSION
 
@@ -23,7 +23,7 @@ async function handle(request) {
   if (method === 'initialize') {
     reply({
       protocolVersion: params?.protocolVersion ?? '2024-11-05',
-      capabilities: { tools: { listChanged: false } },
+      capabilities: { tools: { listChanged: true } },
       serverInfo: { name: 'katz', version: VERSION },
       instructions: `Katz v${VERSION}: bộ luật + công cụ đa ngành. Gọi katz_apply trước khi làm việc chuyên môn, katz_read trước khi kết luận từ tài liệu, katz_audit/katz_claims trước khi xuất bản viết.`,
     })
@@ -36,7 +36,7 @@ async function handle(request) {
   }
   if (method === 'tools/list') {
     const allowed = new Set(enabledTools(loadCaps()))
-    reply({ tools: TOOLS.filter(tool => allowed.has(tool.name)).map(tool => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema })) })
+    reply({ tools: TOOLS.filter(tool => allowed.has(tool.name)).map(describeTool) })
     return
   }
   if (method === 'tools/call') {
@@ -54,7 +54,7 @@ async function handle(request) {
     try {
       const cfg = await config()
       const value = await tool.run(params?.arguments ?? {}, cfg)
-      reply({ content: text(value), isError: false })
+      reply({ content: text(value), isError: typeof value?.error === 'string' })
     } catch (error) {
       reply({ content: text({ error: String(error?.message ?? error) }), isError: true })
     }

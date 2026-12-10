@@ -2,7 +2,7 @@
  * Sinh khối "DANH MỤC TRI THỨC" trong README từ chính các file knowledge —
  * để README không bao giờ lệch với dữ liệu thật.
  *
- * Chạy: node test/gen-inventory.mjs
+ * Chạy: node test/gen-inventory.mjs --write   (mặc định chỉ kiểm, không ghi)
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -93,7 +93,11 @@ if (current.includes(startMarker) && current.includes(endMarker)) {
     ? `${current}\n\n${block}\n`
     : `${current.slice(0, footer)}\n${block}\n${current.slice(footer)}`
 }
-fs.writeFileSync(readmePath, next, 'utf8')
+if (process.argv.includes('--write')) {
+  fs.writeFileSync(readmePath, next, 'utf8')
+} else if (next !== current) {
+  console.log('README chưa khớp dữ liệu: chạy `npm run inventory` để cập nhật.')
+}
 
 console.log('gen-inventory ok', {
   families: families.length,

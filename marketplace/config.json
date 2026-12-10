@@ -1,0 +1,23 @@
+{
+  "name": "cerberus-katz",
+  "displayName": "Cerberus Katz",
+  "shortDescription": "Citations, stats, plans",
+  "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
+  "longDescription": "Cerberus Katz gives your AI assistant deterministic, auditable tools for professional work: outline skeletons, APA/IEEE/Harvard citations (missing fields are reported, never invented), descriptive statistics, Markdown tables, dependency-aware schedules, acceptance checklists, glossary extraction, document reading with obligations and deadlines, procedures for reading technical results with red flags, and a library of 23 public Vietnamese government and education sources. Content is Vietnamese-first; tool descriptions are in English. Educational and informational only: it does not diagnose, give legal advice or replace a licensed professional.",
+  "author": { "name": "Love-or-tire", "url": "https://github.com/Love-or-tire" },
+  "homepage": "https://github.com/Love-or-tire/cerberus",
+  "repository": "https://github.com/Love-or-tire/cerberus",
+  "license": "MIT",
+  "keywords": ["productivity", "citations", "statistics", "checklist", "research", "vietnamese", "mcp"],
+  "category": "Productivity",
+  "supportUrl": "https://github.com/Love-or-tire/cerberus/issues",
+  "documentationUrl": "https://github.com/Love-or-tire/cerberus#readme",
+  "privacyPolicyUrl": "https://github.com/Love-or-tire/cerberus/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Love-or-tire/cerberus/blob/main/TERMS.md",
+  "publicMcpUrl": "https://REPLACE-WITH-YOUR-DOMAIN/mcp",
+  "suggestedPrompts": [
+    "Build a thesis outline on urban air quality and format two APA citations from the fields I give you.",
+    "Compute descriptive statistics for 12, 15, 11, 98, 14 and tell me which value is an outlier.",
+    "Schedule these tasks with dependencies from 2026-03-02 and tell me if I meet the 2026-03-27 deadline."
+  ]
+}

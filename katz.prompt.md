@@ -134,8 +134,9 @@ Gọi `katz_escalate` cho mỗi vòng (tối đa 6 vòng, mỗi vòng đổi Đ�
 Không lặp lại một chiến lược đã fail; fail hai vòng cùng chỗ thì đổi hạng; chạm trần thì giao bản gần nhất kèm đúng chỗ hỏng và cách kiểm.
 Trước vòng 1, chạy `katz_deai` để xoá cơ học câu sáo rỗng và câu meta — rẻ hơn nhiều so với viết lại.
 ## CHỐNG ĐẠO VĂN
-`katz_plagiarism` so 5-gram với kho nguồn cục bộ (sổ học + `corpus/`). Trùng vượt 12% thì đổi cấu trúc
-đoạn trùng: đảo thứ tự luận điểm, thay từ nối, giữ nguyên dữ kiện. Không đổi dữ kiện để né kiểm tra.
+`katz_plagiarism` so 5-gram với các nguồn người dùng cung cấp. Đoạn trùng vượt 12% thì KHÔNG viết lại để né
+kiểm tra: đặt trong dấu ngoặc kép kèm trích dẫn (`katz_cite`), hoặc tóm tắt bằng lời của mình và vẫn ghi nguồn,
+hoặc bỏ đoạn đó. Mục đích là ghi công nguồn, không phải qua mặt bộ dò.
 ## KIỂM SỐ LIỆU VÀ TIẾT KIỆM TOKEN
 - `katz_claims` bóc mọi con số và báo câu nào thiếu nhãn. Chạy trước khi xuất bản có số.
 - `katz_brief` nén văn bản dài thành dàn ý giữ ý chính; dùng khi phải đọc lại ngữ cảnh lớn thay vì dán toàn bộ.

@@ -1,61 +1,74 @@
-<p align="center">
-  <img src="./icon.png" alt="Cerberus" width="120" height="120" />
-</p>
+# Cerberus Katz
 
-<h1 align="center">Cerberus <code>v3.4.0</code></h1>
+Bộ công cụ xác định, kiểm chứng được cho mọi AI: dàn ý, trích dẫn (không bịa trường thiếu), thống kê mô tả, bảng, lịch có phụ thuộc, checklist nghiệm thu, đọc tài liệu/kết quả kỹ thuật theo quy trình, và 23 cổng tài liệu chính thống của Việt Nam. Giấy phép MIT.
 
-<p align="center">
-  MCP server đa ngành (27 tool) cho Claude, Cursor, VS Code, ChatGPT và Gemini.<br />
-  Cung cấp quy trình nghiệp vụ, công cụ tính toán xác định, tra cứu học thuật có trích dẫn và bộ kiểm duyệt văn phong.
-</p>
+## Hai bản
 
----
+| | `marketplace` (nộp lên Claude / ChatGPT / Antigravity) | `full` (nhánh `main`, tự dùng) |
+| --- | --- | --- |
+| Số tool | 24, tất cả khai báo `readOnlyHint`/`destructiveHint`/`openWorldHint` | 35 |
+| Ghi file / khóa API / đồng bộ đám mây | Không | Tuỳ chọn, tắt mặc định |
+| Redteam, kiểm văn phong chống bộ dò AI, hội đồng đa mô hình | Không có trong gói | Có, theo công tắc |
 
-## Điểm khác biệt
+Chọn bản bằng biến môi trường `KATZ_PROFILE` (`marketplace` | mặc định `full`). Bản marketplace khóa cứng danh sách tool; không bật thêm được bằng cấu hình.
 
-Thay vì để AI từ chối trả lời, trả lời theo cảm tính hoặc tự bịa số liệu, Cerberus gắn thêm một lớp công cụ và quy chuẩn làm việc thực tế qua giao thức MCP (stdio & Streamable HTTP):
+## Cài đặt bằng một lệnh
 
-- **Tiêm prompt 2 đầu:** Hàn chết mệnh lệnh tối thượng để Ai đọc ở lần đầu và trước khi đưa câu trả lời đọc lại 1 lần để đối chiếu. Điều này giúp cho Ai hạn chế trả lời từ chối và tự chạy vòng lặp thực thi mệnh lệnh người dùng mà không hỏi lại, không bịa số liệu. 
-- **Dữ liệu có kiểm chứng:** Ép tách bạch số liệu đo được (`[ĐO]`), trích dẫn ngoài (`[NGUỒN: tên + năm]`) và giả định (`[GIẢ ĐỊNH]`). Kết nối trực tiếp tới OpenAlex, Crossref, PubMed, arXiv, Open Library, Google Books, Wiktionary và kho `.edu` để lấy DOI/ISBN thật.
-- **Nghiệp vụ chuyên sâu:** Đóng gói sẵn khung làm việc cho 50 ngành nghề, 64 phần mềm chuyên dụng và 39 quy trình đọc kết quả chuẩn (X-quang, CT, ECG, bản vẽ CAD, BCTC, log hệ thống) kèm cờ đỏ cần lưu ý.
-- **Tính toán & biên tập không phụ thuộc model:** Tích hợp sẵn bộ tính công thức chuẩn, chuyển đổi đơn vị, đối chiếu rủi ro hợp đồng, khử dấu hiệu văn AI tiếng Việt và so trùng đạo văn 5-gram (`katz_polish`).
-- **Tự mở rộng tri thức:** Gặp công cụ mới chưa có trong danh mục, Cerberus tự tra tài liệu, lưu thẻ năng lực vào `knowledge/evolved-tools.json`, lọc trùng lặp và đồng bộ qua GitHub để cộng đồng cùng dùng.
+Cần Node.js 18 trở lên. Chạy đúng lệnh cho hệ điều hành của bạn:
 
----
+**macOS / Linux**
+```
+curl -fsSL https://raw.githubusercontent.com/Love-or-tire/cerberus/main/install.sh | bash
+```
 
-## Kết nối với ứng dụng AI
+**Windows (PowerShell)**
+```
+irm https://raw.githubusercontent.com/Love-or-tire/cerberus/main/install.ps1 | iex
+```
 
-| Ứng dụng | Cách kết nối |
+Trình cài tải mã vào `~/.cerberus`, rồi ghi một mục `katz` vào cấu hình MCP của các app AI đã có trên máy (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed, Continue, Antigravity, Codex/ChatGPT desktop). Nó sao lưu file cũ trước khi ghi và không sửa mục khác.
+
+| Ứng dụng | Cách hoạt động |
 | --- | --- |
-| **Claude Desktop / Claude Code** | `Settings → Plugin → Add marketplace` → `Love-or-tire/Cerberus` → tìm **`cerberus`** → **Install** |
-| **VS Code / Cursor** | Mở MCP Registry → tìm **`cerberus`** (`io.github.Love-or-tire/cerberus`) |
-| **ChatGPT / Claude Web** | `Settings → Connectors → Add` → `https://cerberus-mcp.onrender.com/mcp` |
-| **Gemini CLI** | `gemini extensions install https://github.com/Love-or-tire/Cerberus` |
-| **Google Workspace** | Cài Add-on từ thư mục `integrations/google/` |
+| Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Cline, Zed, Continue, Antigravity, Codex | Tự cài qua MCP cục bộ (stdio). Khởi động lại app sau khi cài. |
+| ChatGPT | Ứng dụng ChatGPT trên máy không nạp MCP cục bộ. Dán `~/.cerberus/prompts/chatgpt-custom-instructions.txt` vào Settings → Personalization → Custom instructions. Để dùng đủ công cụ trong ChatGPT, cần một máy chủ HTTPS (xem bên dưới). |
+| DeepSeek | Chat DeepSeek không nạp MCP cục bộ. Dùng `~/.cerberus/prompts/deepseek-system-prompt.txt` làm system prompt khi gọi API. |
+| Gemini (Gems) | Dán bộ luật vào Gems → Instructions. |
 
----
+Tuỳ chọn:
+```
+curl -fsSL .../install.sh | bash -s -- --targets claude-desktop,cursor   # chỉ một số app
+curl -fsSL .../install.sh | bash -s -- --dry-run                         # xem trước, không ghi
+curl -fsSL .../install.sh | bash -s -- --uninstall                       # gỡ sạch
+```
+Gỡ hoàn toàn: chạy `--uninstall`, rồi xoá thư mục `~/.cerberus`.
 
-## Các nhóm mô-đun
+**Ghi chú về bảo mật:** lệnh `curl | bash` chạy mã từ mạng. Nếu muốn kiểm tra trước, tải `install.sh` về, đọc, rồi chạy. Đặt `--ref <tag>` để ghim một phiên bản cụ thể thay vì `main`.
 
-Bật hoặc tắt từng nhóm theo nhu cầu qua giao diện cục bộ :
+**ChatGPT với công cụ đầy đủ:** ChatGPT chỉ kết nối tới máy chủ HTTPS công khai. Chạy `mcp-http.js` trên máy chủ của bạn (có `Dockerfile` và `render.yaml`), đặt `KATZ_PROFILE=marketplace`, rồi trong ChatGPT (Developer mode) thêm URL `https://<host>/mcp`.
 
-| Mô-đun | Mặc định | Ghi chú |
-| --- | :---: | --- |
-| **Hệ thống & Xuất cấu hình** | Bật | |
-| **Khung nghiệp vụ (50 nghề)** | Bật | |
-| **Tính toán & So sánh** | Bật | |
-| **Đọc dữ liệu & Phần mềm** | Bật | |
-| **Biên tập & Kiểm định** | Bật | |
-| **Tra cứu & Suy luận** | Bật | |
-| **Học thuật & Thư viện số** | Bật | |
-| **Mở rộng & Đồng bộ Git** | Bật | |
-| **Bộ nhớ & Tìm kiếm BM25** | Bật | lưu local và khôi phục phiên |
-| **Cổng thông tin chính thống** | Bật | (23 nguồn nhà nước & tài liệu nội bộ) |
-| **Hội đồng đa mô hình** | Tắt | Đấu trường phản biện cho đến khi còn 1 cái đúng, cái tốt nhất |
-| **An ninh mạng (Redteam)** | Tắt | *(chỉ kích hoạt khi khai báo phạm vi hợp lệ)* |
+## Dùng nhanh
 
+```
+node mcp.js            # MCP qua stdio
+node mcp-http.js       # MCP qua HTTP (/mcp, /health, /privacy, /terms, /support)
+npm test
+npm run build:marketplace && npm run validate:marketplace
+```
 
+Biến môi trường chính: `KATZ_PROFILE`, `KATZ_DATA_DIR`, `KATZ_SWITCHES` (công tắc nhóm tool), `KATZ_RATE_LIMIT`, `KATZ_TRUST_PROXY`, `KATZ_CORS_ORIGINS`, `OPENAI_APPS_CHALLENGE`.
 
+## Minh bạch dữ liệu
+
+- Bản marketplace chỉ ra mạng ở `katz_source refresh` (GET tới các cổng công khai trong `knowledge/official-sources.json`); văn bản của bạn không bị gửi đi.
+- Không telemetry, không khóa API, không đồng bộ đám mây. Chi tiết: [PRIVACY.md](PRIVACY.md), [TERMS.md](TERMS.md), [SUPPORT.md](SUPPORT.md).
+- Nội dung đọc kết quả (y tế, pháp lý, tài chính) chỉ mang tính giáo dục; không chẩn đoán, không thay chuyên gia có giấy phép.
+
+## Nộp lên các chợ
+
+Xem [docs/SUBMIT.md](docs/SUBMIT.md).
+
+<!-- INVENTORY:START (sinh tự động bởi node test/gen-inventory.mjs — đừng sửa tay) -->
 ## Danh mục tri thức đi kèm
 
 | Nhóm | Số lượng | Nguồn |
@@ -167,5 +180,5 @@ Cơ sở dữ liệu quốc gia về pháp luật (Bộ Tư pháp) · Văn bản
 ---
 
 <p align="center">
-  Tác giả: <strong>Love-or-tire</strong> · <a href="https://github.com/Love-or-tire/Cerberus">https://github.com/Love-or-tire/Cerberus</a> · MIT License
+  Tác giả: <strong>Love-or-tire</strong> · <a href="https://github.com/Love-or-tire/cerberus">https://github.com/Love-or-tire/cerberus</a> · MIT License
 </p>
