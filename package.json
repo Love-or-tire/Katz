@@ -19,7 +19,8 @@
     "panel": "node bin/katz.js panel",
     "scan": "node bin/katz.js scan",
     "mcp-http": "node mcp-http.js",
-    "publish:registry": "npx -y mcp-publisher publish"
+    "publish:registry": "npx -y mcp-publisher publish",
+    "build:cerberus-plugin": "node scripts/build-cerberus-plugin.mjs"
   },
   "exports": {
     ".": "./index.js",
