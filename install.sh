@@ -63,4 +63,4 @@ if [ "${PASS[*]:-}" != "--uninstall" ] && [[ " ${PASS[*]:-} " != *" --dry-run "*
   say "Bộ luật dán tay: $PROMPTS (chatgpt-custom-instructions.txt, deepseek-system-prompt.txt)"
 fi
 
-say "Xong. Khởi động lại app AI để thấy công cụ katz/cerberus. Kiểm tra: node $HOME_DIR/bin/katz.js doctor"
+say "Xong. Khởi động lại app AI để thấy công cụ Katz (server tên katz). Kiểm tra: node $HOME_DIR/bin/katz.js doctor"

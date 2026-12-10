@@ -35,6 +35,8 @@ Trình cài tải mã vào `~/.cerberus`, rồi ghi một mục `katz` vào cấ
 | DeepSeek | Chat DeepSeek không nạp MCP cục bộ. Dùng `~/.cerberus/prompts/deepseek-system-prompt.txt` làm system prompt khi gọi API. |
 | Gemini (Gems) | Dán bộ luật vào Gems → Instructions. |
 
+**“File dán tay” là gì?** Đó là file văn bản (`~/.cerberus/prompts/*.txt`) chứa bộ luật Katz. Một số app AI không đọc được công cụ MCP trên máy, nên bạn mở file, copy toàn bộ nội dung và dán vào phần hướng dẫn tuỳ chỉnh của app: ChatGPT (Custom instructions), Gemini (Gems → Instructions), DeepSeek (system prompt khi gọi API). Khi đó app chỉ có luật, không có công cụ tính toán.
+
 Tuỳ chọn:
 ```
 curl -fsSL .../install.sh | bash -s -- --targets claude-desktop,cursor   # chỉ một số app
