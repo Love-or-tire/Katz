@@ -1,3 +1,12 @@
+## 3.13.0
+- Profile `marketplace` (24 tool chỉ đọc, khóa cứng) và bản dựng gọn `scripts/build-marketplace.mjs`; gói ChatGPT `dist/chatgpt-plugin.zip`.
+- 12 tool mới: competence, glossary, outline, cite, stats, table, timeline, checklist, prompt_lint, pipeline, route, arbiter.
+- Điều phối chặng (orchestrator), sổ lỗi ARB-1.0, công tắc nhóm tool với khóa redteam theo môi trường.
+- Máy chủ HTTP: giới hạn tần suất, CORS tắt mặc định, thân yêu cầu ≤ 1 MiB, endpoint xác minh miền OpenAI, /privacy /terms /support.
+- Lỗi cấp tool nay trả `isError: true`.
+- Quy tắc chống đạo văn: trích dẫn/ghi nguồn thay vì viết lại để né kiểm tra.
+- PRIVACY/TERMS/SUPPORT viết lại; sửa URL repo; một nguồn số phiên bản.
+
 # CHANGELOG
 
 ## 2.4.1 — bộ cài có giao diện + cài bằng link

@@ -1,36 +1,17 @@
 {
-  "name": "katz-marketplace",
-  "owner": {
-    "name": "Love-or-tire",
-    "url": "https://github.com/Love-or-tire"
-  },
-  "metadata": {
-    "description": "Marketplace chính thức của Katz — bộ luật + 19 tool đa ngành cho mọi AI.",
-    "version": "1.0.0"
-  },
+  "name": "cerberus-marketplace",
+  "owner": { "name": "Love-or-tire", "url": "https://github.com/Love-or-tire" },
+  "metadata": { "description": "Cerberus Katz plugin marketplace (24 read-only tools).", "version": "3.13.0" },
   "plugins": [
     {
-      "name": "katz",
-      "source": "./dist/katz-plugin",
-      "description": "Katz: 50 nghề, 21 lĩnh vực / 64 phần mềm, 39 quy trình đọc kết quả (X-quang, CT, ECG, bản vẽ, log…), 23 cổng tài liệu chính thống, kiểm duyệt văn phong chống AI, chống đạo văn, hội đồng đa mô hình.",
-      "version": "2.6.1",
-      "author": {
-        "name": "Love-or-tire",
-        "url": "https://github.com/Love-or-tire"
-      },
-      "homepage": "https://github.com/Love-or-tire/Katz",
-      "repository": "https://github.com/Love-or-tire/Katz",
+      "name": "cerberus-katz",
+      "source": { "source": "github", "repo": "Love-or-tire/cerberus", "ref": "marketplace" },
+      "description": "Outlines, citations, statistics, schedules, checklists and official Vietnamese sources.",
+      "version": "3.13.0",
+      "author": { "name": "Love-or-tire", "url": "https://github.com/Love-or-tire" },
+      "homepage": "https://github.com/Love-or-tire/cerberus",
       "license": "MIT",
-      "category": "productivity",
-      "keywords": [
-        "katz",
-        "multi-industry",
-        "writing",
-        "anti-ai-detection",
-        "plagiarism",
-        "medical-imaging",
-        "mcp"
-      ]
+      "category": "productivity"
     }
   ]
 }

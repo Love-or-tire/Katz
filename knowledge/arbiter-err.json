@@ -1,0 +1,380 @@
+{
+  "arbiter": {
+    "code": "ARB-1.0",
+    "rule": "Phát hiện xung đột -> tra thang -> bên thắng theo thang -> ghi lại. Không tự chế cách xử.",
+    "principle": "Cái gì không sửa được thì không sửa, cái gì sửa được thì sửa chỗ khác.",
+    "ladder": [
+      {
+        "rank": 1,
+        "name": "Nguồn và sự thật (L-01, L-02)"
+      },
+      {
+        "rank": 2,
+        "name": "Danh pháp, thuật ngữ, tên riêng (L-03, L-04)"
+      },
+      {
+        "rank": 3,
+        "name": "Thể thức nơi nộp: số từ, bố cục, kiểu trích dẫn"
+      },
+      {
+        "rank": 4,
+        "name": "Phanh"
+      },
+      {
+        "rank": 5,
+        "name": "Số đã chốt"
+      },
+      {
+        "rank": 6,
+        "name": "Nhân vật và cảm xúc"
+      },
+      {
+        "rank": 7,
+        "name": "Bánh răng vốn từ, kỹ thuật"
+      },
+      {
+        "rank": 8,
+        "name": "Tật và lỗi tự nhiên"
+      }
+    ],
+    "conflicts": {
+      "X-01": {
+        "type": "chốt nguồn vs bánh răng vốn từ",
+        "winnerRank": 1,
+        "resolution": "Nguồn thắng. Bóp ly hợp, giữ nguyên văn. Mộc chỉ áp ngoài vùng trích.",
+        "mode": "ladder",
+        "sides": [
+          1,
+          7
+        ]
+      },
+      "X-02": {
+        "type": "chốt thuật ngữ vs bộ từ cấm",
+        "winnerRank": 2,
+        "resolution": "Chốt thắng. Giữ thuật ngữ, ghi chú một lần ở đầu bài là dùng theo nghĩa chuyên ngành.",
+        "mode": "ladder",
+        "sides": [
+          2,
+          7
+        ]
+      },
+      "X-03": {
+        "type": "chốt danh pháp vs bộ chọn từ đồng nghĩa",
+        "winnerRank": 2,
+        "resolution": "Danh pháp thắng. Chỉ đổi ở chỗ là động từ thường.",
+        "mode": "ladder",
+        "sides": [
+          2,
+          7
+        ]
+      },
+      "X-04": {
+        "type": "thể thức vs số",
+        "winnerRank": 3,
+        "resolution": "Thể thức thắng. Hạ số xuống một bậc cho cả bài, không cắt chi tiết rải rác.",
+        "mode": "ladder",
+        "sides": [
+          3,
+          5
+        ]
+      },
+      "X-05": {
+        "type": "phanh vs số",
+        "winnerRank": 4,
+        "resolution": "Phanh thắng. Vẫn giữ câu cụt, chấp nhận số 5 có một câu cụt.",
+        "mode": "ladder",
+        "sides": [
+          4,
+          5
+        ]
+      },
+      "X-06": {
+        "type": "phanh vs tật",
+        "winnerRank": 4,
+        "resolution": "Phanh thắng. Bỏ tật, thay bằng tật khác cùng số.",
+        "mode": "ladder",
+        "sides": [
+          4,
+          8
+        ]
+      },
+      "X-07": {
+        "type": "nhân vật vs bằng chứng",
+        "winnerRank": 1,
+        "resolution": "Bằng chứng thắng. Nhân vật phải nói rõ là đã đổi ý và vì sao. Không được giấu.",
+        "mode": "ladder",
+        "sides": [
+          6,
+          1
+        ]
+      },
+      "X-08": {
+        "type": "nhân vật vs số",
+        "winnerRank": 5,
+        "resolution": "Số thắng về độ trang trọng, nhân vật thắng về thái độ. Tuổi nhỏ vẫn được giữ quan điểm, chỉ bỏ tiểu từ.",
+        "mode": "ladder",
+        "sides": [
+          6,
+          5
+        ]
+      },
+      "X-09": {
+        "type": "nhân vật vs sửa câu",
+        "winnerRank": 6,
+        "resolution": "Nhân vật thắng, trừ khi câu vượt 40 từ. Trên 40 từ thì cắt.",
+        "mode": "ladder",
+        "sides": [
+          6,
+          7
+        ]
+      },
+      "X-10": {
+        "type": "hai tật trùng",
+        "winnerRank": 8,
+        "resolution": "Mỗi cái tối đa 1 lần/300 từ. Không đặt hai cái trong cùng một câu.",
+        "mode": "ladder",
+        "sides": [
+          8,
+          8
+        ]
+      },
+      "X-11": {
+        "type": "ngôn ngữ từ điển vs ngôn ngữ bài",
+        "winnerRank": 4,
+        "resolution": "Nhận dạng ngôn ngữ trước, chỉ chạy đúng bộ. Chạy sai bộ thì điểm vô nghĩa, bỏ qua kết quả.",
+        "mode": "precondition"
+      },
+      "X-12": {
+        "type": "lỗi tự nhiên vs vùng khóa",
+        "winnerRank": 1,
+        "resolution": "Vùng khóa thắng. Rải lỗi ra ngoài, không bao giờ vào trong ngoặc kép.",
+        "mode": "ladder",
+        "sides": [
+          8,
+          1
+        ]
+      },
+      "X-13": {
+        "type": "lỗi tự nhiên vs mật độ",
+        "winnerRank": 4,
+        "resolution": "Đã đủ thì thôi. Lỗi không phải thuốc, thêm nữa là bẩn.",
+        "mode": "ladder",
+        "sides": [
+          8,
+          4
+        ]
+      },
+      "X-14": {
+        "type": "hai chốt đối nhau",
+        "winnerRank": 2,
+        "resolution": "L-04 thắng ở chỗ là tên riêng, L-03 áp ở chỗ là khái niệm.",
+        "mode": "split"
+      }
+    },
+    "unresolvedSteps": [
+      "1. Hạ số xuống một bậc cho cả bài, chạy lại.",
+      "2. Vẫn không được thì bỏ một bánh răng tật.",
+      "3. Vẫn không được thì trả bài kèm một dòng nêu xung đột còn lại. Không im lặng bỏ qua."
+    ],
+    "prohibitions": [
+      "Cấm giải xung đột bằng cách bỏ yêu cầu. Bỏ yêu cầu là hòa giải giả.",
+      "Cấm phân xử ngược thang. Một lần ngược là cả bài mất nhất quán.",
+      "Cấm sửa vùng khóa để cho hết xung đột."
+    ],
+    "modeNote": "mode=ladder: bên có bậc nhỏ hơn thắng (winnerRank = min(sides)); precondition: bước kiểm tra bắt buộc chạy trước, không xét thang; split: chia theo vùng áp dụng, không so thang."
+  },
+  "naturalErrors": {
+    "code": "ERR-1.0",
+    "budgetPer500Words": {
+      "min": 3,
+      "max": 5
+    },
+    "under300WordsMax": 2,
+    "gear5Allowed": [
+      "N-01",
+      "N-09",
+      "N-11"
+    ],
+    "catalog": [
+      {
+        "code": "N-01",
+        "desc": "lặp một từ ở khoảng cách dưới 12 từ",
+        "gears": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-02",
+        "desc": "một câu quá dài có dấu phẩy thừa thật",
+        "gears": [
+          1,
+          2,
+          3
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-03",
+        "desc": "mệnh đề cụt đầu câu, không chủ ngữ",
+        "gears": [
+          1,
+          2,
+          3
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-04",
+        "desc": "tự sửa ngay trong ngoặc giữa câu",
+        "gears": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-05",
+        "desc": "nói quá rồi hạ ngay sau",
+        "gears": [
+          1,
+          2,
+          3
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-06",
+        "desc": "mở câu bằng 'Và', 'Nhưng', 'Còn'",
+        "gears": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-07",
+        "desc": "bỏ lửng một câu bằng ba chấm",
+        "gears": [
+          1,
+          2,
+          3
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-08",
+        "desc": "đảo trật tự từ hơi khó đọc nhưng đúng nghĩa",
+        "gears": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-09",
+        "desc": "một chỗ dùng hai từ gần nghĩa chồng nhau",
+        "gears": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "limit": "1/500 từ"
+      },
+      {
+        "code": "N-10",
+        "desc": "một câu quá ngắn, phải đọc cùng câu trước mới hiểu",
+        "gears": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "limit": "1/300 từ"
+      },
+      {
+        "code": "N-11",
+        "desc": "dấu phẩy trước 'và' không nhất quán trong bài",
+        "gears": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-12",
+        "desc": "đại từ mơ hồ, phải suy ra",
+        "gears": [
+          3,
+          4,
+          5
+        ],
+        "limit": "1/500 từ"
+      },
+      {
+        "code": "N-13",
+        "desc": "so sánh lệch, không chuẩn",
+        "gears": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-14",
+        "desc": "một từ hơi cũ hoặc hơi địa phương lọt vào",
+        "gears": [
+          1,
+          2,
+          3
+        ],
+        "limit": "1/bài"
+      },
+      {
+        "code": "N-15",
+        "desc": "nhắc lại một ý đã nói cách đó hai đoạn",
+        "gears": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "limit": "1/bài"
+      }
+    ],
+    "forbiddenZones": [
+      "trong ngoặc kép, trong trích khối",
+      "trong định nghĩa và trong công thức",
+      "trong câu chủ đề của đoạn mở bài",
+      "trong danh mục tài liệu",
+      "trong tiêu đề mục"
+    ],
+    "placementRules": [
+      "Rải đều, không dồn. Không hai lỗi trong cùng một câu.",
+      "Không đặt lỗi ở câu đầu và câu cuối của cùng một đoạn.",
+      "Ưu tiên đặt ở đoạn giữa bài, câu thứ hai trở đi của đoạn, chỗ đang có ý phụ."
+    ],
+    "prohibitions": [
+      "Cấm lỗi chính tả, trừ khi chính người dùng vốn viết sai chỗ đó.",
+      "Cấm lỗi ngữ pháp làm sai nghĩa.",
+      "Cấm lỗi trong vùng khóa.",
+      "Cấm gieo lỗi để 'cho giống người' khi bài đã đủ lỗi."
+    ]
+  }
+}

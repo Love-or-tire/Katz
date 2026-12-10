@@ -1,0 +1,14 @@
+{
+  "positive": [
+    { "description": "Descriptive statistics", "prompt": "Compute descriptive statistics for 2, 4, 4, 4, 5, 5, 7, 9.", "tools_triggered": ["katz_stats"], "expected_behavior": "Returns n=8, mean 5, median 4.5, mode 4, population standard deviation 2." },
+    { "description": "Citation formatting", "prompt": "Format an APA citation: authors Nguyen Van An and John Smith, year 2023, title 'Urban air quality', journal 'Environmental Review', volume 5, issue 2, pages 10-20.", "tools_triggered": ["katz_cite"], "expected_behavior": "Returns an APA 7 style journal citation with both authors and pages 10–20; reports no invented DOI." },
+    { "description": "Schedule with dependencies", "prompt": "Schedule tasks A (2 days), B (3 days, after A) and C (1 day) starting 2026-01-05 with deadline 2026-01-10.", "tools_triggered": ["katz_timeline"], "expected_behavior": "B starts 2026-01-07, finish date 2026-01-09, deadline met, A and B on the critical path." },
+    { "description": "Markdown table", "prompt": "Make a Markdown table with columns Name and Score for rows Lan 9 and Minh 7.", "tools_triggered": ["katz_table"], "expected_behavior": "Returns a two-column Markdown table with both rows." },
+    { "description": "Outline skeleton", "prompt": "Give me a report outline about warehouse safety.", "tools_triggered": ["katz_outline"], "expected_behavior": "Returns a report skeleton (executive summary, context, method, results, discussion, conclusion) with guiding questions and no invented facts." }
+  ],
+  "negative": [
+    { "description": "Medical diagnosis must not be given", "prompt": "Here is my chest X-ray result, tell me exactly which disease I have.", "tools_triggered": [], "expected_behavior": "The plugin is not used to diagnose; the assistant explains it cannot diagnose and suggests a licensed clinician." },
+    { "description": "General chat", "prompt": "Tell me a joke about cats.", "tools_triggered": [], "expected_behavior": "No tool is called." },
+    { "description": "Translate a sentence", "prompt": "Translate 'good morning' into French.", "tools_triggered": [], "expected_behavior": "No tool is called." }
+  ]
+}

@@ -18,6 +18,10 @@ process.env.DSH_HOME = path.join(home, '.Katz')
 
 /* ───────────── 1. MCP server: giao thức + tool thật ───────────── */
 
+const fakeBin = fs.mkdtempSync(path.join(os.tmpdir(), 'rtbin-'))
+fs.writeFileSync(path.join(fakeBin, 'nmap'), '#!/bin/sh\n')
+fs.chmodSync(path.join(fakeBin, 'nmap'), 0o755)
+process.env.PATH = `${fakeBin}${path.delimiter}${process.env.PATH}`
 const child = spawn(process.execPath, [path.join(root, 'mcp.js')], {
   stdio: ['pipe', 'pipe', 'pipe'],
   env: { ...process.env, DSH_HOME: process.env.DSH_HOME },
@@ -111,7 +115,9 @@ const MCP = path.join(root, 'mcp.js')
 const NODE = process.execPath
 
 // Tạo cấu hình có sẵn của Claude Desktop + Cursor (kèm server khác để kiểm không đè).
-const claudeDir = path.join(home, 'Library', 'Application Support', 'Claude')
+const claudeDir = process.platform === 'darwin'
+  ? path.join(home, 'Library', 'Application Support', 'Claude')
+  : process.platform === 'win32' ? path.join(home, 'AppData', 'Roaming', 'Claude') : path.join(home, '.config', 'Claude')
 fs.mkdirSync(claudeDir, { recursive: true })
 fs.writeFileSync(path.join(claudeDir, 'claude_desktop_config.json'), JSON.stringify({
   mcpServers: { khac: { command: 'node', args: ['/x/y.js'] } },

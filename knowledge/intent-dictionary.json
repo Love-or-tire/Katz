@@ -1,0 +1,121 @@
+{
+  "version": "2.0.0",
+  "description": "Từ điển ý định (VI + EN) điều phối bật/tắt nhóm tool theo chặng execute -> verify -> polish -> idle. Mọi tool/nhóm đều phải tồn tại trong lib/capabilities.js (có test kiểm tra).",
+  "stages": {
+    "execute": "Chặng 1: bật đúng tool thực thi tác vụ chính.",
+    "verify": "Chặng 2: tắt tool chặng 1, bật tool đối chiếu sự thật/nguồn/trích dẫn.",
+    "polish": "Chặng 3: tắt tool chặng 2, bật tool biên tập, trình bày.",
+    "idle": "Chặng 4: tắt nhóm phụ do điều phối quản lý, giữ lõi."
+  },
+  "intents": [
+    {
+      "id": "academic_writing",
+      "label": "Viết học thuật / tiểu luận / báo cáo",
+      "keywords": ["tiểu luận", "luận văn", "báo cáo", "viết bài", "dàn ý", "essay", "thesis", "report", "outline", "bài nộp"],
+      "weight": 4,
+      "executeGroups": ["writing", "sources"],
+      "executeTools": ["katz_outline", "katz_cite", "katz_source"],
+      "verifyGroups": ["writing", "sources"],
+      "verifyTools": ["katz_claims", "katz_cite", "katz_plagiarism", "katz_source"],
+      "polishGroups": ["writing"],
+      "polishTools": ["katz_brief", "katz_audit"]
+    },
+    {
+      "id": "style_edit",
+      "label": "Biên tập văn phong / quy tắc Trọng Tài",
+      "keywords": ["văn phong", "chấm văn", "sửa văn", "biên tập", "trọng tài", "lỗi tự nhiên", "style", "edit", "proofread"],
+      "weight": 4,
+      "executeGroups": ["writing"],
+      "executeTools": ["katz_audit", "katz_deai"],
+      "verifyGroups": ["writing"],
+      "verifyTools": ["katz_claims", "katz_arbiter"],
+      "polishGroups": ["writing"],
+      "polishTools": ["katz_audit", "katz_escalate"]
+    },
+    {
+      "id": "fact_check_research",
+      "label": "Kiểm chứng / tra cứu / trích dẫn",
+      "keywords": ["kiểm chứng", "sự thật", "đối chiếu", "trích dẫn", "tài liệu tham khảo", "apa", "ieee", "harvard", "doi", "nguồn chính thống", "fact check", "citation"],
+      "weight": 4,
+      "executeGroups": ["sources", "skills", "writing"],
+      "executeTools": ["katz_source", "katz_docs", "katz_cite"],
+      "verifyGroups": ["sources", "writing"],
+      "verifyTools": ["katz_claims", "katz_source"],
+      "polishGroups": ["writing"],
+      "polishTools": ["katz_cite"]
+    },
+    {
+      "id": "quant_stats_table",
+      "label": "Thống kê / bảng số liệu",
+      "keywords": ["thống kê", "mean", "median", "độ lệch chuẩn", "phương sai", "pearson", "tương quan", "iqr", "tính toán", "bảng markdown", "statistics"],
+      "weight": 4,
+      "executeGroups": ["pro"],
+      "executeTools": ["katz_stats", "katz_table"],
+      "verifyGroups": ["writing"],
+      "verifyTools": ["katz_claims"],
+      "polishGroups": ["pro"],
+      "polishTools": ["katz_table"]
+    },
+    {
+      "id": "technical_readout",
+      "label": "Đọc kết quả kỹ thuật / phần mềm chuyên ngành",
+      "keywords": ["x-quang", "ct", "mri", "siêu âm", "ecg", "điện tâm đồ", "xét nghiệm", "bản vẽ", "báo cáo tài chính", "bctc", "đọc log", "autocad", "misa", "thuật ngữ", "readout"],
+      "weight": 4,
+      "executeGroups": ["read", "skills"],
+      "executeTools": ["katz_readout", "katz_software", "katz_read", "katz_competence", "katz_glossary", "katz_howto"],
+      "verifyGroups": ["writing"],
+      "verifyTools": ["katz_claims"],
+      "polishGroups": ["writing"],
+      "polishTools": ["katz_brief"]
+    },
+    {
+      "id": "planning_checklist",
+      "label": "Kế hoạch / lộ trình / checklist",
+      "keywords": ["lộ trình", "timeline", "deadline", "kế hoạch", "checklist", "nghiệm thu", "tiêu chí", "khung ngành", "canvas", "schedule"],
+      "weight": 3,
+      "executeGroups": ["industry"],
+      "executeTools": ["katz_timeline", "katz_checklist", "katz_canvas", "katz_apply", "katz_toolkit"],
+      "verifyGroups": ["industry"],
+      "verifyTools": ["katz_checklist"],
+      "polishGroups": ["pro"],
+      "polishTools": ["katz_table"]
+    },
+    {
+      "id": "legal_official",
+      "label": "Pháp luật / văn bản chính thống",
+      "keywords": ["pháp luật", "nghị định", "thông tư", "thuế", "hải quan", "chính phủ", "hợp đồng", "văn bản pháp"],
+      "weight": 4,
+      "executeGroups": ["sources", "read"],
+      "executeTools": ["katz_source", "katz_read", "katz_docs"],
+      "verifyGroups": ["sources", "writing"],
+      "verifyTools": ["katz_source", "katz_claims"],
+      "polishGroups": ["writing"],
+      "polishTools": ["katz_brief"]
+    },
+    {
+      "id": "prompt_quality",
+      "label": "Soát prompt / mô tả tool",
+      "keywords": ["system prompt", "soát prompt", "lint prompt", "mô tả tool", "prompt lint", "nộp marketplace"],
+      "weight": 5,
+      "executeGroups": ["core"],
+      "executeTools": ["katz_prompt_lint"],
+      "verifyGroups": ["core"],
+      "verifyTools": ["katz_prompt_lint"],
+      "polishGroups": ["core"],
+      "polishTools": ["katz_prompt_lint"]
+    },
+    {
+      "id": "security_redteam",
+      "label": "Kiểm thử an ninh có phạm vi được ủy quyền",
+      "keywords": ["red team", "redteam", "pentest", "bug bounty", "scope", "allowlist", "cors", "csp", "hsts", "lỗ hổng", "nmap", "tshark", "nuclei", "ffuf"],
+      "weight": 5,
+      "requiresRedteamEnv": true,
+      "executeGroups": ["redteam"],
+      "executeTools": ["katz_rt"],
+      "verifyGroups": ["redteam"],
+      "verifyTools": ["katz_rt"],
+      "polishGroups": ["redteam", "writing"],
+      "polishTools": ["katz_rt", "katz_brief"]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ const { VERSION: PKG_VERSION } = await import('../lib/version.js')
 const status = await tools.get('katz_status').execute({})
 assert.equal(status.version, PKG_VERSION, 'version phải đọc từ package.json')
 assert.equal(status.author, 'Love-or-tire')
-assert.ok(status.store.memoryDir.endsWith('AI'))
+assert.ok(process.env.KATZ_DATA_DIR ? status.store.memoryDir === process.env.KATZ_DATA_DIR : status.store.memoryDir.endsWith('AI'))
 
 // Tool mới: de-AI, kiểm số liệu, nén, đồng bộ.
 const deai = await tools.get('katz_deai').execute({
@@ -178,7 +178,7 @@ assert.equal(synced.cloud, false, 'chưa cấu hình endpoint thì không gọi 
 assert.equal(synced.pull.added, 0)
 
 await tools.get('katz_learn').execute({ kind: 'rule', answer: 'Bỏ mở bài bối cảnh, vào thẳng bảng dòng tiền.', industry: 'tài chính' })
-assert.equal(fs.existsSync(path.join(home, 'AI', 'learn.jsonl')), true)
+assert.equal(fs.existsSync(path.join(process.env.KATZ_DATA_DIR ?? path.join(home, 'AI'), 'learn.jsonl')), true)
 const recalled = await tools.get('katz_recall').execute({ q: 'dòng tiền' })
 assert.ok(recalled.hits.length >= 1)
 
