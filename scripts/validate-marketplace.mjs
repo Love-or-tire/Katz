@@ -57,7 +57,7 @@ if (/^(antigravity|gemini|claude|cursor)/i.test(ag.name)) err('antigravity: tên
 if ((ag.suggestedPrompts ?? []).length > 3) err('antigravity: suggestedPrompts > 3')
 const lg = pngSize(path.join(dir, ag.logo)); if (!lg || lg[0] < 128 || lg[0] !== lg[1]) err('antigravity: logo phải PNG vuông ≥ 128px')
 if (!fs.existsSync(path.join(dir, 'mcp_config.json'))) err('antigravity: thiếu mcp_config.json')
-if (!fs.existsSync(path.join(dir, 'skills/cerberus-katz/SKILL.md'))) err('antigravity: thiếu SKILL.md')
+if (!fs.existsSync(path.join(dir, 'skills/cerberus/SKILL.md'))) err('antigravity: thiếu SKILL.md')
 
 // ---- ChatGPT
 const gp = J(path.join(gpt, 'plugin.json'))

@@ -1,5 +1,5 @@
 ---
-name: cerberus-katz
+name: cerberus
 description: Use for professional writing and analysis tasks that need deterministic helpers: outlines, citations, descriptive statistics, tables, schedules with dependencies, acceptance checklists, glossary extraction, reading contracts, reading technical results with red flags, and looking up official Vietnamese sources.
 ---
 

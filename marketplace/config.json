@@ -1,14 +1,25 @@
 {
-  "name": "cerberus-katz",
-  "displayName": "Cerberus Katz",
+  "name": "cerberus",
+  "displayName": "Cerberus",
   "shortDescription": "Citations, stats, plans",
   "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
   "longDescription": "Cerberus Katz gives your AI assistant deterministic, auditable tools for professional work: outline skeletons, APA/IEEE/Harvard citations (missing fields are reported, never invented), descriptive statistics, Markdown tables, dependency-aware schedules, acceptance checklists, glossary extraction, document reading with obligations and deadlines, procedures for reading technical results with red flags, and a library of 23 public Vietnamese government and education sources. Content is Vietnamese-first; tool descriptions are in English. Educational and informational only: it does not diagnose, give legal advice or replace a licensed professional.",
-  "author": { "name": "Love-or-tire", "url": "https://github.com/Love-or-tire" },
+  "author": {
+    "name": "Love-or-tire",
+    "url": "https://github.com/Love-or-tire"
+  },
   "homepage": "https://github.com/Love-or-tire/cerberus",
   "repository": "https://github.com/Love-or-tire/cerberus",
   "license": "MIT",
-  "keywords": ["productivity", "citations", "statistics", "checklist", "research", "vietnamese", "mcp"],
+  "keywords": [
+    "productivity",
+    "citations",
+    "statistics",
+    "checklist",
+    "research",
+    "vietnamese",
+    "mcp"
+  ],
   "category": "Productivity",
   "supportUrl": "https://github.com/Love-or-tire/cerberus/issues",
   "documentationUrl": "https://github.com/Love-or-tire/cerberus#readme",

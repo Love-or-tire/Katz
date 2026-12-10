@@ -56,7 +56,7 @@ pruneCore()
 for (const k of KNOWLEDGE) copy(`knowledge/${k}.json`)
 copy('mcp.js'); copy('mcp-http.js'); copy('LICENSE'); copy('PRIVACY.md'); copy('TERMS.md'); copy('SUPPORT.md')
 put('README.md', fs.readFileSync(path.join(root, 'marketplace/README.md'), 'utf8'))
-put('skills/cerberus-katz/SKILL.md', fs.readFileSync(path.join(root, 'marketplace/SKILL.md'), 'utf8'))
+put('skills/cerberus/SKILL.md', fs.readFileSync(path.join(root, 'marketplace/SKILL.md'), 'utf8'))
 fs.mkdirSync(path.join(dir, 'assets'), { recursive: true })
 fs.copyFileSync(path.join(root, 'icon.png'), path.join(dir, 'assets/logo.png'))
 
@@ -106,7 +106,7 @@ gput('plugin.json', {
   }
 })
 gput('mcp.json', { mcpServers: { [cfg.name]: { type: 'streamable-http', url: cfg.publicMcpUrl, extensions: { 'com.openai': { auth: { type: 'none' } } } } } })
-gput('skills/cerberus-katz/SKILL.md', fs.readFileSync(path.join(root, 'marketplace/SKILL.md'), 'utf8'))
+gput('skills/cerberus/SKILL.md', fs.readFileSync(path.join(root, 'marketplace/SKILL.md'), 'utf8'))
 fs.mkdirSync(path.join(gpt, 'assets'), { recursive: true })
 fs.copyFileSync(path.join(root, 'icon.png'), path.join(gpt, 'assets/logo.png'))
 fs.writeFileSync(path.join(outRoot, 'chatgpt-plugin.zip'), zipDirectory(gpt))
