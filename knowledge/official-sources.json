@@ -1,0 +1,214 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2025-01-01",
+  "note": "Danh mục nguồn chính thống. 'cadenceHours' là nhịp làm mới tối thiểu; trình lấy chỉ lấy trang vào (entry) chứ không crawl sâu, và mọi bản ghi đều kèm sha256 + thời điểm lấy để kiểm lại. Nguồn 'school' là tài liệu nội bộ do người dùng tự đưa vào thư mục official/school/.",
+  "sources": [
+    {
+      "id": "vbpl",
+      "name": "Cơ sở dữ liệu quốc gia về pháp luật (Bộ Tư pháp)",
+      "url": "https://vbpl.vn/",
+      "kind": "legal",
+      "cadenceHours": 24,
+      "trust": "Bản công bố chính thức của cơ quan soạn thảo; tra theo số hiệu + năm hiệu lực.",
+      "language": "vi"
+    },
+    {
+      "id": "chinhphu-vanban",
+      "name": "Văn bản quy phạm pháp luật — Cổng Chính phủ",
+      "url": "https://vanban.chinhphu.vn/",
+      "kind": "legal",
+      "cadenceHours": 24,
+      "trust": "Công bố trên Cổng TTĐT Chính phủ; dùng đối chiếu chéo với Công báo.",
+      "language": "vi"
+    },
+    {
+      "id": "congbao",
+      "name": "Công báo nước CHXHCN Việt Nam",
+      "url": "https://congbao.chinhphu.vn/",
+      "kind": "legal",
+      "cadenceHours": 48,
+      "trust": "Công báo là bản chính thức để trích dẫn; số Công báo phải ghi kèm.",
+      "language": "vi"
+    },
+    {
+      "id": "chinhphu",
+      "name": "Cổng thông tin điện tử Chính phủ",
+      "url": "https://chinhphu.vn/",
+      "kind": "policy",
+      "cadenceHours": 12,
+      "trust": "Thông tin điều hành; với nội dung pháp lý phải dẫn lại văn bản gốc.",
+      "language": "vi"
+    },
+    {
+      "id": "moj",
+      "name": "Bộ Tư pháp",
+      "url": "https://moj.gov.vn/",
+      "kind": "legal",
+      "cadenceHours": 48,
+      "trust": "Hướng dẫn thi hành, công chứng, lý lịch tư pháp.",
+      "language": "vi"
+    },
+    {
+      "id": "tcvn",
+      "name": "Viện Tiêu chuẩn Chất lượng Việt Nam (STAMEQ) — TCVN",
+      "url": "https://tcvn.gov.vn/",
+      "kind": "standard",
+      "cadenceHours": 168,
+      "trust": "Tiêu chuẩn quốc gia; phải ghi số hiệu và năm ban hành, phân biệt TCVN bắt buộc và tự nguyện.",
+      "language": "vi"
+    },
+    {
+      "id": "moet",
+      "name": "Bộ Giáo dục và Đào tạo",
+      "url": "https://moet.gov.vn/",
+      "kind": "education",
+      "cadenceHours": 24,
+      "trust": "Văn bản chỉ đạo, khung chương trình, quy chế thi và tuyển sinh.",
+      "language": "vi"
+    },
+    {
+      "id": "moet-vanbang",
+      "name": "Tra cứu văn bằng, chứng chỉ — Bộ GD&ĐT",
+      "url": "https://vanbang.moet.gov.vn/",
+      "kind": "education",
+      "cadenceHours": 168,
+      "trust": "Kênh tra cứu công khai; kết quả tra cứu chỉ là xác nhận kỹ thuật, không thay bản gốc có công chứng.",
+      "language": "vi"
+    },
+    {
+      "id": "moh",
+      "name": "Bộ Y tế",
+      "url": "https://moh.gov.vn/",
+      "kind": "health",
+      "cadenceHours": 24,
+      "trust": "Hướng dẫn chuyên môn, danh mục thuốc, mốc giám sát dịch.",
+      "language": "vi"
+    },
+    {
+      "id": "dav",
+      "name": "Cục Quản lý Dược — Bộ Y tế",
+      "url": "https://dav.gov.vn/",
+      "kind": "health",
+      "cadenceHours": 72,
+      "trust": "Số đăng ký thuốc, danh mục thu hồi; kiểm tra trước khi kê bất kỳ hoạt chất nào.",
+      "language": "vi"
+    },
+    {
+      "id": "mof",
+      "name": "Bộ Tài chính",
+      "url": "https://mof.gov.vn/",
+      "kind": "finance",
+      "cadenceHours": 24,
+      "trust": "Chính sách thuế, phí, chế độ kế toán; đối chiếu thông tư còn hiệu lực.",
+      "language": "vi"
+    },
+    {
+      "id": "gdt",
+      "name": "Cục Thuế — chính sách thuế và tra cứu",
+      "url": "https://gdt.gov.vn/",
+      "kind": "finance",
+      "cadenceHours": 24,
+      "trust": "Thuế suất và mẫu biểu theo thông tư; ghi rõ số thông tư + ngày hiệu lực.",
+      "language": "vi"
+    },
+    {
+      "id": "customs",
+      "name": "Tổng cục Hải quan",
+      "url": "https://customs.gov.vn/",
+      "kind": "finance",
+      "cadenceHours": 48,
+      "trust": "Biểu thuế xuất nhập khẩu, thủ tục thông quan, mã HS.",
+      "language": "vi"
+    },
+    {
+      "id": "sbv",
+      "name": "Ngân hàng Nhà nước Việt Nam",
+      "url": "https://sbv.gov.vn/",
+      "kind": "finance",
+      "cadenceHours": 48,
+      "trust": "Lãi suất điều hành, tỷ giá trung tâm, quy định tín dụng.",
+      "language": "vi"
+    },
+    {
+      "id": "gso",
+      "name": "Tổng cục Thống kê",
+      "url": "https://gso.gov.vn/",
+      "kind": "statistics",
+      "cadenceHours": 168,
+      "trust": "Số liệu kinh tế – xã hội chính thống; trích phải kèm kỳ số liệu và bảng gốc.",
+      "language": "vi"
+    },
+    {
+      "id": "molisa",
+      "name": "Bộ Lao động — Thương binh và Xã hội",
+      "url": "https://molisa.gov.vn/",
+      "kind": "labour",
+      "cadenceHours": 48,
+      "trust": "Bảo hiểm xã hội, an toàn lao động, quan hệ lao động.",
+      "language": "vi"
+    },
+    {
+      "id": "moc",
+      "name": "Bộ Xây dựng",
+      "url": "https://moc.gov.vn/",
+      "kind": "construction",
+      "cadenceHours": 72,
+      "trust": "Quy chuẩn xây dựng, định mức, điều kiện năng lực hoạt động.",
+      "language": "vi"
+    },
+    {
+      "id": "moit",
+      "name": "Bộ Công Thương",
+      "url": "https://moit.gov.vn/",
+      "kind": "industry",
+      "cadenceHours": 72,
+      "trust": "Quy chuẩn kỹ thuật, điều kiện kinh doanh, phòng vệ thương mại.",
+      "language": "vi"
+    },
+    {
+      "id": "mard",
+      "name": "Bộ Nông nghiệp và Phát triển nông thôn",
+      "url": "https://mard.gov.vn/",
+      "kind": "agriculture",
+      "cadenceHours": 72,
+      "trust": "Danh mục thuốc bảo vệ thực vật, thời gian cách ly, kiểm dịch.",
+      "language": "vi"
+    },
+    {
+      "id": "monre",
+      "name": "Bộ Nông nghiệp và Môi trường (hợp nhất 2025)",
+      "url": "https://monre.gov.vn/",
+      "kind": "environment",
+      "cadenceHours": 72,
+      "trust": "QCVN môi trường; ghi đúng cột giới hạn theo loại nguồn thải.",
+      "language": "vi"
+    },
+    {
+      "id": "mpi",
+      "name": "Bộ Kế hoạch và Đầu tư",
+      "url": "https://mpi.gov.vn/",
+      "kind": "policy",
+      "cadenceHours": 72,
+      "trust": "Đầu tư, đấu thầu, doanh nghiệp, quy hoạch.",
+      "language": "vi"
+    },
+    {
+      "id": "dangkykinhdoanh",
+      "name": "Cổng thông tin quốc gia về đăng ký doanh nghiệp",
+      "url": "https://dangkykinhdoanh.gov.vn/",
+      "kind": "business",
+      "cadenceHours": 72,
+      "trust": "Tra cứu tình trạng pháp lý doanh nghiệp; kết quả tra cứu ghi kèm thời điểm.",
+      "language": "vi"
+    },
+    {
+      "id": "most",
+      "name": "Bộ Khoa học và Công nghệ",
+      "url": "https://most.gov.vn/",
+      "kind": "science",
+      "cadenceHours": 168,
+      "trust": "Sở hữu trí tuệ, nhiệm vụ khoa học, tiêu chuẩn đo lường chất lượng.",
+      "language": "vi"
+    }
+  ]
+}

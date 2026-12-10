@@ -1,0 +1,24 @@
+{
+  "name": "cerberus-katz",
+  "version": "3.13.0",
+  "type": "module",
+  "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
+  "license": "MIT",
+  "author": "Love-or-tire",
+  "homepage": "https://github.com/Love-or-tire/cerberus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Love-or-tire/cerberus.git"
+  },
+  "main": "mcp.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node mcp.js",
+    "start:http": "node mcp-http.js"
+  },
+  "files": [
+    "*"
+  ]
+}

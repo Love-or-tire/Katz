@@ -1,0 +1,24 @@
+{
+  "name": "cerberus-katz",
+  "displayName": "Cerberus Katz",
+  "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
+  "version": "3.13.0",
+  "logo": "./assets/logo.png",
+  "author": "Love-or-tire",
+  "homepage": "https://github.com/Love-or-tire/cerberus",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "citations",
+    "statistics",
+    "checklist",
+    "research",
+    "vietnamese",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Build a thesis outline on urban air quality and format two APA citations from the fields I give you.",
+    "Compute descriptive statistics for 12, 15, 11, 98, 14 and tell me which value is an outlier.",
+    "Schedule these tasks with dependencies from 2026-03-02 and tell me if I meet the 2026-03-27 deadline."
+  ]
+}

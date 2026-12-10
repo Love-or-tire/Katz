@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "cerberus-katz": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp.js"
+      ],
+      "env": {
+        "KATZ_PROFILE": "marketplace",
+        "KATZ_DATA_DIR": "${PLUGIN_ROOT}/.data"
+      }
+    }
+  }
+}

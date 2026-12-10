@@ -1,0 +1,54 @@
+{
+  "name": "cerberus-katz",
+  "displayName": "Cerberus Katz",
+  "version": "3.13.0",
+  "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
+  "author": {
+    "name": "Love-or-tire",
+    "url": "https://github.com/Love-or-tire"
+  },
+  "homepage": "https://github.com/Love-or-tire/cerberus",
+  "repository": "https://github.com/Love-or-tire/cerberus",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "citations",
+    "statistics",
+    "checklist",
+    "research",
+    "vietnamese",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/Love-or-tire/cerberus#readme",
+  "supportUrl": "https://github.com/Love-or-tire/cerberus/issues",
+  "privacyPolicyUrl": "https://github.com/Love-or-tire/cerberus/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/Love-or-tire/cerberus/blob/main/TERMS.md",
+  "network": {
+    "hosts": [
+      "chinhphu.vn",
+      "congbao.chinhphu.vn",
+      "customs.gov.vn",
+      "dangkykinhdoanh.gov.vn",
+      "dav.gov.vn",
+      "gdt.gov.vn",
+      "gso.gov.vn",
+      "mard.gov.vn",
+      "moc.gov.vn",
+      "moet.gov.vn",
+      "mof.gov.vn",
+      "moh.gov.vn",
+      "moit.gov.vn",
+      "moj.gov.vn",
+      "molisa.gov.vn",
+      "monre.gov.vn",
+      "most.gov.vn",
+      "mpi.gov.vn",
+      "sbv.gov.vn",
+      "tcvn.gov.vn",
+      "vanban.chinhphu.vn",
+      "vanbang.moet.gov.vn",
+      "vbpl.vn"
+    ]
+  }
+}

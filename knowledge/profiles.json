@@ -1,0 +1,12 @@
+{
+  "note": "Profile 'marketplace' là danh sách TOOL ĐƯỢC PHÉP khi nộp lên Claude / ChatGPT / Antigravity. Mọi tool ngoài danh sách này (ghi file người dùng, API key, redteam, né bộ dò) không được nạp và không thể bật bằng cấu hình.",
+  "marketplace": {
+    "tools": [
+      "katz_status", "katz_canvas", "katz_toolkit", "katz_apply", "katz_read", "katz_software", "katz_readout",
+      "katz_competence", "katz_glossary", "katz_claims", "katz_plagiarism", "katz_brief", "katz_outline", "katz_cite",
+      "katz_stats", "katz_table", "katz_timeline", "katz_checklist", "katz_prompt_lint", "katz_source",
+      "katz_youtube", "katz_docs", "katz_howto", "katz_reason"
+    ],
+    "sourceActions": ["list", "search", "refresh"]
+  }
+}
