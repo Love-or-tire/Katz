@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "cerberus-katz": {
+    "cerberus": {
       "command": "node",
       "args": [
         "${PLUGIN_ROOT}/mcp.js"

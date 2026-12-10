@@ -1,6 +1,6 @@
 {
-  "name": "cerberus-katz",
-  "displayName": "Cerberus Katz",
+  "name": "cerberus",
+  "displayName": "Cerberus",
   "description": "Multi-industry toolkit for AI: outlines, citations, deterministic statistics, schedules, checklists, reading procedures with red flags and 23 official Vietnamese sources.",
   "version": "3.13.0",
   "logo": "./assets/logo.png",
