@@ -33,5 +33,7 @@ if (-not $DryRun -and -not $Uninstall) {
   node (Join-Path $Home2 'bin/katz.js') prompt --target chatgpt | Out-File -Encoding utf8 (Join-Path $p 'chatgpt-custom-instructions.txt')
   node (Join-Path $Home2 'bin/katz.js') prompt --target compact | Out-File -Encoding utf8 (Join-Path $p 'deepseek-system-prompt.txt')
   Say "Bộ luật dán tay: $p"
+  Get-Content -Raw -Encoding utf8 (Join-Path $p 'chatgpt-custom-instructions.txt') | Set-Clipboard
+  Say 'Đã chép bộ luật ChatGPT vào clipboard. ChatGPT → avatar → Settings → Personalization → Custom instructions → dán (Ctrl+V) → Save.'
 }
 Say 'Xong. Khởi động lại app AI để thấy công cụ Katz (server tên katz).'

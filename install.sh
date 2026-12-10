@@ -61,6 +61,15 @@ if [ "${PASS[*]:-}" != "--uninstall" ] && [[ " ${PASS[*]:-} " != *" --dry-run "*
   node "$HOME_DIR/bin/katz.js" prompt --target chatgpt > "$PROMPTS/chatgpt-custom-instructions.txt"
   node "$HOME_DIR/bin/katz.js" prompt --target compact > "$PROMPTS/deepseek-system-prompt.txt"
   say "Bộ luật dán tay: $PROMPTS (chatgpt-custom-instructions.txt, deepseek-system-prompt.txt)"
+
+  # Chép sẵn bộ luật ChatGPT vào clipboard để người dùng chỉ việc dán.
+  if command -v pbcopy >/dev/null 2>&1; then pbcopy < "$PROMPTS/chatgpt-custom-instructions.txt" && COPIED=1
+  elif command -v wl-copy >/dev/null 2>&1; then wl-copy < "$PROMPTS/chatgpt-custom-instructions.txt" && COPIED=1
+  elif command -v xclip >/dev/null 2>&1; then xclip -selection clipboard < "$PROMPTS/chatgpt-custom-instructions.txt" && COPIED=1
+  fi
+  if [ "${COPIED:-0}" = 1 ]; then
+    say "Đã chép bộ luật ChatGPT vào clipboard. Mở ChatGPT → avatar → Settings → Personalization → Custom instructions → dán (Cmd/Ctrl+V) → Save."
+  fi
 fi
 
 say "Xong. Khởi động lại app AI để thấy công cụ Katz (server tên katz). Kiểm tra: node $HOME_DIR/bin/katz.js doctor"
