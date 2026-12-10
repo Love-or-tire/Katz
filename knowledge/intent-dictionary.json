@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "description": "Từ điển ý định của Katz: phân tích câu hỏi và chọn nhóm tool cho từng chặng execute -> verify -> polish -> idle.",
+  "stages": {
+    "execute": "Chặng 1: Bật đúng tool thực thi tác vụ chính (tra cứu, tính toán, đọc dữ liệu, lập dàn ý).",
+    "verify": "Chặng 2: Tắt tool chặng 1 -> Bật tool đối chiếu sự thật, kiểm chứng nguồn, trích dẫn.",
+    "polish": "Chặng 3: Tắt tool chặng 2 -> Bật tool lọc dấu vân tay AI, Hộp số văn phong, Trọng tài, Humanizer.",
+    "idle": "Chặng 4: tắt các nhóm phụ, chỉ giữ core và memory."
+  },
+  "intents": [
+    {
+      "id": "academic_writing",
+      "label": "Viết học thuật / Tiểu luận / Luận văn / Báo cáo",
+      "keywords": [
+        "tiểu luận",
+        "luận văn",
+        "báo cáo",
+        "viết bài",
+        "dàn ý",
+        "essay",
+        "thesis",
+        "report",
+        "outline",
+        "bài nộp chấm"
+      ],
+      "weight": 4,
+      "executeGroups": [
+        "writing",
+        "skills"
+      ],
+      "verifyGroups": [
+        "skills",
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "humanize_deai",
+      "label": "Lọc văn AI / Chuyển văn phong người / Hộp số",
+      "keywords": [
+        "humanize",
+        "humanizer",
+        "chống ai",
+        "lọc ai",
+        "văn phong",
+        "dấu vân tay ai",
+        "turnitin",
+        "hộp số",
+        "bánh răng",
+        "trọng tài",
+        "lỗi tự nhiên",
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "weight": 5,
+      "executeGroups": [
+        "writing"
+      ],
+      "verifyGroups": [
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "fact_check_research",
+      "label": "Tra cứu học thuật / Kiểm chứng sự thật / Trích dẫn",
+      "keywords": [
+        "kiểm chứng",
+        "sự thật",
+        "đối chiếu",
+        "trích dẫn",
+        "apa",
+        "ieee",
+        "harvard",
+        "tcvn",
+        "doi",
+        "isbn",
+        "pubmed",
+        "arxiv",
+        "openalex",
+        "crossref",
+        ".edu",
+        "từ điển"
+      ],
+      "weight": 4,
+      "executeGroups": [
+        "skills",
+        "sources"
+      ],
+      "verifyGroups": [
+        "skills",
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "quant_stats_table",
+      "label": "Tính toán / Thống kê / Dựng bảng dữ liệu",
+      "keywords": [
+        "thống kê",
+        "mean",
+        "median",
+        "độ lệch chuẩn",
+        "phương sai",
+        "pearson",
+        "iqr",
+        "tính toán",
+        "công thức",
+        "npv",
+        "wacc",
+        "bmi",
+        "đổi đơn vị",
+        "bảng markdown",
+        "json"
+      ],
+      "weight": 4,
+      "executeGroups": [
+        "industry"
+      ],
+      "verifyGroups": [
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "technical_readout",
+      "label": "Đọc kết quả chuyên ngành (Y khoa / CAD / BCTC / Log)",
+      "keywords": [
+        "x-quang",
+        "ct",
+        "mri",
+        "siêu âm",
+        "ecg",
+        "điện tâm đồ",
+        "xét nghiệm",
+        "bản vẽ",
+        "cad",
+        "báo cáo tài chính",
+        "bctc",
+        "đọc log",
+        "phần mềm",
+        "autocad",
+        "misa",
+        "thuật ngữ"
+      ],
+      "weight": 4,
+      "executeGroups": [
+        "read",
+        "industry"
+      ],
+      "verifyGroups": [
+        "skills",
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "planning_checklist",
+      "label": "Lập kế hoạch / Lộ trình / Nghiệm thu Checklist",
+      "keywords": [
+        "lộ trình",
+        "timeline",
+        "deadline",
+        "kế hoạch",
+        "checklist",
+        "nghiệm thu",
+        "tiêu chí",
+        "khung ngành",
+        "canvas"
+      ],
+      "weight": 3,
+      "executeGroups": [
+        "industry"
+      ],
+      "verifyGroups": [
+        "industry"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "legal_official",
+      "label": "Tra cứu văn bản pháp luật / Cổng thông tin nhà nước",
+      "keywords": [
+        "pháp luật",
+        "nghị định",
+        "thông tư",
+        "luật",
+        "bộ tài chính",
+        "thuế",
+        "hải quan",
+        "chính phủ",
+        "hợp đồng",
+        "so sánh hợp đồng"
+      ],
+      "weight": 4,
+      "executeGroups": [
+        "sources",
+        "industry"
+      ],
+      "verifyGroups": [
+        "skills",
+        "writing"
+      ],
+      "polishGroups": [
+        "writing"
+      ]
+    },
+    {
+      "id": "security_redteam",
+      "label": "Đánh giá bảo mật / Red Team (cần máy có toolchain)",
+      "keywords": [
+        "red team",
+        "redteam",
+        "pentest",
+        "bug bounty",
+        "scope",
+        "allowlist",
+        "cors",
+        "csp",
+        "hsts",
+        "jwt",
+        "cvss",
+        "lỗ hổng",
+        "nmap",
+        "wireshark",
+        "tshark",
+        "burp",
+        "nuclei",
+        "ffuf"
+      ],
+      "weight": 5,
+      "executeGroups": [],
+      "verifyGroups": [],
+      "polishGroups": [
+        "writing"
+      ]
+    }
+  ]
+}
